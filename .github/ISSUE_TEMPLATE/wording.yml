@@ -1,0 +1,34 @@
+name: The wording could be better
+description: A template is unclear, unkind, too long, or doesn't say what a resident needs to know.
+title: "[Wording] "
+labels: ["wording"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Residents' views are especially welcome. Please don't include any real resident's or case's details.
+  - type: input
+    id: template
+    attributes:
+      label: Which update or template?
+      placeholder: "e.g. the text message for 'Tell them when the inspection is', or awaab.significant.inspection_booked"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem with it?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would be better? (optional)
+  - type: dropdown
+    id: who
+    attributes:
+      label: Are you reading it as… (optional)
+      options:
+        - A resident, or someone helping one
+        - Someone who works for a landlord
+        - Someone else

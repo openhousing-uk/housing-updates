@@ -1,6 +1,6 @@
 {
   "name": "@openhousing/updates",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "What a social landlord in England should tell a resident, when, and in what words, while a repair, hazard, complaint or information request is under way.",
   "license": "Apache-2.0 AND CC-BY-4.0",

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A deadline looks wrong
+    url: https://github.com/openhousing-uk/housing-clocks/issues/new?template=wrong-deadline.yml
+    about: Deadlines come from Housing clocks. Raise them there.
+  - name: Use the plans in your own system
+    url: https://updates.openhousing.org.uk/api.html
+    about: The /v1/ files, the stability promise and how to check your system against the golden tests.

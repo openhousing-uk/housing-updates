@@ -1,0 +1,33 @@
+name: I can review
+description: Offer to check the updates marked law, read the wording as a resident, or check the advice on keeping safe.
+title: "[Review] "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Reviews are recorded against each update with who did them and when, and the page then says so.
+        GOVERNANCE.md explains how reviews work.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What could you review?
+      multiple: true
+      options:
+        - The updates marked law (a housing lawyer)
+        - The wording, from a resident's point of view (a residents' panel or tenant group)
+        - The advice on keeping safe (someone qualified in health, such as an environmental health officer)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: About you or your group
+      description: Your qualification and organisation, or your panel's name, as you'd like it recorded. Only include what you're happy to be public.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (optional)

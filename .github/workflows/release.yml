@@ -1,0 +1,38 @@
+name: Attach the published files to a release
+
+# When a steward publishes a GitHub release (tag such as v0.1.0), build the site,
+# check every /v1/ file, and attach the files to the release. See GOVERNANCE.md.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          submodules: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Every check passes
+        run: pnpm check
+      - name: The tag matches the version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          test "v${version}" = "${{ github.event.release.tag_name }}" || { echo "The tag is ${{ github.event.release.tag_name }} but package.json says ${version}"; exit 1; }
+      - name: Build the site and check every /v1/ file
+        run: pnpm site:build
+      - name: Attach the /v1/ files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" _site/v1/plans.json _site/v1/templates.json _site/v1/templates.csv _site/v1/delivery-rules.json _site/v1/golden-tests.json _site/v1/index.json --clobber

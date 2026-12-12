@@ -8,6 +8,8 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 
 ### Open
 
+- **Publishing release 0.1.0.** Once milestone 4 is merged to main: create a GitHub release with the tag `v0.1.0`, titled "0.1.0: first release", using the changelog entry as its notes. The release workflow attaches the `/v1/` files. The page needs GitHub Pages set up first (below) so the release's links work.
+- **The stewards team and branch protection.** `CODEOWNERS` asks `@openhousing-uk/stewards` to review every change, and `GOVERNANCE.md` describes protecting `main`. Both need setting up on GitHub, as for Housing clocks.
 - **Publishing the page.** When you're ready: in the repository's Settings, Pages, choose "GitHub Actions" as the source and set the custom domain to `updates.openhousing.org.uk`, then add the DNS record. `publish.yml` does the rest on every merge to main. Nothing is pushed or published until you do.
 - **Someone to try the page with a screen reader**, and a few residents to try the resident view, before it's announced. The automated checks pass, but they can't tell us whether it makes sense to the people it's for.
 - **Who should check the "keep safe" wording** (question 7). Richard doesn't know yet (12 December 2026). Until someone is found, the three blocks stay marked `needs_review: health`, their reviews stay empty and the page will show "not yet reviewed" (decision 4). The suggestion is an environmental health officer at a council, for all three blocks: they deal with damp, mould and home hazards every day. The Chartered Institute of Environmental Health could help find one. A Gas Safe registered engineer could also check the gas steps. The wording sticks closely to its published sources (UKHSA, GOV.UK and National Gas), which keeps the risk low while it waits.
@@ -39,6 +41,16 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 5. **Licences:** Apache 2.0 for code (`LICENSE`), CC BY 4.0 for plans, templates, content, schemas and tests (`LICENSE-DATA`). Both are the official texts, copied from Housing clocks. `@openhousing/updates` is `Apache-2.0 AND CC-BY-4.0`, because it ships the data. Wording adapted from GOV.UK is credited under the Open Government Licence (see "Templates").
 6. **Languages:** England and English only, but templates and shared content are keyed by language (`languages.en`, `text.en`) from the start.
 7. **Agentic-Housing:** not used.
+
+## Milestone 4 decisions
+
+- **The README** is for three readers, in the spec's order: someone who wants to know what to tell a resident (the page), someone building it into a system (the files and golden tests), and someone using the code (the package). It ends by asking for reviewers: a housing lawyer for the 9 `law` updates, a residents' panel for the wording, and someone qualified in health for the advice on keeping safe.
+- **`CONTRIBUTING.md` and `GOVERNANCE.md`** are adapted from Housing clocks. A change to a `law` or `guidance` update needs a steward's approval, 7 days open for comment, and a note of who checked the source. A change to wording needs a steward's approval and, before 1.0, a note of who read it from a resident's point of view. Version 1.0 waits until every `law` update has had a legal review and the wording a residents' panel's review.
+- **Good-practice updates** also stay open for comment for 7 days, because landlords may copy their timings. That's my addition to the spec.
+- **Health reviewers** are a role in `GOVERNANCE.md`, because the "keep safe" wording needs one (see Open).
+- **`docs/how-to-add-an-update.md`** follows a change from spotting it to a merged pull request: choosing the basis, writing a new version, the wording, hand-worked golden tests, the checks and the pull request notes. Its rules are the ones `pnpm check` enforces.
+- **Issue forms:** "An update looks wrong", "The wording could be better", "The law or guidance has changed" and "I can review". A deadline that looks wrong goes to Housing clocks' form.
+- **Release 0.1.0:** the version is `0.1.0` in both `package.json` files, and `CHANGELOG.md` has the entry. `.github/workflows/release.yml` (copied from clocks) runs when a GitHub release is published: it checks the tag matches the version, builds the site and attaches the six `/v1/` files. Creating the release is yours to do (see Open).
 
 ## Milestone 3 decisions
 

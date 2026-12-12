@@ -1,0 +1,34 @@
+name: The law or guidance has changed
+description: New regulations, guidance or a Code that changes what residents should be told, or when.
+title: "[Law change] "
+labels: ["law change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If it changes a deadline, please also tell Housing clocks: deadlines come from there.
+  - type: input
+    id: source
+    attributes:
+      label: Link to the new law or guidance
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: When does it start?
+      placeholder: "e.g. 1 April 2027, or not confirmed yet"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes?
+      description: What residents must be told, when, or how. Quote the paragraph if you can.
+    validations:
+      required: true
+  - type: input
+    id: watch
+    attributes:
+      label: Operating model regulation-watch issue (optional)
+      description: If the change was spotted by the Open Housing Operating Model's regulation watcher, link its issue.

@@ -1,0 +1,32 @@
+name: An update looks wrong
+description: An update is missing, has the wrong timing, says the wrong thing, or is marked law when it isn't (or the other way round).
+title: "[Update] "
+labels: ["update question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. Please use a made-up example, never a real resident's or case's details.
+        A link from the page's "Copy or share" section recreates the timeline and holds no personal details.
+        If it's the deadline itself that looks wrong, please raise it with Housing clocks instead.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the timeline, or the update's id
+      placeholder: "https://updates.openhousing.org.uk/?situation=…  or  awaab.significant.written_summary"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What looks wrong?
+      description: For example the send-by time, the basis (law, guidance or good practice), what it must say, or its channels.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: Which law, guidance or report says so? A link and paragraph number helps most.
+    validations:
+      required: true
