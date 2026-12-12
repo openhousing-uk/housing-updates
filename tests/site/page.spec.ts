@@ -99,15 +99,21 @@ test("works with a keyboard alone", async ({ page }) => {
   await expect(page.getByLabel("I’m staff")).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("What happened?", { exact: true })).toBeFocused();
-  await page.keyboard.press("Enter"); // pressing Enter with nothing chosen says what's missing
+  // Tab on to the button. (Enter on a select opens it on some systems, so press Enter on the button.)
+  const show = page.getByRole("button", { name: "Show the updates" });
+  const tabToShow = async () => {
+    for (let i = 0; i < 14 && !(await show.evaluate((b) => b === document.activeElement)); i++) await page.keyboard.press("Tab");
+    await expect(show).toBeFocused();
+  };
+  await tabToShow();
+  // Pressing it with nothing chosen says what's missing, and moves focus there.
+  await page.keyboard.press("Enter");
   await expect(page.locator("#situation-error")).toHaveText("Choose what happened.");
+  await expect(page.getByLabel("What happened?", { exact: true })).toBeFocused();
   await page.getByLabel("What happened?", { exact: true }).selectOption("stage-1-complaint");
-  await page.getByLabel("What happened?", { exact: true }).focus();
   await page.keyboard.press("Tab");
   await expect(page.getByLabel("Date", { exact: true })).toBeFocused();
-  const show = page.getByRole("button", { name: "Show the updates" });
-  for (let i = 0; i < 14 && !(await show.evaluate((b) => b === document.activeElement)); i++) await page.keyboard.press("Tab");
-  await expect(show).toBeFocused();
+  await tabToShow();
   await page.keyboard.press("Enter");
   await expect(page.locator("#result-h")).toBeFocused();
   // Open an update's wording from the keyboard.
