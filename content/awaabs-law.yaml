@@ -1,0 +1,30 @@
+# What Awaab's Law means, in a few words. Included with {{> awaabs-law}}.
+# Based on part 7.2 of the government's guidance (the written summary
+# template), which explains the law to tenants the same way.
+#
+# Format: schema/content.schema.json.
+
+id: awaabs-law
+title: What Awaab's Law means
+basis: law
+needs_review: []
+sources:
+  - title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulations 5, 6, 9 and 11
+    ohom_register_id: awaabs-law
+  - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+    url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+    section: Section 7.2 (written summary template)
+    ohom_register_id: awaabs-law
+licence: Adapted from GOV.UK guidance, published under the Open Government Licence v3.0.
+text:
+  en: |-
+    ## What Awaab's Law means
+
+    Awaab's Law sets time limits for social landlords to deal with hazards in your home. It means we must:
+
+    - deal with a hazard that's an immediate danger within 24 hours
+    - look into other serious hazards within 10 working days
+    - tell you in writing what we found within 3 working days of finishing
+    - make a serious hazard safe within 5 working days of finding it

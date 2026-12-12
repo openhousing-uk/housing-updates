@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/template.schema.json",
+  "title": "Housing updates template",
+  "description": "The wording for one update, keyed by language: a short form for a text message or phone call, a full form for a letter or email, and an explainer for the resident view of the page. Placeholders in double braces: {{landlord_name}}. Shared wording: {{> content-id}}. Markers for what must be said: {# must: id #}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "update", "languages"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/template_id" },
+    "update": { "$ref": "common.schema.json#/$defs/update_id" },
+    "note": { "description": "When to use this template, if the update has more than one.", "type": "string" },
+    "credit": { "description": "Where the wording came from, if it's adapted from someone else's.", "type": "string" },
+    "needs_review": { "$ref": "common.schema.json#/$defs/needs_review" },
+    "languages": {
+      "type": "object",
+      "required": ["en"],
+      "propertyNames": { "$ref": "common.schema.json#/$defs/language" },
+      "additionalProperties": { "$ref": "#/$defs/wording" }
+    }
+  },
+  "$defs": {
+    "wording": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["short", "full", "resident_explainer"],
+      "properties": {
+        "short": { "description": "A text message: at most 300 characters with typical placeholder values.", "type": "string", "minLength": 20 },
+        "full": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["subject", "body"],
+          "properties": {
+            "subject": { "type": "string", "minLength": 5 },
+            "body": { "description": "Markdown. Short paragraphs.", "type": "string", "minLength": 50 }
+          }
+        },
+        "resident_explainer": { "description": "One or two sentences for the resident view of the page.", "type": "string", "minLength": 20 }
+      }
+    }
+  }
+}

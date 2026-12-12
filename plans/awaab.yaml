@@ -1,0 +1,876 @@
+# Awaab's Law: what to tell a tenant, and when, from a hazard report to the
+# work being finished.
+#
+# `updates` defines each update once. `plans` says which updates each Housing
+# clocks situation gets, in the order they usually happen.
+#
+# Every `law` or `guidance` item has a source; docs/sources.md has notes on
+# what each source says. Never state that the law requires something unless a
+# source says so. Deadlines come from Housing clocks: a `send_by` of type
+# `clock` names a clocks rule, and the time comes from @openhousing/clocks.
+#
+# Format: schema/plans.schema.json.
+
+family: awaab
+title: Awaab’s Law
+jurisdiction: england
+
+# Sources used more than once below. Keys starting x- are left out of the
+# published files.
+x-sources:
+  reg9: &reg9
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 9 (written summary following investigation) and regulation 10 (giving documents)
+    ohom_register_id: awaabs-law
+  reg9_3a: &reg9_3a
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 9(3)(a)
+    ohom_register_id: awaabs-law
+  reg9_3b: &reg9_3b
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 9(3)(b)
+    ohom_register_id: awaabs-law
+  reg9_3c: &reg9_3c
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 9(3)(c)
+    ohom_register_id: awaabs-law
+  reg9_3d: &reg9_3d
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 9(3)(d)
+    ohom_register_id: awaabs-law
+  reg14: &reg14
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 14(1) and (2) (keeping the tenant informed about the timing and progress of required work)
+    ohom_register_id: awaabs-law
+  reg14_4: &reg14_4
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 14(4) (telling the tenant the required work is completed)
+    ohom_register_id: awaabs-law
+  reg16: &reg16
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulations 15 and 16 (suitable alternative accommodation)
+    ohom_register_id: awaabs-law
+  reg17: &reg17
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 17 (advice on what occupiers can do or avoid, given as a document)
+    ohom_register_id: awaabs-law
+  g1_4: &g1_4
+    title: "Awaab’s Law Phase 2: Guidance for social landlords"
+    url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+    section: Section 1.4 (keep the tenant updated throughout; information on how to keep safe)
+    ohom_register_id: awaabs-law
+  g5_2: &g5_2
+    title: "Awaab’s Law Phase 2: Guidance for social landlords"
+    url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+    section: Section 5.2 (access)
+    ohom_register_id: awaabs-law
+  g7: &g7
+    title: "Awaab’s Law Phase 2: Guidance for social landlords"
+    url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+    section: Sections 7.1 to 7.3 (written summary, template and delivery)
+    ohom_register_id: awaabs-law
+  g7_4: &g7_4
+    title: "Awaab’s Law Phase 2: Guidance for social landlords"
+    url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+    section: Section 7.4 (keeping the tenant updated)
+    ohom_register_id: awaabs-law
+  g7_5: &g7_5
+    title: "Awaab’s Law Phase 2: Guidance for social landlords"
+    url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+    section: Section 7.5 (information on how to complain)
+    ohom_register_id: awaabs-law
+  g8_3: &g8_3
+    title: "Awaab’s Law Phase 2: Guidance for social landlords"
+    url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+    section: Section 8.3 (following up after works)
+    ohom_register_id: awaabs-law
+  g9_1: &g9_1
+    title: "Awaab’s Law Phase 2: Guidance for social landlords"
+    url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+    section: Section 9.1 (alternative accommodation; keeping the tenant updated)
+    ohom_register_id: awaabs-law
+  hos_informed: &hos_informed
+    title: "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)"
+    url: https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf
+    section: "Keeping residents informed, pages 39 and 40, and recommendation 17"
+    ohom_register_id: complaint-handling-code
+  hos_missed: &hos_missed
+    title: "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)"
+    url: https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf
+    section: "Missed appointments, page 33"
+    ohom_register_id: complaint-handling-code
+  ukhsa: &ukhsa
+    title: "Understanding and addressing the health risks of damp and mould in the home"
+    url: https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2
+    section: Responding with urgency and sensitivity
+    ohom_register_id: awaabs-law
+
+  no_review: &no_review
+    legal: { by: null, on: null }
+    residents: { by: null, on: null }
+
+updates:
+  # ------------------------------------------------------------ Significant hazards, including damp and mould
+  - id: awaab.significant.acknowledge
+    version: 1
+    label: Acknowledge the report, and explain how to keep safe
+    resident_label: Your landlord should confirm they’ve got your report, tell you what happens next, and explain how to keep safe
+    basis: good_practice
+    open_housing_suggestion: false
+    sources: [*g1_4, *ukhsa]
+    trigger:
+      code: clock_started
+      clock: awaab.significant.investigate
+      text: When the landlord finds out about the hazard
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: report_received
+        text: That we’ve got the report, and what it’s about
+        basis: good_practice
+      - id: awaabs_law_applies
+        text: That Awaab’s Law applies, and the date by which we must finish investigating
+        basis: good_practice
+      - id: what_happens_next
+        text: What happens next, including that we may need to visit
+        basis: good_practice
+      - id: keep_safe
+        text: How to keep safe in the meantime
+        basis: guidance
+        sources: [*g1_4, *ukhsa]
+      - id: contact
+        text: How to contact us, and what to do if things get worse
+        basis: good_practice
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.significant.acknowledge, awaab.significant.acknowledge.other_hazard]
+    ohom_activities: ["11.5.1", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.significant.inspection_booked
+    version: 1
+    label: Tell them when the inspection is, and what will happen
+    resident_label: Your landlord should tell you the date and time of any visit, and what the inspector will do
+    basis: good_practice
+    open_housing_suggestion: false
+    sources: [*g5_2, *hos_informed]
+    trigger:
+      code: event
+      event: inspection_booked
+      text: When the inspection is booked
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: date_and_window
+        text: The date and time window of the visit
+        basis: good_practice
+        sources: [*hos_informed]
+      - id: what_inspector_will_do
+        text: What the inspector will do, and why we need to get in
+        basis: guidance
+        sources: [*g5_2]
+      - id: rebook
+        text: How to change the appointment, or have someone with them
+        basis: guidance
+        sources: [*g5_2]
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.significant.inspection_booked]
+    ohom_activities: ["11.5.2", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.significant.written_summary
+    version: 1
+    label: Written summary of what the investigation found
+    resident_label: Your landlord must give you a written summary of what they found, within 3 working days of finishing the investigation
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg9, *g7]
+    trigger:
+      code: clock_started
+      clock: awaab.significant.summary
+      text: When the investigation is finished
+    send_by:
+      type: clock
+      clock: awaab.significant.summary
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: hazard_found
+        text: Whether the investigation found a significant or emergency hazard and, if so, what it is
+        basis: law
+        sources: [*reg9_3a]
+      - id: action_and_timescale
+        text: What further action we’ll take, and target dates to start and finish it
+        basis: law
+        sources: [*reg9_3b]
+        templates: [awaab.significant.written_summary]
+      - id: no_further_action
+        text: That no further action is needed under Awaab’s Law, and why
+        basis: law
+        sources: [*reg9_3c]
+        templates: [awaab.significant.written_summary.no_action]
+      - id: how_to_contact
+        text: How to contact us
+        basis: law
+        sources: [*reg9_3d]
+      - id: keep_safe
+        text: How to keep safe until the work is done
+        basis: guidance
+        sources: [*g7_4]
+        templates: [awaab.significant.written_summary]
+      - id: how_to_complain
+        text: How to complain, including to the Housing Ombudsman
+        basis: guidance
+        sources: [*g7_5]
+    channels:
+      allowed: [letter, email, portal]
+      must_be_in_writing: true
+    templates: [awaab.significant.written_summary, awaab.significant.written_summary.no_action]
+    ohom_activities: ["11.5.4", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.significant.safety_work_booked
+    version: 1
+    label: Tell them when the safety work will be done
+    resident_label: Your landlord must keep you informed about when the work will happen and how it’s going
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg14, *g7_4]
+    trigger:
+      code: event
+      event: works_booked
+      text: When the safety work is booked
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: when_work_will_happen
+        text: When the work will be done
+        basis: law
+        sources: [*reg14]
+      - id: what_work
+        text: What the work is
+        basis: good_practice
+      - id: keep_safe
+        text: How to keep safe until the work is done
+        basis: guidance
+        sources: [*g7_4]
+      - id: contact
+        text: How to contact us, and how to change the appointment
+        basis: good_practice
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.significant.safety_work_booked]
+    ohom_activities: ["11.5.3", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.significant.safety_work_done
+    version: 1
+    label: Tell them the safety work is done
+    resident_label: Your landlord must tell you when the work is finished
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg14_4]
+    trigger:
+      code: event
+      event: works_completed
+      text: When the safety work is finished
+    send_by:
+      type: next_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: work_done
+        text: That the work is finished
+        basis: law
+        sources: [*reg14_4]
+      - id: whats_left
+        text: Whether any other work is still to come
+        basis: good_practice
+      - id: if_it_comes_back
+        text: What to do if the problem comes back, and that we’ll check in
+        basis: guidance
+        sources: [*g8_3, *hos_informed]
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.significant.safety_work_done]
+    ohom_activities: ["11.5.3", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.supplementary.work_booked
+    version: 1
+    label: Tell them when the work to stop it coming back will be done
+    resident_label: Your landlord should tell you when they’ll do any work to stop the problem coming back
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*reg14, *g7_4]
+    trigger:
+      code: event
+      event: supplementary_work_booked
+      text: When the supplementary work is booked
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: when_work_will_happen
+        text: When the work will start and finish
+        basis: guidance
+        sources: [*reg14, *g7_4]
+      - id: what_work
+        text: What the work is, and why it’s needed
+        basis: good_practice
+        sources: [*hos_informed]
+      - id: contact
+        text: How to contact us, and how to change the appointment
+        basis: good_practice
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.supplementary.work_booked]
+    ohom_activities: ["11.5.3", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.supplementary.work_done
+    version: 1
+    label: Tell them the work to stop it coming back is done
+    resident_label: Your landlord must tell you when the work is finished
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg14_4]
+    trigger:
+      code: event
+      event: supplementary_work_completed
+      text: When the supplementary work is finished
+    send_by:
+      type: next_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: work_done
+        text: That the work is finished
+        basis: law
+        sources: [*reg14_4]
+      - id: if_it_comes_back
+        text: What to do if the problem comes back, and that we’ll check in
+        basis: guidance
+        sources: [*g8_3, *hos_informed]
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.supplementary.work_done]
+    ohom_activities: ["11.5.3", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.significant.running_late
+    version: 1
+    label: Explain why you’re running late, and what happens now
+    resident_label: If your landlord can’t meet a time limit, they should tell you why, and what happens now
+    basis: good_practice
+    open_housing_suggestion: false
+    sources: [*g1_4, *reg14, *hos_informed]
+    trigger:
+      code: clock_at_risk
+      # Not the safety work deadlines: when those are at risk, the offer of
+      # somewhere else to stay says sorry and why, so one update covers it.
+      clocks:
+        - awaab.significant.investigate
+        - awaab.significant.inspection_requested
+        - awaab.renewed.investigate
+        - awaab.supplementary.begin
+        - awaab.supplementary.start
+      text: When staff expect to miss the deadline to investigate, or to start supplementary work
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: sorry_and_why
+        text: That we’re late, sorry, and why
+        basis: good_practice
+        sources: [*hos_informed]
+      - id: what_happens_now
+        text: What we’re doing now, and the new date we expect
+        basis: good_practice
+      - id: keep_safe
+        text: How to keep safe until then
+        basis: guidance
+        sources: [*g1_4]
+      - id: how_to_complain
+        text: How to complain, including to the Housing Ombudsman
+        basis: guidance
+        sources: [*g7_5]
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.significant.running_late]
+    ohom_activities: ["11.5.4", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.significant.access_failed
+    version: 1
+    label: Tell them you couldn’t get in, and how to rebook
+    resident_label: If your landlord couldn’t get into your home, they should tell you, and make it easy to rebook
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*g5_2, *hos_missed]
+    trigger:
+      code: event
+      event: access_failed
+      text: When a visit couldn’t go ahead because we couldn’t get in
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: we_tried
+        text: That we tried to visit, and when
+        basis: guidance
+        sources: [*g5_2]
+      - id: why_access_matters
+        text: Why we need to get in, and that delays could hold up the work
+        basis: guidance
+        sources: [*g5_2]
+      - id: how_to_rebook
+        text: How to rebook, at a time that suits them, or with someone there to support them
+        basis: guidance
+        sources: [*g5_2]
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.significant.access_failed]
+    ohom_activities: ["11.5.2", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.significant.alternative_accommodation
+    version: 1
+    label: Offer somewhere else to stay, and how to keep safe
+    resident_label: If the safety work can’t be done in time, your landlord must offer you somewhere else to stay, at no cost to you
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg16, *reg17, *g9_1]
+    trigger:
+      code: clock_at_risk
+      clocks: [awaab.significant.safety_work]
+      text: When staff expect the safety work won’t be finished in time
+    send_by:
+      type: clock
+      clock: awaab.significant.safety_work
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: offer
+        text: An offer of suitable alternative accommodation for the household, at no cost to them
+        basis: law
+        sources: [*reg16]
+      - id: why
+        text: Why the work can’t be finished in time
+        basis: guidance
+        sources: [*g9_1]
+      - id: how_long
+        text: How long we expect them to stay, and that we’ll keep them updated
+        basis: guidance
+        sources: [*g9_1]
+      - id: occupier_actions
+        text: If anyone stays in the home, what they can do or avoid to reduce the risk
+        basis: law
+        sources: [*reg17]
+    channels:
+      allowed: [phone, letter, email]
+      must_be_in_writing: true
+    templates: [awaab.significant.alternative_accommodation]
+    ohom_activities: ["11.5.3", "11.4.4", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.inspection.request_acknowledged
+    version: 1
+    label: Confirm the inspection request, and the new date for the investigation
+    resident_label: If you ask for an inspection, your landlord must carry one out, and should confirm when
+    basis: good_practice
+    open_housing_suggestion: true
+    sources: []
+    trigger:
+      code: clock_started
+      clock: awaab.significant.inspection_requested
+      text: When the tenant asks for a physical inspection
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: request_received
+        text: That we’ve got the request for an inspection
+        basis: good_practice
+      - id: new_due_date
+        text: The date by which we must finish the investigation, including the inspection
+        basis: good_practice
+      - id: what_happens_next
+        text: That we’ll contact them to book a time
+        basis: good_practice
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.inspection.request_acknowledged]
+    ohom_activities: ["11.5.2", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.renewed.request_acknowledged
+    version: 1
+    label: Confirm the inspection request, and the date for the new investigation
+    resident_label: If you ask for an inspection after an investigation without one, your landlord must investigate again, and should confirm when
+    basis: good_practice
+    open_housing_suggestion: true
+    sources: []
+    trigger:
+      code: clock_started
+      clock: awaab.renewed.investigate
+      text: When the tenant asks for a physical inspection after an investigation without one
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: request_received
+        text: That we’ve got the request for an inspection
+        basis: good_practice
+      - id: new_due_date
+        text: The date by which we must finish the new investigation
+        basis: good_practice
+      - id: what_happens_next
+        text: That we’ll contact them to book a time
+        basis: good_practice
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.renewed.request_acknowledged]
+    ohom_activities: ["11.5.2", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  # ------------------------------------------------------------ Emergency hazards
+  - id: awaab.emergency.acknowledge
+    version: 1
+    label: Acknowledge straight away, and explain how to keep safe
+    resident_label: Your landlord should tell you straight away that they’re treating it as an emergency, and how to keep safe
+    basis: good_practice
+    open_housing_suggestion: false
+    sources: [*g1_4]
+    trigger:
+      code: clock_started
+      clock: awaab.emergency
+      text: When the landlord finds out about the hazard
+    send_by:
+      type: offset
+      value: 1
+      unit: hours
+      set_by: open_housing
+    urgent: true
+    must_include:
+      - id: emergency
+        text: That we’re treating it as an emergency
+        basis: good_practice
+      - id: within_24_hours
+        text: That we must investigate and make it safe within 24 hours, and by when
+        basis: good_practice
+      - id: keep_safe
+        text: How to keep safe now
+        basis: guidance
+        sources: [*g1_4]
+      - id: emergency_contact
+        text: Who to call, day or night, if it gets worse
+        basis: good_practice
+    channels:
+      allowed: [phone, text, email]
+      must_be_in_writing: false
+    templates: [awaab.emergency.acknowledge]
+    ohom_activities: ["01.6.1", "11.4.1"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.emergency.made_safe
+    version: 1
+    label: Tell them the home has been made safe
+    resident_label: Your landlord must tell you when the work to make your home safe is finished
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg14_4]
+    trigger:
+      code: event
+      event: works_completed
+      text: When the work to make the home safe is finished
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: made_safe
+        text: That the work to make the home safe is finished
+        basis: law
+        sources: [*reg14_4]
+      - id: whats_left
+        text: Whether any other work is still to come, and that a written summary will follow
+        basis: good_practice
+      - id: if_it_comes_back
+        text: What to do if the problem comes back
+        basis: good_practice
+    channels:
+      allowed: [text, email, letter, phone]
+      must_be_in_writing: false
+    templates: [awaab.emergency.made_safe]
+    ohom_activities: ["11.4.1", "11.4.2"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.emergency.next_steps
+    version: 1
+    label: Written summary of what you found and what happens next
+    resident_label: Your landlord must give you a written summary of what they found, and what happens next, within 3 working days of finishing the investigation
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg9, *g7]
+    trigger:
+      code: clock_started
+      clock: awaab.significant.summary
+      text: When the investigation is finished
+    send_by:
+      type: clock
+      clock: awaab.significant.summary
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: hazard_found
+        text: Whether the investigation found an emergency or significant hazard and, if so, what it is
+        basis: law
+        sources: [*reg9_3a]
+      - id: action_and_timescale
+        text: What further action we’ll take, and target dates to start and finish it, or that none is needed and why
+        basis: law
+        sources: [*reg9_3b, *reg9_3c]
+      - id: how_to_contact
+        text: How to contact us
+        basis: law
+        sources: [*reg9_3d]
+      - id: how_to_complain
+        text: How to complain, including to the Housing Ombudsman
+        basis: guidance
+        sources: [*g7_5]
+    channels:
+      allowed: [letter, email, portal]
+      must_be_in_writing: true
+    templates: [awaab.emergency.next_steps]
+    ohom_activities: ["11.4.1", "11.4.2"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.emergency.alternative_accommodation
+    version: 1
+    label: Offer somewhere else to stay, and how to keep safe
+    resident_label: If your home can’t be made safe in time, your landlord must offer you somewhere else to stay, at no cost to you
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg16, *reg17, *g9_1]
+    trigger:
+      code: clock_at_risk
+      clocks: [awaab.emergency, awaab.emergency.safety_work]
+      text: When staff expect the home can’t be made safe within 24 hours
+    send_by:
+      type: trigger_clock
+      set_by: clocks
+    urgent: true
+    must_include:
+      - id: offer
+        text: An offer of suitable alternative accommodation for the household, at no cost to them
+        basis: law
+        sources: [*reg16]
+      - id: why
+        text: Why the home can’t be made safe in time
+        basis: guidance
+        sources: [*g9_1]
+      - id: how_long
+        text: How long we expect them to stay, and that we’ll keep them updated
+        basis: guidance
+        sources: [*g9_1]
+      - id: occupier_actions
+        text: If anyone stays in the home, what they can do or avoid to reduce the risk
+        basis: law
+        sources: [*reg17]
+    channels:
+      allowed: [phone, letter, email]
+      must_be_in_writing: true
+    templates: [awaab.emergency.alternative_accommodation]
+    ohom_activities: ["11.4.1", "11.4.4"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+plans:
+  - situation: damp-and-mould
+    updates:
+      - awaab.significant.acknowledge
+      - awaab.significant.inspection_booked
+      - awaab.significant.access_failed
+      - awaab.significant.written_summary
+      - awaab.significant.safety_work_booked
+      - awaab.significant.alternative_accommodation
+      - awaab.significant.safety_work_done
+      - awaab.supplementary.work_booked
+      - awaab.supplementary.work_done
+      - awaab.significant.running_late
+
+  - situation: significant-hazard
+    updates:
+      - awaab.significant.acknowledge
+      - awaab.significant.inspection_booked
+      - awaab.significant.access_failed
+      - awaab.significant.written_summary
+      - awaab.significant.safety_work_booked
+      - awaab.significant.alternative_accommodation
+      - awaab.significant.safety_work_done
+      - awaab.supplementary.work_booked
+      - awaab.supplementary.work_done
+      - awaab.significant.running_late
+
+  - situation: immediate-danger
+    updates:
+      - awaab.emergency.acknowledge
+      - awaab.emergency.alternative_accommodation
+      - awaab.emergency.made_safe
+      - awaab.significant.access_failed
+      - awaab.emergency.next_steps
+
+  - situation: inspection-requested
+    updates:
+      - awaab.inspection.request_acknowledged
+      - awaab.significant.inspection_booked
+      - awaab.significant.access_failed
+      - awaab.significant.written_summary
+      - awaab.significant.safety_work_booked
+      - awaab.significant.alternative_accommodation
+      - awaab.significant.safety_work_done
+      - awaab.supplementary.work_booked
+      - awaab.supplementary.work_done
+      - awaab.significant.running_late
+
+  - situation: inspection-after-investigation
+    updates:
+      - awaab.renewed.request_acknowledged
+      - awaab.significant.inspection_booked
+      - awaab.significant.access_failed
+      - awaab.significant.written_summary
+      - awaab.significant.safety_work_booked
+      - awaab.significant.alternative_accommodation
+      - awaab.significant.safety_work_done
+      - awaab.supplementary.work_booked
+      - awaab.supplementary.work_done
+      - awaab.significant.running_late
+
+  - situation: investigation-summary
+    updates:
+      - awaab.significant.written_summary
+      - awaab.significant.safety_work_booked
+      - awaab.significant.alternative_accommodation
+      - awaab.significant.safety_work_done
+      - awaab.supplementary.work_booked
+      - awaab.supplementary.work_done
+      - awaab.significant.running_late
+
+  - situation: emergency-safety-work
+    updates:
+      - awaab.emergency.alternative_accommodation
+      - awaab.emergency.made_safe
+      - awaab.emergency.next_steps
+
+  - situation: significant-safety-work
+    updates:
+      - awaab.significant.written_summary
+      - awaab.significant.safety_work_booked
+      - awaab.significant.access_failed
+      - awaab.significant.alternative_accommodation
+      - awaab.significant.safety_work_done
+      - awaab.supplementary.work_booked
+      - awaab.supplementary.work_done
+      - awaab.significant.running_late
+
+  - situation: supplementary-work
+    updates:
+      - awaab.supplementary.work_booked
+      - awaab.significant.access_failed
+      - awaab.supplementary.work_done
+      - awaab.significant.running_late

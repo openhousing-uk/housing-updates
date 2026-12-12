@@ -1,0 +1,40 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Housing clocks v0.1.0 is a submodule in vendor/housing-clocks (docs/decisions.md).
+          submodules: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Plans, templates, content and golden tests match their schemas and Housing clocks
+        run: pnpm validate
+      - name: Templates use listed placeholders, say what they must, fit a text message and are easy to read
+        run: pnpm templates:check
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Unit tests
+        run: pnpm test
+      - name: Golden tests
+        run: pnpm test:golden
+      - name: Dependency and purity check
+        run: pnpm deps:check
+      - name: Package builds
+        run: pnpm build

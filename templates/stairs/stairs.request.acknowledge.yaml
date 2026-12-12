@@ -1,0 +1,25 @@
+# Acknowledging an information request. Format: schema/template.schema.json.
+id: stairs.request.acknowledge
+update: stairs.request.acknowledge
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've got your request for information, ref {{reference}}. We'll reply by {{due_date}}.
+      Questions? Call {{contact_phone}}.
+    full:
+      subject: "We've got your request for information (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: request_received #}Thank you for your request. You've asked for {{information_requested}}. If we've got this wrong, please tell us.
+
+        {# must: when_to_expect #}We'll reply by {{due_date}}. That's 30 days after the day we got your request.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must acknowledge your request promptly. They must reply within 30 calendar days of getting it.

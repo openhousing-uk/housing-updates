@@ -1,0 +1,149 @@
+# The placeholders a template may use, in double braces: {{landlord_name}}.
+# A template may only use placeholders on this list (pnpm templates:check).
+#
+# - description: what goes in it, for the person filling it in
+# - example: a typical value, made up. The checks use it for the length of
+#   text messages and the reading level, so keep it a realistic length.
+#
+# Every example is made up. No real person, address or reference.
+#
+# Format: schema/placeholders.schema.json.
+
+placeholders:
+  # Who it's from
+  - id: landlord_name
+    description: The landlord's name as residents know it.
+    example: Riverside Homes
+  - id: contact_phone
+    description: The phone number residents should call about this case.
+    example: 0300 123 4567
+  - id: contact_url
+    description: The landlord's own web address for contacting it or reporting a problem. Never a shortened link.
+    example: riversidehomes.org.uk/contact
+  - id: contact_email
+    description: The email address residents can write to about this case.
+    example: repairs@riversidehomes.org.uk
+  - id: emergency_phone
+    description: The number to call at any time, day or night, if something gets worse.
+    example: 0300 123 4999
+  - id: staff_name
+    description: The name of the person dealing with the case.
+    example: Sam Taylor
+  - id: staff_role
+    description: That person's job title.
+    example: Repairs Officer
+
+  # Who it's to and what it's about
+  - id: resident_name
+    description: The resident's name, as they like to be addressed.
+    example: Ms Example
+  - id: address
+    description: The address of the home, on one line.
+    example: Flat 4, 12 Sample Road, Exampleton, EX1 2AB
+  - id: reference
+    description: The landlord's reference for this case.
+    example: DM-104233
+  - id: reported_date
+    description: The date the resident told us, in full.
+    example: Monday 11 January 2027
+  - id: issue
+    description: What the resident told us about, in their words where possible.
+    example: black mould on the bedroom wall
+  - id: hazard
+    description: The type of hazard, in plain words.
+    example: damp and mould
+
+  # Dates and times. Dates in full, with the day.
+  - id: due_date
+    description: The date something is due, in full.
+    example: Monday 25 January 2027
+  - id: appointment_date
+    description: The date of a visit, in full.
+    example: Thursday 14 January 2027
+  - id: appointment_window
+    description: The time window for a visit.
+    example: between 8am and 1pm
+  - id: start_date
+    description: The date work is expected to start, in full.
+    example: Tuesday 19 January 2027
+  - id: finish_date
+    description: The date work is expected to be finished, in full.
+    example: Friday 22 January 2027
+  - id: missed_visit_date
+    description: The date of a visit when we couldn't get in, in full.
+    example: Thursday 14 January 2027
+
+  # What we found and what we'll do
+  - id: inspection_purpose
+    description: What the inspector will do, in a sentence.
+    example: look at the damp and find out what is causing it
+  - id: findings
+    description: What the investigation found, in plain words.
+    example: Water is getting in through a gap around the bedroom window. This is causing the damp and mould on the wall.
+  - id: hazard_found
+    description: Whether we found a hazard that puts your health or safety at risk, in a sentence.
+    example: We found a significant hazard. The mould could harm your health, so we must deal with it quickly.
+  - id: work_description
+    description: The work we'll do, in plain words.
+    example: seal the gap around the window, treat the mould and repaint the wall
+  - id: keep_safe_advice
+    description: Steps to keep safe until the work is done, from the person who investigated. Only advice they're qualified to give.
+    example: Keep the bedroom window open for a few minutes each morning, and keep the dehumidifier running.
+  - id: safety_steps
+    description: Anything we've already done to make the home safe.
+    example: We have put a dehumidifier in the bedroom.
+  - id: preventative_work
+    description: Work to stop the problem coming back, in plain words.
+    example: fit a new extractor fan in the bathroom
+  - id: no_action_reason
+    description: Why no more action is needed, in plain words, with the evidence.
+    example: The marks on the wall are an old stain. Our tests found the wall is dry and there is no mould.
+  - id: delay_reason
+    description: Why something is late or needs more time, in plain words.
+    example: the part we need has to be made to fit your window
+  - id: next_step
+    description: What will happen now, in a sentence.
+    example: We will fit a temporary seal tomorrow to keep the water out.
+  - id: accommodation_details
+    description: Where the household can stay, and how we'll help them get there.
+    example: a two-bedroom flat at 8 Example Court, Exampleton. We will pay for a taxi there
+  - id: return_date
+    description: When we expect the household to be able to move back home, in full.
+    example: Friday 22 January 2027
+
+  # Complaints
+  - id: complaint_summary
+    description: What we understand the complaint is about, in plain words.
+    example: we missed two appointments to fix your kitchen tap, and you took time off work for them
+  - id: outcome_sought
+    description: What the resident has told us they want to happen.
+    example: the tap fixed, and an apology
+  - id: not_our_responsibility
+    description: Any part of the complaint we're not responsible for, and who is, or "none".
+    example: none
+  - id: decision
+    description: Our decision on the complaint, in a sentence.
+    example: We have upheld your complaint
+  - id: reasons
+    description: The reasons for the decision, in plain words.
+    example: We did not keep the two appointments we made with you, and we did not let you know.
+  - id: remedy
+    description: What we'll do to put things right, including any payment.
+    example: We will fix the tap on Tuesday 19 January 2027 and pay you £50 for your time
+  - id: outstanding_actions
+    description: Anything we still need to do, with dates, or "none".
+    example: We will call you after the repair to check you are happy with it.
+
+  # STAIRs
+  - id: information_requested
+    description: The information the tenant asked for, in plain words.
+    example: the records of repairs to the lifts in your block over the last two years
+  - id: information_provided
+    description: What we're sending, and how.
+    example: We have attached a list of every lift repair since January 2025.
+  - id: information_withheld
+    description: Any information we're not sharing, and why, or "none".
+    example: We have removed the names of contractors' staff, to protect their privacy.
+  - id: review_outcome
+    description: The outcome of the review, and the reasons, in plain words.
+    example: We have looked again and we can share the full report. It is attached.

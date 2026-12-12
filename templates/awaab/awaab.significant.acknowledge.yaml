@@ -1,0 +1,36 @@
+# Acknowledgement of a damp and mould report. Format: schema/template.schema.json.
+id: awaab.significant.acknowledge
+update: awaab.significant.acknowledge
+note: For damp and mould. For other hazards, use awaab.significant.acknowledge.other_hazard.
+needs_review: [health]
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've got your report of damp and mould. Ref {{reference}}. Awaab's Law applies. We must finish
+      looking into it by {{due_date}}. We'll be in touch to arrange a visit. If it gets worse, call {{contact_phone}}.
+    full:
+      subject: "Your damp and mould report (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: report_received #}Thank you for telling us about the {{issue}} at {{address}}. We got your report on {{reported_date}}.
+
+        ## What happens next
+
+        {# must: awaabs_law_applies #}Awaab's Law applies to damp and mould. It means we must finish looking into it by {{due_date}}.
+
+        {# must: what_happens_next #}We may need to visit your home to see it. If we do, we'll contact you to agree a time that suits you. After we've looked into it, we'll write to tell you what we found and what we'll do.
+
+        {# must: keep_safe #}{{> keep-safe-damp-mould}}
+
+        {# must: contact #}If the damp or mould gets much worse, or you're worried it's affecting someone's health, call us on {{contact_phone}}. Out of hours, call {{emergency_phone}}.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should confirm they've got your report, usually on the same working day. They should tell you
+      Awaab's Law applies, when they must finish looking into it, and how to keep safe in the meantime.

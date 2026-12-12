@@ -1,0 +1,66 @@
+# Golden test cases for the Complaint Handling Code. Every resident and
+# complaint is made up. Worked out by hand: see the notes at the top of
+# awaab.yaml for how send_by works and how times are written.
+#
+# Format: schema/golden-tests.schema.json.
+
+family: complaint
+cases:
+  - name: Stage 1 complaint received on a Monday and acknowledged on the Wednesday
+    situation: stage-1-complaint
+    started: "2027-01-11T10:00:00Z"
+    events:
+      - { event: complaint_acknowledged, at: "2027-01-13T11:00:00Z" }
+    expect:
+      - { update: complaint.stage1.acknowledge, send_by: "2027-01-18T23:59:59.999Z" }
+      - { update: complaint.stage1.response, send_by: "2027-01-27T23:59:59.999Z" }
+    why: >-
+      Received on Monday 11 January 2027. The acknowledgement is due within 5 working days, starting the next day:
+      Tuesday 12 (1), Wednesday 13 (2), Thursday 14 (3), Friday 15 (4), Monday 18 January (5). It was acknowledged on
+      Wednesday 13 January, so the response is due within 10 working days from Thursday 14: 14, 15, 18, 19, 20, 21,
+      22, 25, 26 and Wednesday 27 January (10). Both end at the end of the London day, GMT.
+
+  - name: Stage 1 response needs more time over Easter and the clocks going forward
+    situation: stage-1-acknowledged
+    started: "2027-03-01T09:30:00Z"
+    events:
+      - { event: extension_agreed, clock: complaint.stage1.respond, at: "2027-03-10T15:00:00Z", until: "2027-03-31" }
+    expect:
+      - { update: complaint.stage1.extension, send_by: "2027-03-10T17:00:00Z" }
+      - { update: complaint.stage1.response, send_by: "2027-03-31T22:59:59.999Z" }
+    why: >-
+      The complaints officer's journey in the spec. Acknowledged on Monday 1 March 2027, so the response was due by the
+      end of Monday 15 March (10 working days from Tuesday 2 March). On Wednesday 10 March at 3pm the landlord decides
+      it needs more time and sets a new date of Wednesday 31 March. That's 10 working days after 15 March, skipping Good
+      Friday (26 March) and Easter Monday (29 March), so it's within the Code's usual limit. The extension update is due
+      by 5pm that day (GMT, 17:00Z), and the response by the end of Wednesday 31 March. The clocks went forward on 28
+      March, so that's 22:59:59.999Z.
+
+  - name: Request to escalate received just before Christmas, with bank holidays and New Year
+    situation: stage-2-complaint
+    started: "2027-12-23T16:00:00Z"
+    events:
+      - { event: escalation_acknowledged, at: "2027-12-29T10:00:00Z" }
+    expect:
+      - { update: complaint.stage2.acknowledge, send_by: "2028-01-04T23:59:59.999Z" }
+      - { update: complaint.stage2.response, send_by: "2028-01-27T23:59:59.999Z" }
+    why: >-
+      Received on Thursday 23 December 2027. Acknowledgement within 5 working days from Friday 24: Friday 24 (1);
+      Monday 27 and Tuesday 28 are bank holidays; Wednesday 29 (2), Thursday 30 (3), Friday 31 (4); Monday 3 January
+      2028 is the New Year bank holiday; Tuesday 4 January (5). Acknowledged on Wednesday 29 December, so the stage 2
+      response is due within 20 working days from Thursday 30: 30 and 31 December (2), then 4 to 7 January (6), 10 to
+      14 (11), 17 to 21 (16), and 24, 25, 26 and Thursday 27 January (20).
+
+  - name: Stage 2 extension decided at 6:30pm on a summer evening
+    situation: stage-2-acknowledged
+    started: "2027-06-14T12:00:00+01:00"
+    events:
+      - { event: extension_agreed, clock: complaint.stage2.respond, at: "2027-07-07T18:30:00+01:00", until: "2027-08-04" }
+    expect:
+      - { update: complaint.stage2.extension, send_by: "2027-07-08T16:00:00Z" }
+      - { update: complaint.stage2.response, send_by: "2027-08-04T22:59:59.999Z" }
+    why: >-
+      Acknowledged on Monday 14 June 2027, so the response was due by the end of Monday 12 July (20 working days from
+      Tuesday 15 June). On Wednesday 7 July at 6:30pm the landlord sets a new date of Wednesday 4 August, within the
+      usual 20 extra working days. 6:30pm is after 5pm, so the extension update is due by 5pm BST on Thursday 8 July
+      (16:00Z). The response is due by the end of Wednesday 4 August, BST.

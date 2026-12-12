@@ -1,0 +1,26 @@
+# Acknowledging a request for a review. Format: schema/template.schema.json.
+id: stairs.review.acknowledge
+update: stairs.review.acknowledge
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've got your request to look again at your information request, ref {{reference}}. We expect
+      to reply by {{due_date}}.
+    full:
+      subject: "We'll look again at your request (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: request_received #}Thank you for asking us to look again at how we dealt with your request for {{information_requested}}.
+
+        {# must: when_to_expect #}We'll review it. We normally finish within 30 days, so we expect to reply by {{due_date}}. If we need longer, we'll tell you why.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should confirm they've got your request for a review. They should normally finish it within 30
+      calendar days.

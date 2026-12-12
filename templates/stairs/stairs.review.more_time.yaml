@@ -1,0 +1,27 @@
+# More time for a review. Format: schema/template.schema.json.
+id: stairs.review.more_time
+update: stairs.review.more_time
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: sorry, we need more time to finish looking again at your request, ref {{reference}}. This is
+      because {{delay_reason}}. We'll reply by {{due_date}}.
+    full:
+      subject: "We need more time for our review (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        We're sorry. We need more time to finish looking again at your request for {{information_requested}}.
+
+        {# must: reason #}This is because {{delay_reason}}.
+
+        {# must: new_timescale #}We now expect to reply by {{due_date}}.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      If your landlord needs more time for the review, they should tell you why, and when to expect the outcome.

@@ -1,0 +1,361 @@
+# STAIRs (Social Tenant Access to Information Requirements): what to tell a
+# tenant, and when, about an information request, a review, or a complaint
+# about the publication scheme. Housing associations only.
+#
+# The policy statement sets regulatory requirements through the Regulator of
+# Social Housing's Transparency, Influence and Accountability Standard. Its
+# "must" items are marked `guidance`, as Richard decided on 12 December 2026
+# (docs/decisions.md).
+#
+# Format: schema/plans.schema.json.
+
+family: stairs
+title: Social Tenant Access to Information Requirements (STAIRs)
+jurisdiction: england
+
+x-sources:
+  ch2_18: &ch2_18
+    title: "Social Tenant Access to Information Requirements: policy statement"
+    url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+    section: Chapter 2, paragraph 18 (acknowledge requests promptly)
+    ohom_register_id: rsh-stairs
+  ch2_19: &ch2_19
+    title: "Social Tenant Access to Information Requirements: policy statement"
+    url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+    section: Chapter 2, paragraph 19 (respond within 30 calendar days)
+    ohom_register_id: rsh-stairs
+  ch2_21: &ch2_21
+    title: "Social Tenant Access to Information Requirements: policy statement"
+    url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+    section: Chapter 2, paragraphs 19 to 21 (more time, refusals and delays)
+    ohom_register_id: rsh-stairs
+  ch2_23: &ch2_23
+    title: "Social Tenant Access to Information Requirements: policy statement"
+    url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+    section: Chapter 2, paragraph 23 (accessible formats)
+    ohom_register_id: rsh-stairs
+  ch2_24: &ch2_24
+    title: "Social Tenant Access to Information Requirements: policy statement"
+    url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+    section: Chapter 2, paragraph 24 (other sources of information)
+    ohom_register_id: rsh-stairs
+  ch2_26: &ch2_26
+    title: "Social Tenant Access to Information Requirements: policy statement"
+    url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+    section: Chapter 2, paragraphs 26 and 27 (reviews)
+    ohom_register_id: rsh-stairs
+  ch2_28: &ch2_28
+    title: "Social Tenant Access to Information Requirements: policy statement"
+    url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+    section: Chapter 2, paragraph 28 (the right to go to the Housing Ombudsman)
+    ohom_register_id: rsh-stairs
+  ch1_8: &ch1_8
+    title: "Social Tenant Access to Information Requirements: policy statement"
+    url: https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement
+    section: Chapter 1, paragraphs 5 to 8 (complaints about the publication scheme)
+    ohom_register_id: rsh-stairs
+
+  no_review: &no_review
+    legal: { by: null, on: null }
+    residents: { by: null, on: null }
+
+updates:
+  # ------------------------------------------------------------ Information requests
+  - id: stairs.request.acknowledge
+    version: 1
+    label: Acknowledge the information request, and say when to expect a reply
+    resident_label: Your landlord must acknowledge your request promptly
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*ch2_18]
+    trigger:
+      code: clock_started
+      clock: stairs.request.respond
+      text: When the landlord receives the request
+    send_by:
+      type: next_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: request_received
+        text: That we’ve got the request, and what we understand it to be
+        basis: guidance
+        sources: [*ch2_18]
+      - id: when_to_expect
+        text: The date by which we must reply
+        basis: good_practice
+    channels:
+      allowed: [email, letter, portal, text]
+      must_be_in_writing: false
+    templates: [stairs.request.acknowledge]
+    ohom_activities: ["14.9.2"]
+    effective_from: "2027-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: stairs.request.more_time
+    version: 1
+    label: If you need more time, explain why and when to expect a reply
+    resident_label: If your landlord needs more time, they must tell you why, and when to expect a reply
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*ch2_21]
+    trigger:
+      code: event
+      event: extension_agreed
+      clocks: [stairs.request.respond]
+      text: When the landlord decides it needs more time, in exceptional circumstances
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: reason
+        text: Why we need more time
+        basis: guidance
+        sources: [*ch2_21]
+      - id: new_timescale
+        text: When to expect a reply
+        basis: guidance
+        sources: [*ch2_21]
+    channels:
+      allowed: [email, letter, portal, text]
+      must_be_in_writing: false
+    templates: [stairs.request.more_time]
+    ohom_activities: ["14.9.4"]
+    effective_from: "2027-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: stairs.request.response
+    version: 1
+    label: Reply to the request, with reasons for anything withheld
+    resident_label: Your landlord must reply within 30 calendar days, and explain any information they won’t share
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*ch2_19, *ch2_21]
+    trigger:
+      code: clock_started
+      clock: stairs.request.respond
+      text: When the landlord receives the request
+    send_by:
+      type: clock
+      clock: stairs.request.respond
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: information
+        text: The information, or where to find it
+        basis: guidance
+        sources: [*ch2_19]
+      - id: withheld_and_why
+        text: Anything we’re not sharing, and why
+        basis: guidance
+        sources: [*ch2_21]
+      - id: other_sources
+        text: Other places they may find relevant information
+        basis: guidance
+        sources: [*ch2_24]
+      - id: other_formats
+        text: That we can provide it in another format
+        basis: guidance
+        sources: [*ch2_23]
+      - id: how_to_ask_for_review
+        text: How to ask us to look at it again if they’re unhappy
+        basis: good_practice
+    channels:
+      allowed: [email, letter, portal]
+      must_be_in_writing: false
+    templates: [stairs.request.response]
+    ohom_activities: ["14.9.3", "14.9.5"]
+    effective_from: "2027-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  # ------------------------------------------------------------ Reviews
+  - id: stairs.review.acknowledge
+    version: 1
+    label: Acknowledge the request for a review, and say when to expect the outcome
+    resident_label: Your landlord should confirm they’ve got your request for a review, and when to expect the outcome
+    basis: good_practice
+    open_housing_suggestion: true
+    sources: []
+    trigger:
+      code: clock_started
+      clock: stairs.review.respond
+      text: When the landlord receives the request for a review
+    send_by:
+      type: next_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: request_received
+        text: That we’ve got the request for a review
+        basis: good_practice
+      - id: when_to_expect
+        text: When we normally expect to finish the review
+        basis: guidance
+        sources: [*ch2_26]
+    channels:
+      allowed: [email, letter, portal, text]
+      must_be_in_writing: false
+    templates: [stairs.review.acknowledge]
+    ohom_activities: ["14.9.6"]
+    effective_from: "2027-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: stairs.review.more_time
+    version: 1
+    label: If the review needs more time, explain why and when to expect the outcome
+    resident_label: If your landlord needs more time for the review, they should tell you why, and when to expect the outcome
+    basis: good_practice
+    open_housing_suggestion: true
+    sources: []
+    trigger:
+      code: event
+      event: extension_agreed
+      clocks: [stairs.review.respond]
+      text: When the landlord decides the review needs more time
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: reason
+        text: Why we need more time
+        basis: good_practice
+      - id: new_timescale
+        text: When to expect the outcome
+        basis: good_practice
+    channels:
+      allowed: [email, letter, portal, text]
+      must_be_in_writing: false
+    templates: [stairs.review.more_time]
+    ohom_activities: ["14.9.6"]
+    effective_from: "2027-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: stairs.review.outcome
+    version: 1
+    label: The review outcome, including the right to go to the Housing Ombudsman
+    resident_label: Your landlord should tell you the outcome of the review, normally within 30 calendar days, and that you can go to the Housing Ombudsman
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*ch2_26, *ch2_28]
+    trigger:
+      code: clock_started
+      clock: stairs.review.respond
+      text: When the landlord receives the request for a review
+    send_by:
+      type: clock
+      clock: stairs.review.respond
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: outcome
+        text: The outcome of the review, and the reasons
+        basis: good_practice
+      - id: ombudsman
+        text: That they can go to the Housing Ombudsman if they’re still unhappy, and how
+        basis: guidance
+        sources: [*ch2_28]
+    channels:
+      allowed: [email, letter, portal]
+      must_be_in_writing: false
+    templates: [stairs.review.outcome]
+    ohom_activities: ["14.9.6"]
+    effective_from: "2027-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  # ------------------------------------------------------------ Publication scheme complaints
+  - id: stairs.publication.acknowledge
+    version: 1
+    label: Acknowledge the complaint about the publication scheme, and say when to expect the outcome
+    resident_label: Your landlord should confirm they’ve got your complaint, and when to expect the outcome
+    basis: good_practice
+    open_housing_suggestion: true
+    sources: []
+    trigger:
+      code: clock_started
+      clock: stairs.publication_scheme.review
+      text: When the landlord receives the complaint
+    send_by:
+      type: next_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: complaint_received
+        text: That we’ve got the complaint, and what information it’s about
+        basis: good_practice
+      - id: when_to_expect
+        text: When we normally expect to finish looking into it
+        basis: guidance
+        sources: [*ch1_8]
+    channels:
+      allowed: [email, letter, portal, text]
+      must_be_in_writing: false
+    templates: [stairs.publication.acknowledge]
+    ohom_activities: ["14.9.1", "14.9.6"]
+    effective_from: "2026-10-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: stairs.publication.outcome
+    version: 1
+    label: The outcome of the complaint, including the right to go to the Housing Ombudsman
+    resident_label: Your landlord should tell you the outcome, normally within 30 calendar days, and that you can go to the Housing Ombudsman
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*ch1_8]
+    trigger:
+      code: clock_started
+      clock: stairs.publication_scheme.review
+      text: When the landlord receives the complaint
+    send_by:
+      type: clock
+      clock: stairs.publication_scheme.review
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: outcome
+        text: The outcome, and the reasons
+        basis: good_practice
+      - id: ombudsman
+        text: That they can go to the Housing Ombudsman if they’re still unhappy, and how
+        basis: guidance
+        sources: [*ch1_8]
+    channels:
+      allowed: [email, letter, portal]
+      must_be_in_writing: false
+    templates: [stairs.publication.outcome]
+    ohom_activities: ["14.9.1", "14.9.6"]
+    effective_from: "2026-10-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+plans:
+  - situation: stairs-information-request
+    updates: [stairs.request.acknowledge, stairs.request.more_time, stairs.request.response]
+  - situation: stairs-review-request
+    updates: [stairs.review.acknowledge, stairs.review.more_time, stairs.review.outcome]
+  - situation: stairs-publication-complaint
+    updates: [stairs.publication.acknowledge, stairs.publication.outcome]

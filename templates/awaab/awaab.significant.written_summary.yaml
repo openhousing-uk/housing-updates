@@ -1,0 +1,57 @@
+# The written summary after an investigation, when action is needed.
+# Format: schema/template.schema.json.
+id: awaab.significant.written_summary
+update: awaab.significant.written_summary
+note: When the investigation found something that needs action. If no action is needed, use awaab.significant.written_summary.no_action.
+credit: >-
+  Adapted from the written summary template in section 7.2 of "Awaab’s Law Phase 2: Guidance for social
+  landlords" (Ministry of Housing, Communities and Local Government), published under the Open Government Licence v3.0.
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've finished looking into the problem you reported. Ref {{reference}}. We're sending you a
+      written summary of what we found and what we'll do. Questions? Call {{contact_phone}}.
+    full:
+      subject: "What we found, and what we'll do (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        You told us about the {{issue}} at {{address}} on {{reported_date}}. We've looked into it under Awaab's Law. This letter tells you what we found and what we'll do.
+
+        {{> awaabs-law}}
+
+        ## What we found
+
+        {{findings}}
+
+        {# must: hazard_found #}{{hazard_found}}
+
+        ## What we've done already
+
+        {{safety_steps}}
+
+        ## Fixing the problem
+
+        {# must: action_and_timescale #}We will {{work_description}}. We aim to start on {{start_date}} and finish by {{finish_date}}. We'll contact you to agree a time.
+
+        ## Stopping it coming back
+
+        We will also {{preventative_work}}. We'll write to you with the dates.
+
+        ## How to keep safe until then
+
+        {# must: keep_safe #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}.
+
+        If we can't make your home safe in time, we'll offer you somewhere else to stay, at no cost to you.
+
+        {# must: how_to_contact #}{{> contact-us}}
+
+        {# must: how_to_complain #}{{> how-to-complain}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must give you a written summary within 3 working days of finishing the investigation. It must
+      say what they found, what they'll do, when they aim to start and finish, and how to contact them.

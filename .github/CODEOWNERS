@@ -1,0 +1,12 @@
+# Who is asked to review changes. See GOVERNANCE.md (milestone 4).
+# The last matching line wins, so the general rule comes first.
+
+# Every change: the stewards
+*                       @openhousing-uk/stewards
+
+# Plans, wording and their tests. A legal reviewer and a residents' panel can be
+# added here when they come forward.
+/plans/                 @openhousing-uk/stewards
+/templates/             @openhousing-uk/stewards
+/content/               @openhousing-uk/stewards
+/tests/golden/          @openhousing-uk/stewards

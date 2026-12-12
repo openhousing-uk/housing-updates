@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/content.schema.json",
+  "title": "Housing updates shared content",
+  "description": "Wording used in more than one template, written once and included with {{> id}}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "basis", "needs_review", "sources", "text"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 3 },
+    "basis": { "$ref": "common.schema.json#/$defs/basis" },
+    "needs_review": { "$ref": "common.schema.json#/$defs/needs_review" },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" },
+    "licence": { "description": "Credit for wording adapted from someone else's, such as GOV.UK under the Open Government Licence.", "type": "string" },
+    "text": {
+      "type": "object",
+      "required": ["en"],
+      "propertyNames": { "$ref": "common.schema.json#/$defs/language" },
+      "additionalProperties": { "type": "string", "minLength": 20 }
+    }
+  },
+  "if": { "properties": { "basis": { "enum": ["law", "guidance"] } } },
+  "then": { "properties": { "sources": { "type": "array", "minItems": 1 } } }
+}

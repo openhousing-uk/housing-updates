@@ -1,0 +1,32 @@
+# The outcome of a review. Format: schema/template.schema.json.
+id: stairs.review.outcome
+update: stairs.review.outcome
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've finished looking again at your request for information, ref {{reference}}. Please check
+      your email or post. Questions? Call {{contact_phone}}.
+    full:
+      subject: "We've looked again at your request (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        You asked us to look again at how we dealt with your request for {{information_requested}}.
+
+        ## What we decided
+
+        {# must: outcome #}{{review_outcome}}
+
+        ## If you're still not happy
+
+        {# must: ombudsman #}You can ask the Housing Ombudsman to look at it. {{> housing-ombudsman}}
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should tell you the outcome of the review, normally within 30 calendar days. They should tell you
+      that you can go to the Housing Ombudsman if you're still unhappy.

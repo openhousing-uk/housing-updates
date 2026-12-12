@@ -1,0 +1,30 @@
+# More time to respond at stage 1. Format: schema/template.schema.json.
+id: complaint.stage1.extension
+update: complaint.stage1.extension
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: sorry, we need more time to reply to your complaint, ref {{reference}}. This is because
+      {{delay_reason}}. We'll reply by {{due_date}}. Housing Ombudsman: 0300 111 3000.
+    full:
+      subject: "We need more time to reply to your complaint (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        We're sorry. We need more time to reply to your complaint properly.
+
+        {# must: reason #}This is because {{delay_reason}}.
+
+        {# must: new_timescale #}We now expect to reply by {{due_date}}. We'll keep you updated until then.
+
+        {# must: ombudsman_contact #}{{> housing-ombudsman}}
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      If your landlord needs more time, they must tell you the new date and explain why. They must also give you the
+      Housing Ombudsman's contact details.

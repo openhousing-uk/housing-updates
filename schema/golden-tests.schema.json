@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/golden-tests.schema.json",
+  "title": "Housing updates golden tests",
+  "description": "Hand-worked cases for one family: a situation, a start time and some events give an expected list of updates with send-by times. Every send_by was worked out by hand and is explained in why.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["family", "cases"],
+  "properties": {
+    "family": { "enum": ["awaab", "complaint", "stairs"] },
+    "cases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/case" } }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "situation", "started", "events", "why"],
+      "properties": {
+        "name": { "type": "string", "minLength": 10 },
+        "situation": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "started": { "$ref": "common.schema.json#/$defs/instant" },
+        "hazard": { "type": "string", "pattern": "^[a-z_]+$" },
+        "landlord": { "enum": ["private_registered_providers", "local_authorities"] },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["event", "at"],
+            "properties": {
+              "event": { "anyOf": [{ "$ref": "common.schema.json#/$defs/event" }, { "enum": ["clock_at_risk"] }] },
+              "at": { "$ref": "common.schema.json#/$defs/instant" },
+              "clock": { "description": "For clock_at_risk and extension_agreed: which Housing clocks rule.", "$ref": "common.schema.json#/$defs/clock_rule_id" },
+              "until": { "description": "For extension_agreed: the new date, in London.", "$ref": "common.schema.json#/$defs/date" }
+            }
+          }
+        },
+        "preferences": {
+          "description": "The resident's preferences, for deliver() (milestone 2).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "channels": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/channel" } },
+            "formats": { "type": "array", "items": { "enum": ["large_print", "easy_read", "translation", "braille", "british_sign_language"] } }
+          }
+        },
+        "expect": {
+          "description": "Every update whose trigger has happened, in order of send_by, then trigger time.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["update", "send_by"],
+            "properties": {
+              "update": { "$ref": "common.schema.json#/$defs/update_id" },
+              "send_by": { "$ref": "common.schema.json#/$defs/instant" },
+              "deliver": {
+                "description": "What deliver() should return, for cases about quiet hours and channels (checked from milestone 2).",
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["at", "channel"],
+                "properties": {
+                  "at": { "$ref": "common.schema.json#/$defs/instant" },
+                  "channel": { "$ref": "common.schema.json#/$defs/channel" },
+                  "also_in_writing": { "$ref": "common.schema.json#/$defs/channel" }
+                }
+              }
+            }
+          }
+        },
+        "expect_not_covered": { "enum": ["not_in_force", "hazard_not_covered", "landlord_not_covered"] },
+        "why": { "type": "string", "minLength": 20 }
+      },
+      "oneOf": [{ "required": ["expect"] }, { "required": ["expect_not_covered"] }]
+    }
+  }
+}

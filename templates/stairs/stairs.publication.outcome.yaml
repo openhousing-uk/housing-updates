@@ -1,0 +1,32 @@
+# The outcome of a complaint about the publication scheme. Format: schema/template.schema.json.
+id: stairs.publication.outcome
+update: stairs.publication.outcome
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've finished looking into your complaint about information we publish, ref {{reference}}.
+      Please check your email or post.
+    full:
+      subject: "Your complaint about information we publish (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        You told us that we haven't published {{information_requested}}.
+
+        ## What we decided
+
+        {# must: outcome #}{{review_outcome}}
+
+        ## If you're still not happy
+
+        {# must: ombudsman #}You can ask the Housing Ombudsman to look at it. {{> housing-ombudsman}}
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should tell you the outcome, normally within 30 calendar days. They should tell you that you can go
+      to the Housing Ombudsman if you're still unhappy.

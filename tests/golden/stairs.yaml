@@ -1,0 +1,86 @@
+# Golden test cases for STAIRs. Every tenant and request is made up. Worked out
+# by hand: see the notes at the top of awaab.yaml for how send_by works and how
+# times are written. STAIRs counts calendar days, starting the day after the
+# request, and doesn't move a deadline that falls at a weekend or on a bank
+# holiday (Housing clocks, decisions 1 and 2).
+#
+# Format: schema/golden-tests.schema.json.
+
+family: stairs
+cases:
+  - name: Information request received on the first day STAIRs requests apply
+    situation: stairs-information-request
+    landlord: private_registered_providers
+    started: "2027-04-01T09:00:00+01:00"
+    events: []
+    expect:
+      - { update: stairs.request.acknowledge, send_by: "2027-04-02T16:00:00Z" }
+      - { update: stairs.request.response, send_by: "2027-05-01T22:59:59.999Z" }
+    why: >-
+      Thursday 1 April 2027. The acknowledgement is due by 5pm on the next working day, Friday 2 April (BST, 16:00Z).
+      The response is due within 30 calendar days, starting Friday 2 April, so day 30 is Saturday 1 May. It isn't moved
+      to a working day, so it's due by the end of Saturday 1 May, BST.
+
+  - name: Information request the day before STAIRs requests apply
+    situation: stairs-information-request
+    landlord: private_registered_providers
+    started: "2027-03-31T12:00:00+01:00"
+    events: []
+    expect_not_covered: not_in_force
+    why: >-
+      Information requests under STAIRs apply from 1 April 2027. A request on Wednesday 31 March 2027 starts no clock.
+
+  - name: Information request to a council landlord
+    situation: stairs-information-request
+    landlord: local_authorities
+    started: "2027-06-01T10:00:00+01:00"
+    events: []
+    expect_not_covered: landlord_not_covered
+    why: >-
+      STAIRs applies to housing associations (private registered providers), not councils, so there's no plan to follow.
+
+  - name: Information request that needs more time
+    situation: stairs-information-request
+    landlord: private_registered_providers
+    started: "2027-09-15T14:00:00+01:00"
+    events:
+      - { event: extension_agreed, clock: stairs.request.respond, at: "2027-10-08T11:00:00+01:00", until: "2027-10-29" }
+    expect:
+      - { update: stairs.request.acknowledge, send_by: "2027-09-16T16:00:00Z" }
+      - { update: stairs.request.more_time, send_by: "2027-10-08T16:00:00Z" }
+      - { update: stairs.request.response, send_by: "2027-10-29T22:59:59.999Z" }
+    why: >-
+      Received on Wednesday 15 September 2027: acknowledge by 5pm on Thursday 16 September (16:00Z). The response was due
+      on day 30 counting from Thursday 16 September: Friday 15 October. On Friday 8 October at 11am the landlord decides
+      it needs more time to get information from a managing agent, and sets Friday 29 October. Tell the tenant by 5pm
+      that day. The response is then due by the end of Friday 29 October, still BST (the clocks go back on 31 October).
+
+  - name: Review requested on Christmas Eve, then more time needed
+    situation: stairs-review-request
+    landlord: private_registered_providers
+    started: "2027-12-24T15:00:00Z"
+    events:
+      - { event: extension_agreed, clock: stairs.review.respond, at: "2028-01-20T16:59:00Z", until: "2028-02-04" }
+    expect:
+      - { update: stairs.review.acknowledge, send_by: "2027-12-29T17:00:00Z" }
+      - { update: stairs.review.more_time, send_by: "2028-01-20T17:00:00Z" }
+      - { update: stairs.review.outcome, send_by: "2028-02-04T23:59:59.999Z" }
+    why: >-
+      Received on Friday 24 December 2027. The next working day is Wednesday 29 December, because 27 and 28 December are
+      bank holidays, so acknowledge by 5pm then. The review would normally be due on day 30 counting from Saturday 25
+      December: Sunday 23 January 2028. On Thursday 20 January at 4:59pm, one minute before 5pm, the landlord decides it
+      needs more time and sets Friday 4 February; tell the tenant by 5pm that day. The outcome is due by the end of
+      Friday 4 February, GMT.
+
+  - name: Publication scheme complaint at the first moment the publication scheme applies
+    situation: stairs-publication-complaint
+    landlord: private_registered_providers
+    started: "2026-10-01T00:00:00+01:00"
+    events: []
+    expect:
+      - { update: stairs.publication.acknowledge, send_by: "2026-10-02T16:00:00Z" }
+      - { update: stairs.publication.outcome, send_by: "2026-10-31T23:59:59.999Z" }
+    why: >-
+      Midnight at the start of Thursday 1 October 2026, BST. Acknowledge by 5pm on Friday 2 October (16:00Z). The review
+      is normally due on day 30 counting from Friday 2 October: Saturday 31 October. The clocks went back on Sunday 25
+      October, so the end of that day is 23:59:59.999Z.

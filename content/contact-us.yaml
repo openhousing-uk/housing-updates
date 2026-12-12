@@ -1,0 +1,16 @@
+# Who to contact. Included at the end of most full templates with {{> contact-us}}.
+#
+# Format: schema/content.schema.json.
+
+id: contact-us
+title: Who to contact
+basis: good_practice
+needs_review: []
+sources: []
+text:
+  en: |-
+    ## Who to contact
+
+    If you have a question, or anything changes, please get in touch. You can speak to {{staff_name}}, {{staff_role}}. Call {{contact_phone}}, email {{contact_email}} or go to {{contact_url}}. Our reference is {{reference}}.
+
+    We can send this in large print, easy read, braille or another language. Just ask.

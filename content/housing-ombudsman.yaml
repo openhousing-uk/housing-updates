@@ -1,0 +1,23 @@
+# The Housing Ombudsman's contact details for residents. Included with
+# {{> housing-ombudsman}}. Opening hours change, so they're not given here.
+# Check the details at https://www.housing-ombudsman.org.uk/contact-us/
+# before each release.
+#
+# Format: schema/content.schema.json.
+
+id: housing-ombudsman
+title: The Housing Ombudsman
+basis: guidance
+needs_review: []
+sources:
+  - title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraphs 3.7, 6.5 and 6.16 (the Ombudsman's contact details)
+    ohom_register_id: complaint-handling-code
+  - title: Housing Ombudsman Service, Contact us
+    url: https://www.housing-ombudsman.org.uk/contact-us/
+    section: null
+    ohom_register_id: complaint-handling-code
+text:
+  en: |-
+    The Housing Ombudsman can look at complaints about social landlords. It is free to use and does not take sides. Call 0300 111 3000 or go to housing-ombudsman.org.uk.

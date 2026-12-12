@@ -1,0 +1,120 @@
+# Decisions and questions
+
+This file records choices made where `SPEC.md` is silent, and questions for Richard. Newest milestone first. Notes on what each source says are in `docs/sources.md`.
+
+## Questions for Richard
+
+Nothing has been changed or claimed as a legal duty without your agreement. Where I wasn't sure whether something is law, guidance or good practice, I marked it as the weaker one, as the spec asks.
+
+### Open
+
+- **Who should check the "keep safe" wording** (question 7). Richard doesn't know yet (12 December 2026). Until someone is found, the three blocks stay marked `needs_review: health`, their reviews stay empty and the page will show "not yet reviewed" (decision 4). The suggestion is an environmental health officer at a council, for all three blocks: they deal with damp, mould and home hazards every day. The Chartered Institute of Environmental Health could help find one. A Gas Safe registered engineer could also check the gas steps. The wording sticks closely to its published sources (UKHSA, GOV.UK and National Gas), which keeps the risk low while it waits.
+
+### Answered 12 December 2026
+
+1. **The Complaint Handling Code and STAIRs are both `guidance`.** No change: every item from both was already marked `guidance`.
+2. **Good-practice timings:** use the defaults (within 1 hour for an emergency; the same working day by 5pm; the next working day by 5pm). No change.
+3. **The written summary** goes by letter, email or portal, not text, and a portal message counts. No change.
+4. **24 hours' written notice of a visit isn't law.** "Inspection booked" stays good practice. No change.
+5. **Supplementary work:** "booked" stays `guidance` and "done" stays `law` (regulation 14(4)). No change.
+6. **Yes to both, in milestone 2:** add an update for regulation 14(5) (a document saying the work is no longer needed, and why, as soon as reasonably practicable), and model regulation 9(1) (no written summary is needed if all the work is finished within 3 working days; the tenant must still be told it's done).
+7. **Health reviewer:** not known yet (see Open).
+8. **Spotlight reports:** you downloaded all five, and I read them (notes in `docs/sources.md`). **None gives a contact timing,** so every good-practice timing stays Open Housing's suggestion. The damp and mould report (2021) backs several good-practice updates, so it's now a source on: inspection booked (and the date and time item), a failed visit, running late, supplementary work booked (explaining why it's needed), and both "work done" updates (checking back afterwards). Two template changes follow it: the inspection booked template now says to offer a choice of times and not to send an appointment by letter alone unless the resident asked; and the "no further action" written summary now offers a copy of the inspection report. The reports aren't in the operating model's regulation register, so these sources use the Housing Ombudsman's entry, `complaint-handling-code`. 
+9. **STAIRs responses** tell the tenant they can ask for a review, as good practice. No change.
+10. **Gas and carbon monoxide:** added to `content/keep-safe-emergency.yaml` from National Gas's emergency contacts page (<https://www.nationalgas.com/emergency-contacts>): what to do if you smell gas, what to do if a carbon monoxide alarm goes off, and the free 24-hour number, 0800 111 999. The page grants no licence to reuse its text, so the steps are in our own words, credited as the source. Sources may now be on `www.nationalgas.com` as well as legislation.gov.uk, GOV.UK and the Housing Ombudsman. The block stays `good_practice` and `needs_review: health`.
+11. **Publishing the clocks packages:** agreed. When they're on npm, or a new tag ships `src`, this project drops the submodule.
+12. **Appointment reminder: yes, in milestone 2.** Add a good-practice update reminding the resident the day before a visit (Housing Ombudsman, knowledge and information management report, recommendation 21, which suggests a text message the day before). The `inspection_booked` and `works_booked` events gain an `appointment_at` time, so the planner can work out when the reminder is due.
+
+## Decisions for Richard (answered 12 December 2026)
+
+1. **Name and address:** Housing updates at `updates.openhousing.org.uk`. The schemas' `$id`s use it. It will be set once, in `site/site.json`, when the page is built (milestone 3), as in Housing clocks.
+2. **Depending on Housing clocks:** a tagged Git version for now (see below).
+3. **Good-practice timings:** few, based on the Housing Ombudsman's and the government's published expectations, and anything else labelled as Open Housing's suggestion.
+4. **Reviewers:** not yet. Every update has `review: { legal: { by: null, on: null }, residents: { by: null, on: null } }`, and the page will show "not yet reviewed".
+5. **Licences:** Apache 2.0 for code (`LICENSE`), CC BY 4.0 for plans, templates, content, schemas and tests (`LICENSE-DATA`). Both are the official texts, copied from Housing clocks. `@openhousing/updates` is `Apache-2.0 AND CC-BY-4.0`, because it ships the data. Wording adapted from GOV.UK is credited under the Open Government Licence (see "Templates").
+6. **Languages:** England and English only, but templates and shared content are keyed by language (`languages.en`, `text.en`) from the start.
+7. **Agentic-Housing:** not used.
+
+## Milestone 1 decisions
+
+### Depending on Housing clocks
+
+- **The clocks repository is a Git submodule at `vendor/housing-clocks`, checked out at the `v0.1.0` tag,** and its two packages are in this pnpm workspace (`pnpm-workspace.yaml`). `@openhousing/updates` depends on them as `workspace:*`.
+- **Why not a plain Git dependency:** pnpm can install a package from a subfolder of a tagged repository, and I tried it. But the clocks packages list only `dist` and `data` in `files`, and `dist` isn't committed, so what pnpm installs has no code. Their `workspace:*` link between the two packages also needs an override. The submodule avoids both, with no change to the clocks repository.
+- **To move to a new clocks version:** `git -C vendor/housing-clocks fetch --tags && git -C vendor/housing-clocks checkout v0.2.0`, run `pnpm install` and `pnpm check`, and commit the new submodule pointer. `pnpm validate` will fail if a plan uses a rule or situation id the new version doesn't have.
+- **To switch to npm:** remove the submodule and the second line of `pnpm-workspace.yaml`, and depend on the published versions.
+- **CI** checks out the submodule (`submodules: true`).
+
+### Plan format
+
+- **One file per family** (`plans/awaab.yaml`, `plans/complaint-handling-code.yaml`, `plans/stairs.yaml`). Each defines its **updates once**, and then lists **plans**: for each Housing clocks situation, the update ids it gets. Several situations share updates (the written summary appears in seven Awaab's Law plans), so defining them once keeps the wording and sources in one place.
+- **Every one of the 16 Housing clocks situations has a plan.** `pnpm validate` fails if one is missing, or if a plan names a situation clocks doesn't have.
+- **Fields added to the spec's format** (all checked by `schema/plans.schema.json`):
+  - `open_housing_suggestion`: true when good practice has no published source (decision 3). Good practice with no sources must say so.
+  - `urgent`: quiet hours don't apply (the emergency acknowledgement and the emergency offer of somewhere to stay).
+  - `send_by.set_by`: who sets the timing: `clocks` (the law or the Code, through Housing clocks), `guidance` or `open_housing`. A legal deadline is always `clocks`.
+  - `send_by.type: trigger_clock`: the due time of whichever clock the trigger was about. Used for the emergency offer of somewhere else to stay, which follows either the 24-hour emergency clock or the emergency safety work clock.
+  - `trigger.clocks`: for `clock_at_risk` and `event`, only these clocks (for example, an extension to the stage 1 response, not stage 2).
+  - `must_include[].id`, to match the marker in the template, and `must_include[].templates`, when an item applies to only one of an update's templates (the written summary says either what we'll do or why no action is needed).
+  - The pack header `family`, `title` and `jurisdiction`, as in Housing clocks, and `x-` keys for shared YAML anchors, which are left out of the compiled files.
+- **Events.** The spec's list, plus `supplementary_work_booked`, `supplementary_work_completed`, `complaint_acknowledged` and `escalation_acknowledged`. Where an event has the same name as a Housing clocks start code (`investigation_concluded`, `complaint_acknowledged`, `escalation_acknowledged`), a clock that starts on that code starts when the event happens. A clock that starts the same way as the situation starts with it.
+- **Extensions.** An `extension_agreed` event names the clock and the new date (`until`, a London date). The response is then due by the end of that day. The planner doesn't check the new date against the Code's usual limit, or that the extension update goes before the original deadline; it may in milestone 2.
+- **"Running late"** is for the investigation and supplementary work deadlines. When a safety work deadline is at risk, the offer of somewhere else to stay says sorry and why, so the resident gets one update, not two. A golden test found this: my first version sent both.
+- **Channels.** The written summary and both complaint responses must be in writing and allow letter, email and portal. The offers of somewhere else to stay must be in writing (regulation 17's advice is a document) but allow a phone call too: phone first, then write. `in_person` isn't allowed for any update yet, because handing over a letter is a letter.
+
+### Basis
+
+- **Law:** the written summaries (regulation 9), telling the tenant about the timing of safety work and when it's done (regulation 14), and the offers of somewhere else to stay with advice on keeping safe (regulations 16 and 17).
+- **Guidance:** everything from the Complaint Handling Code and STAIRs (question 1), telling the tenant when we couldn't get in (guidance 5.2), supplementary work booked (question 5).
+- **Good practice:** the Awaab's Law acknowledgements, inspection booked, running late, and the STAIRs acknowledgements of reviews and publication complaints. Acknowledging Awaab's Law reports is supported by the guidance's "keep the tenant updated throughout", so it lists that source, but no source requires an acknowledgement, so it isn't marked `guidance`. The two inspection-request acknowledgements have no source and are marked `open_housing_suggestion: true`.
+
+### Good-practice timings
+
+All are Open Housing's suggestion (`set_by: open_housing`), because no source I read gives a timing (question 2). They are few, as decision 3 asks:
+
+| Timing | Used for |
+| --- | --- |
+| **Within 1 hour** | Acknowledging an emergency hazard |
+| **The same working day, by 5pm** (or 5pm the next working day, if it happens after 5pm or on a non-working day) | Acknowledging a hazard report or inspection request; telling them a visit or work is booked; a failed visit; running late; telling them about an extension |
+| **The next working day, by 5pm** | Telling them work is finished; acknowledging STAIRs requests, reviews and publication complaints ("promptly" in the policy statement, with no number) |
+
+The 5pm end of the working day is in `delivery-rules.yaml`, not in code. Working days come from Housing clocks.
+
+### Templates
+
+- **One file per template, one folder per family** (`templates/awaab/`, `templates/complaint-handling-code/`, `templates/stairs/`), named after the template id. Each has `short`, `full` (`subject` and `body`, in Markdown) and `resident_explainer`, keyed by language.
+- **32 templates for 30 updates.** Two updates have two: the acknowledgement (damp and mould, with the health guidance; other hazards, with general advice) and the written summary (action needed; no further action).
+- **Syntax:** placeholders `{{name}}`, shared content `{{> id}}`, and must-include markers `{# must: id #}` just before the sentence. Markers are removed when a template is filled in.
+- **Placeholders** are listed once in `content/placeholders.yaml`, each with a description and a made-up typical example. There are 42.
+- **Shared content** is in `content/`: keeping safe from damp and mould, keeping safe in an emergency, keeping safe from other hazards, what Awaab's Law means, how to complain, the Housing Ombudsman, and who to contact.
+- **Forms by channel** are in `delivery-rules.yaml`: text and phone use the short form (for a phone call it's a script), email, letter and portal the full form.
+- **The written summary templates** (both, and the emergency one) start from the government's draft template in section 7.2 of the Awaab's Law Phase 2 guidance: the same parts in the same order, in our own words, credited in each template's `credit` field under the Open Government Licence v3.0. So is `content/awaabs-law.yaml`. `content/keep-safe-damp-mould.yaml` is adapted from the government's damp and mould health guidance, under the same licence.
+- **The Housing Ombudsman's contact details** are its phone number and website, from its contact page. Opening hours aren't given, because they change.
+
+### Checks (`pnpm templates:check`)
+
+- **Reading level: Flesch reading ease of at least 60** for every form of every template and every piece of shared content, filled in with the example values. 60 to 70 is "plain English", which most adults read easily. It's our own small implementation (`scripts/lib/readability.ts`), so there's no new dependency; headings and list items count as sentences. Today the lowest score is 61.9 (who to contact) and the average is 81.7.
+- **Text messages:** at most 300 characters filled in with the examples; no links except `{{contact_url}}`; and every one gives `{{reference}}`, so the resident can tell it's genuine.
+- **No words the writing guide rules out,** such as "decant", "remedial", "operative", "via" and "lifestyle".
+- **Every must-include item is marked** in each full form it applies to, and no marker is left over.
+- **Every channel an update allows has its form.**
+- **Placeholders and shared content** must be on the lists.
+- **Housing clocks ids:** `pnpm validate` checks every clocks rule id in a plan exists in the version this project depends on, belongs to the same family, and starts either with the situation or on a named event.
+
+### The planner (milestone 1 part)
+
+- The golden tests must run in CI in this milestone, so `packages/updates` has the core of `plan()`: it finds the updates whose triggers have happened and works out each send-by time, taking legal deadlines from `@openhousing/clocks`. Milestone 2 adds labels for the page, "when this happens" entries, `render()`, `deliver()` and `answer()`.
+- The compiled data (`packages/updates/data/*.json`) is committed, like Housing clocks' `rules.json`. `pnpm validate` fails if it's out of date with the YAML.
+- `pnpm deps:check` checks the package depends only on the two clocks packages, imports nothing else, reads no clock, and has no hard-coded dates or durations.
+
+### Golden tests
+
+- **27 cases**: 17 for Awaab's Law, 4 for complaints and 6 for STAIRs. They cover every situation and every update, bank holidays (Easter, May, August, Christmas and New Year), weekends, both clock changes, late-evening triggers, exactly 5pm, extensions, two failed visits, hazards not covered, a council landlord under STAIRs, and dates before the law applies.
+- Every `send_by` was worked out by hand before running the planner. The one disagreement was a mistake in the plan, not the arithmetic (see "Running late"), and the plan was fixed.
+- **Quiet hours:** two cases have `deliver` expectations (an urgent emergency text at 11:30pm, and a running-late text held until 8am). They're checked from milestone 2, when `deliver()` exists; until then they show as "todo".
+
+### Not done in milestone 1
+
+- A weekly check of `ohom_register_id`s and activity codes against the operating model, like Housing clocks' `rules:check`. The ids and codes used here were checked by hand against the operating model's register and activity list on 12 December 2026.
+- The page, the `/v1/` files and the Playwright and accessibility checks (milestone 3).
+- `README.md`, `CONTRIBUTING.md`, `GOVERNANCE.md` and `CHANGELOG.md` in full (milestone 4). There's a short README for now.

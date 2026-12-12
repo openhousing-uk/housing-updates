@@ -1,0 +1,3 @@
+[submodule "vendor/housing-clocks"]
+	path = vendor/housing-clocks
+	url = https://github.com/openhousing-uk/housing-clocks.git

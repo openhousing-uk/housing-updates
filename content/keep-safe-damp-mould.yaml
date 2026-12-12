@@ -1,0 +1,35 @@
+# How to keep safe from damp and mould until we fix it. Included in templates
+# with {{> keep-safe-damp-mould}}.
+#
+# From the government's health guidance on damp and mould. Only steps the
+# guidance gives are here: don't add tips of your own (docs/writing-guide.md).
+# It's a health matter, so it needs checking by someone qualified.
+#
+# Format: schema/content.schema.json.
+
+id: keep-safe-damp-mould
+title: How to keep safe until we fix it
+basis: guidance
+needs_review: [health]
+sources:
+  - title: "Understanding and addressing the health risks of damp and mould in the home"
+    url: https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2
+    section: "People at increased risk; Removing mould; Addressing condensation; Ventilation checklist; Responding with urgency and sensitivity"
+    ohom_register_id: awaabs-law
+licence: Adapted from GOV.UK guidance (MHCLG, DHSC and UKHSA), published under the Open Government Licence v3.0.
+text:
+  en: |-
+    ## How to keep safe until we fix it
+
+    Damp and mould can harm anyone's health. It's a bigger risk for babies and children, older people, pregnant women, and people with asthma or other breathing, heart or long-term conditions.
+
+    These steps may help until we fix the cause. They don't replace our repair.
+
+    - Wipe away water that collects on windows and walls.
+    - You can clean very small patches of mould with a mould and mildew cleaner. Don't use bleach. Wear gloves and a mask, and open the window.
+    - Leave larger areas of mould for us to deal with.
+    - Use extractor fans when you cook or wash, and keep the small vents in your windows open.
+    - Keep the kitchen and bathroom doors shut when you cook or wash.
+    - If you can, dry washing outside, and leave a small gap between furniture and outside walls.
+
+    If you're worried about anyone's health, speak to a doctor or pharmacist. You don't need a note from them for us to act.

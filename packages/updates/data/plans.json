@@ -1,0 +1,3195 @@
+{
+  "about": "Compiled from plans/*.yaml by `pnpm data:build`. Don't edit by hand. Format: schema/plans.schema.json.",
+  "families": [
+    {
+      "family": "awaab",
+      "title": "Awaab’s Law",
+      "jurisdiction": "england"
+    },
+    {
+      "family": "complaint",
+      "title": "Housing Ombudsman Complaint Handling Code",
+      "jurisdiction": "england"
+    },
+    {
+      "family": "stairs",
+      "title": "Social Tenant Access to Information Requirements (STAIRs)",
+      "jurisdiction": "england"
+    }
+  ],
+  "updates": [
+    {
+      "id": "awaab.significant.acknowledge",
+      "version": 1,
+      "label": "Acknowledge the report, and explain how to keep safe",
+      "resident_label": "Your landlord should confirm they’ve got your report, tell you what happens next, and explain how to keep safe",
+      "basis": "good_practice",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 1.4 (keep the tenant updated throughout; information on how to keep safe)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Understanding and addressing the health risks of damp and mould in the home",
+          "url": "https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2",
+          "section": "Responding with urgency and sensitivity",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "awaab.significant.investigate",
+        "text": "When the landlord finds out about the hazard"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "report_received",
+          "text": "That we’ve got the report, and what it’s about",
+          "basis": "good_practice"
+        },
+        {
+          "id": "awaabs_law_applies",
+          "text": "That Awaab’s Law applies, and the date by which we must finish investigating",
+          "basis": "good_practice"
+        },
+        {
+          "id": "what_happens_next",
+          "text": "What happens next, including that we may need to visit",
+          "basis": "good_practice"
+        },
+        {
+          "id": "keep_safe",
+          "text": "How to keep safe in the meantime",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 1.4 (keep the tenant updated throughout; information on how to keep safe)",
+              "ohom_register_id": "awaabs-law"
+            },
+            {
+              "title": "Understanding and addressing the health risks of damp and mould in the home",
+              "url": "https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2",
+              "section": "Responding with urgency and sensitivity",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "text": "How to contact us, and what to do if things get worse",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.significant.acknowledge",
+        "awaab.significant.acknowledge.other_hazard"
+      ],
+      "ohom_activities": [
+        "11.5.1",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.inspection_booked",
+      "version": 1,
+      "label": "Tell them when the inspection is, and what will happen",
+      "resident_label": "Your landlord should tell you the date and time of any visit, and what the inspector will do",
+      "basis": "good_practice",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 5.2 (access)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)",
+          "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf",
+          "section": "Keeping residents informed, pages 39 and 40, and recommendation 17",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "inspection_booked",
+        "text": "When the inspection is booked"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "date_and_window",
+          "text": "The date and time window of the visit",
+          "basis": "good_practice",
+          "sources": [
+            {
+              "title": "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)",
+              "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf",
+              "section": "Keeping residents informed, pages 39 and 40, and recommendation 17",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "what_inspector_will_do",
+          "text": "What the inspector will do, and why we need to get in",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 5.2 (access)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "rebook",
+          "text": "How to change the appointment, or have someone with them",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 5.2 (access)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.significant.inspection_booked"
+      ],
+      "ohom_activities": [
+        "11.5.2",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.written_summary",
+      "version": 1,
+      "label": "Written summary of what the investigation found",
+      "resident_label": "Your landlord must give you a written summary of what they found, within 3 working days of finishing the investigation",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 9 (written summary following investigation) and regulation 10 (giving documents)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Sections 7.1 to 7.3 (written summary, template and delivery)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "awaab.significant.summary",
+        "text": "When the investigation is finished"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "awaab.significant.summary",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "hazard_found",
+          "text": "Whether the investigation found a significant or emergency hazard and, if so, what it is",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 9(3)(a)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "action_and_timescale",
+          "text": "What further action we’ll take, and target dates to start and finish it",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 9(3)(b)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ],
+          "templates": [
+            "awaab.significant.written_summary"
+          ]
+        },
+        {
+          "id": "no_further_action",
+          "text": "That no further action is needed under Awaab’s Law, and why",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 9(3)(c)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ],
+          "templates": [
+            "awaab.significant.written_summary.no_action"
+          ]
+        },
+        {
+          "id": "how_to_contact",
+          "text": "How to contact us",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 9(3)(d)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "keep_safe",
+          "text": "How to keep safe until the work is done",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 7.4 (keeping the tenant updated)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ],
+          "templates": [
+            "awaab.significant.written_summary"
+          ]
+        },
+        {
+          "id": "how_to_complain",
+          "text": "How to complain, including to the Housing Ombudsman",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 7.5 (information on how to complain)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "letter",
+          "email",
+          "portal"
+        ],
+        "must_be_in_writing": true
+      },
+      "templates": [
+        "awaab.significant.written_summary",
+        "awaab.significant.written_summary.no_action"
+      ],
+      "ohom_activities": [
+        "11.5.4",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.safety_work_booked",
+      "version": 1,
+      "label": "Tell them when the safety work will be done",
+      "resident_label": "Your landlord must keep you informed about when the work will happen and how it’s going",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 14(1) and (2) (keeping the tenant informed about the timing and progress of required work)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 7.4 (keeping the tenant updated)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "works_booked",
+        "text": "When the safety work is booked"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "when_work_will_happen",
+          "text": "When the work will be done",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 14(1) and (2) (keeping the tenant informed about the timing and progress of required work)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "what_work",
+          "text": "What the work is",
+          "basis": "good_practice"
+        },
+        {
+          "id": "keep_safe",
+          "text": "How to keep safe until the work is done",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 7.4 (keeping the tenant updated)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "text": "How to contact us, and how to change the appointment",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.significant.safety_work_booked"
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.safety_work_done",
+      "version": 1,
+      "label": "Tell them the safety work is done",
+      "resident_label": "Your landlord must tell you when the work is finished",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 14(4) (telling the tenant the required work is completed)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "works_completed",
+        "text": "When the safety work is finished"
+      },
+      "send_by": {
+        "type": "next_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "work_done",
+          "text": "That the work is finished",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 14(4) (telling the tenant the required work is completed)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "whats_left",
+          "text": "Whether any other work is still to come",
+          "basis": "good_practice"
+        },
+        {
+          "id": "if_it_comes_back",
+          "text": "What to do if the problem comes back, and that we’ll check in",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 8.3 (following up after works)",
+              "ohom_register_id": "awaabs-law"
+            },
+            {
+              "title": "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)",
+              "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf",
+              "section": "Keeping residents informed, pages 39 and 40, and recommendation 17",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.significant.safety_work_done"
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.supplementary.work_booked",
+      "version": 1,
+      "label": "Tell them when the work to stop it coming back will be done",
+      "resident_label": "Your landlord should tell you when they’ll do any work to stop the problem coming back",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 14(1) and (2) (keeping the tenant informed about the timing and progress of required work)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 7.4 (keeping the tenant updated)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "supplementary_work_booked",
+        "text": "When the supplementary work is booked"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "when_work_will_happen",
+          "text": "When the work will start and finish",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 14(1) and (2) (keeping the tenant informed about the timing and progress of required work)",
+              "ohom_register_id": "awaabs-law"
+            },
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 7.4 (keeping the tenant updated)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "what_work",
+          "text": "What the work is, and why it’s needed",
+          "basis": "good_practice",
+          "sources": [
+            {
+              "title": "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)",
+              "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf",
+              "section": "Keeping residents informed, pages 39 and 40, and recommendation 17",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "text": "How to contact us, and how to change the appointment",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.supplementary.work_booked"
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.supplementary.work_done",
+      "version": 1,
+      "label": "Tell them the work to stop it coming back is done",
+      "resident_label": "Your landlord must tell you when the work is finished",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 14(4) (telling the tenant the required work is completed)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "supplementary_work_completed",
+        "text": "When the supplementary work is finished"
+      },
+      "send_by": {
+        "type": "next_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "work_done",
+          "text": "That the work is finished",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 14(4) (telling the tenant the required work is completed)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "if_it_comes_back",
+          "text": "What to do if the problem comes back, and that we’ll check in",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 8.3 (following up after works)",
+              "ohom_register_id": "awaabs-law"
+            },
+            {
+              "title": "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)",
+              "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf",
+              "section": "Keeping residents informed, pages 39 and 40, and recommendation 17",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.supplementary.work_done"
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.running_late",
+      "version": 1,
+      "label": "Explain why you’re running late, and what happens now",
+      "resident_label": "If your landlord can’t meet a time limit, they should tell you why, and what happens now",
+      "basis": "good_practice",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 1.4 (keep the tenant updated throughout; information on how to keep safe)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 14(1) and (2) (keeping the tenant informed about the timing and progress of required work)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)",
+          "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf",
+          "section": "Keeping residents informed, pages 39 and 40, and recommendation 17",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "clock_at_risk",
+        "clocks": [
+          "awaab.significant.investigate",
+          "awaab.significant.inspection_requested",
+          "awaab.renewed.investigate",
+          "awaab.supplementary.begin",
+          "awaab.supplementary.start"
+        ],
+        "text": "When staff expect to miss the deadline to investigate, or to start supplementary work"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "sorry_and_why",
+          "text": "That we’re late, sorry, and why",
+          "basis": "good_practice",
+          "sources": [
+            {
+              "title": "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)",
+              "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf",
+              "section": "Keeping residents informed, pages 39 and 40, and recommendation 17",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "what_happens_now",
+          "text": "What we’re doing now, and the new date we expect",
+          "basis": "good_practice"
+        },
+        {
+          "id": "keep_safe",
+          "text": "How to keep safe until then",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 1.4 (keep the tenant updated throughout; information on how to keep safe)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "how_to_complain",
+          "text": "How to complain, including to the Housing Ombudsman",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 7.5 (information on how to complain)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.significant.running_late"
+      ],
+      "ohom_activities": [
+        "11.5.4",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.access_failed",
+      "version": 1,
+      "label": "Tell them you couldn’t get in, and how to rebook",
+      "resident_label": "If your landlord couldn’t get into your home, they should tell you, and make it easy to rebook",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 5.2 (access)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)",
+          "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf",
+          "section": "Missed appointments, page 33",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "access_failed",
+        "text": "When a visit couldn’t go ahead because we couldn’t get in"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "we_tried",
+          "text": "That we tried to visit, and when",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 5.2 (access)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "why_access_matters",
+          "text": "Why we need to get in, and that delays could hold up the work",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 5.2 (access)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "how_to_rebook",
+          "text": "How to rebook, at a time that suits them, or with someone there to support them",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 5.2 (access)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.significant.access_failed"
+      ],
+      "ohom_activities": [
+        "11.5.2",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.alternative_accommodation",
+      "version": 1,
+      "label": "Offer somewhere else to stay, and how to keep safe",
+      "resident_label": "If the safety work can’t be done in time, your landlord must offer you somewhere else to stay, at no cost to you",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulations 15 and 16 (suitable alternative accommodation)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 17 (advice on what occupiers can do or avoid, given as a document)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 9.1 (alternative accommodation; keeping the tenant updated)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "clock_at_risk",
+        "clocks": [
+          "awaab.significant.safety_work"
+        ],
+        "text": "When staff expect the safety work won’t be finished in time"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "awaab.significant.safety_work",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "offer",
+          "text": "An offer of suitable alternative accommodation for the household, at no cost to them",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulations 15 and 16 (suitable alternative accommodation)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "text": "Why the work can’t be finished in time",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 9.1 (alternative accommodation; keeping the tenant updated)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "how_long",
+          "text": "How long we expect them to stay, and that we’ll keep them updated",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 9.1 (alternative accommodation; keeping the tenant updated)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "occupier_actions",
+          "text": "If anyone stays in the home, what they can do or avoid to reduce the risk",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 17 (advice on what occupiers can do or avoid, given as a document)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "phone",
+          "letter",
+          "email"
+        ],
+        "must_be_in_writing": true
+      },
+      "templates": [
+        "awaab.significant.alternative_accommodation"
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.4.4",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.inspection.request_acknowledged",
+      "version": 1,
+      "label": "Confirm the inspection request, and the new date for the investigation",
+      "resident_label": "If you ask for an inspection, your landlord must carry one out, and should confirm when",
+      "basis": "good_practice",
+      "open_housing_suggestion": true,
+      "sources": [],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "awaab.significant.inspection_requested",
+        "text": "When the tenant asks for a physical inspection"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "request_received",
+          "text": "That we’ve got the request for an inspection",
+          "basis": "good_practice"
+        },
+        {
+          "id": "new_due_date",
+          "text": "The date by which we must finish the investigation, including the inspection",
+          "basis": "good_practice"
+        },
+        {
+          "id": "what_happens_next",
+          "text": "That we’ll contact them to book a time",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.inspection.request_acknowledged"
+      ],
+      "ohom_activities": [
+        "11.5.2",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.renewed.request_acknowledged",
+      "version": 1,
+      "label": "Confirm the inspection request, and the date for the new investigation",
+      "resident_label": "If you ask for an inspection after an investigation without one, your landlord must investigate again, and should confirm when",
+      "basis": "good_practice",
+      "open_housing_suggestion": true,
+      "sources": [],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "awaab.renewed.investigate",
+        "text": "When the tenant asks for a physical inspection after an investigation without one"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "request_received",
+          "text": "That we’ve got the request for an inspection",
+          "basis": "good_practice"
+        },
+        {
+          "id": "new_due_date",
+          "text": "The date by which we must finish the new investigation",
+          "basis": "good_practice"
+        },
+        {
+          "id": "what_happens_next",
+          "text": "That we’ll contact them to book a time",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.renewed.request_acknowledged"
+      ],
+      "ohom_activities": [
+        "11.5.2",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.emergency.acknowledge",
+      "version": 1,
+      "label": "Acknowledge straight away, and explain how to keep safe",
+      "resident_label": "Your landlord should tell you straight away that they’re treating it as an emergency, and how to keep safe",
+      "basis": "good_practice",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 1.4 (keep the tenant updated throughout; information on how to keep safe)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "awaab.emergency",
+        "text": "When the landlord finds out about the hazard"
+      },
+      "send_by": {
+        "type": "offset",
+        "value": 1,
+        "unit": "hours",
+        "set_by": "open_housing"
+      },
+      "urgent": true,
+      "must_include": [
+        {
+          "id": "emergency",
+          "text": "That we’re treating it as an emergency",
+          "basis": "good_practice"
+        },
+        {
+          "id": "within_24_hours",
+          "text": "That we must investigate and make it safe within 24 hours, and by when",
+          "basis": "good_practice"
+        },
+        {
+          "id": "keep_safe",
+          "text": "How to keep safe now",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 1.4 (keep the tenant updated throughout; information on how to keep safe)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "emergency_contact",
+          "text": "Who to call, day or night, if it gets worse",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "phone",
+          "text",
+          "email"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.emergency.acknowledge"
+      ],
+      "ohom_activities": [
+        "01.6.1",
+        "11.4.1"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.emergency.made_safe",
+      "version": 1,
+      "label": "Tell them the home has been made safe",
+      "resident_label": "Your landlord must tell you when the work to make your home safe is finished",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 14(4) (telling the tenant the required work is completed)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "works_completed",
+        "text": "When the work to make the home safe is finished"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "made_safe",
+          "text": "That the work to make the home safe is finished",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 14(4) (telling the tenant the required work is completed)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "whats_left",
+          "text": "Whether any other work is still to come, and that a written summary will follow",
+          "basis": "good_practice"
+        },
+        {
+          "id": "if_it_comes_back",
+          "text": "What to do if the problem comes back",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "letter",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.emergency.made_safe"
+      ],
+      "ohom_activities": [
+        "11.4.1",
+        "11.4.2"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.emergency.next_steps",
+      "version": 1,
+      "label": "Written summary of what you found and what happens next",
+      "resident_label": "Your landlord must give you a written summary of what they found, and what happens next, within 3 working days of finishing the investigation",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 9 (written summary following investigation) and regulation 10 (giving documents)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Sections 7.1 to 7.3 (written summary, template and delivery)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "awaab.significant.summary",
+        "text": "When the investigation is finished"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "awaab.significant.summary",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "hazard_found",
+          "text": "Whether the investigation found an emergency or significant hazard and, if so, what it is",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 9(3)(a)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "action_and_timescale",
+          "text": "What further action we’ll take, and target dates to start and finish it, or that none is needed and why",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 9(3)(b)",
+              "ohom_register_id": "awaabs-law"
+            },
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 9(3)(c)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "how_to_contact",
+          "text": "How to contact us",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 9(3)(d)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "how_to_complain",
+          "text": "How to complain, including to the Housing Ombudsman",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 7.5 (information on how to complain)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "letter",
+          "email",
+          "portal"
+        ],
+        "must_be_in_writing": true
+      },
+      "templates": [
+        "awaab.emergency.next_steps"
+      ],
+      "ohom_activities": [
+        "11.4.1",
+        "11.4.2"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.emergency.alternative_accommodation",
+      "version": 1,
+      "label": "Offer somewhere else to stay, and how to keep safe",
+      "resident_label": "If your home can’t be made safe in time, your landlord must offer you somewhere else to stay, at no cost to you",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulations 15 and 16 (suitable alternative accommodation)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 17 (advice on what occupiers can do or avoid, given as a document)",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 9.1 (alternative accommodation; keeping the tenant updated)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "clock_at_risk",
+        "clocks": [
+          "awaab.emergency",
+          "awaab.emergency.safety_work"
+        ],
+        "text": "When staff expect the home can’t be made safe within 24 hours"
+      },
+      "send_by": {
+        "type": "trigger_clock",
+        "set_by": "clocks"
+      },
+      "urgent": true,
+      "must_include": [
+        {
+          "id": "offer",
+          "text": "An offer of suitable alternative accommodation for the household, at no cost to them",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulations 15 and 16 (suitable alternative accommodation)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "text": "Why the home can’t be made safe in time",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 9.1 (alternative accommodation; keeping the tenant updated)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "how_long",
+          "text": "How long we expect them to stay, and that we’ll keep them updated",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 9.1 (alternative accommodation; keeping the tenant updated)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "occupier_actions",
+          "text": "If anyone stays in the home, what they can do or avoid to reduce the risk",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 17 (advice on what occupiers can do or avoid, given as a document)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "phone",
+          "letter",
+          "email"
+        ],
+        "must_be_in_writing": true
+      },
+      "templates": [
+        "awaab.emergency.alternative_accommodation"
+      ],
+      "ohom_activities": [
+        "11.4.1",
+        "11.4.4"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "complaint.stage1.acknowledge",
+      "version": 1,
+      "label": "Acknowledge the complaint, and say what you understand it to be about",
+      "resident_label": "Your landlord must acknowledge your complaint within 5 working days, and say what they understand it to be about",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 6.2 (acknowledge within 5 working days)",
+          "ohom_register_id": "complaint-handling-code"
+        },
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 5.6 (the complaint definition)",
+          "ohom_register_id": "complaint-handling-code"
+        },
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 5.7 (what the landlord is and isn’t responsible for)",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "complaint.stage1.ack",
+        "text": "When the landlord receives the complaint"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "complaint.stage1.ack",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "complaint_definition",
+          "text": "Our understanding of the complaint, and the outcome the resident wants",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 5.6 (the complaint definition)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "clarify",
+          "text": "An invitation to tell us if we’ve got anything wrong",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 5.6 (the complaint definition)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "responsibility",
+          "text": "Any part we’re not responsible for, and who is",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 5.7 (what the landlord is and isn’t responsible for)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "when_to_expect",
+          "text": "When to expect our response",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "text",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "complaint.stage1.acknowledge"
+      ],
+      "ohom_activities": [
+        "14.1.1",
+        "14.1.2"
+      ],
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "complaint.stage1.extension",
+      "version": 1,
+      "label": "If you need more time, give the new date and the reason",
+      "resident_label": "If your landlord needs more time, they must tell you the new date, explain why, and give you the Housing Ombudsman’s contact details",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraphs 6.4 and 6.5 (extensions at stage 1)",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "extension_agreed",
+        "clocks": [
+          "complaint.stage1.respond"
+        ],
+        "text": "When the landlord decides it needs more time to respond"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "new_timescale",
+          "text": "The expected new timescale",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraphs 6.4 and 6.5 (extensions at stage 1)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "text": "The reason, clearly explained",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraphs 6.4 and 6.5 (extensions at stage 1)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "ombudsman_contact",
+          "text": "The Housing Ombudsman’s contact details",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraphs 6.4 and 6.5 (extensions at stage 1)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "text",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "complaint.stage1.extension"
+      ],
+      "ohom_activities": [
+        "14.1.5"
+      ],
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "complaint.stage1.response",
+      "version": 1,
+      "label": "The stage 1 response, including how to escalate",
+      "resident_label": "Your landlord must reply in writing within 10 working days of acknowledging your complaint, and tell you how to take it further if you’re not happy",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 6.9 (what the stage 1 response must say, in writing)",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "complaint.stage1.respond",
+        "text": "When the landlord acknowledges the complaint"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "complaint.stage1.respond",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "stage",
+          "text": "The complaint stage",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.9 (what the stage 1 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "complaint_definition",
+          "text": "The complaint definition",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.9 (what the stage 1 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "decision",
+          "text": "The decision on the complaint",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.9 (what the stage 1 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "reasons",
+          "text": "The reasons for the decision",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.9 (what the stage 1 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "remedy",
+          "text": "Details of any remedy offered",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.9 (what the stage 1 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "outstanding_actions",
+          "text": "Details of any outstanding actions",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.9 (what the stage 1 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "how_to_escalate",
+          "text": "How to escalate to stage 2 if they’re not satisfied",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.9 (what the stage 1 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal"
+        ],
+        "must_be_in_writing": true
+      },
+      "templates": [
+        "complaint.stage1.response"
+      ],
+      "ohom_activities": [
+        "14.1.3",
+        "14.1.4"
+      ],
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "complaint.stage2.acknowledge",
+      "version": 1,
+      "label": "Acknowledge the request to escalate, and say what you understand it to be about",
+      "resident_label": "Your landlord must acknowledge your request to take the complaint to stage 2 within 5 working days",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 6.11 (acknowledge stage 2 within 5 working days)",
+          "ohom_register_id": "complaint-handling-code"
+        },
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 5.6 (the complaint definition)",
+          "ohom_register_id": "complaint-handling-code"
+        },
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 5.7 (what the landlord is and isn’t responsible for)",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "complaint.stage2.ack",
+        "text": "When the landlord receives the request to escalate"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "complaint.stage2.ack",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "complaint_definition",
+          "text": "Our understanding of the complaint, why they’re still unhappy, and the outcome they want",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 5.6 (the complaint definition)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "clarify",
+          "text": "An invitation to tell us if we’ve got anything wrong",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 5.6 (the complaint definition)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "when_to_expect",
+          "text": "When to expect our response",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "text",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "complaint.stage2.acknowledge"
+      ],
+      "ohom_activities": [
+        "14.2.1"
+      ],
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "complaint.stage2.extension",
+      "version": 1,
+      "label": "If you need more time, give the new date and the reason",
+      "resident_label": "If your landlord needs more time at stage 2, they must tell you the new date, explain why, and give you the Housing Ombudsman’s contact details",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraphs 6.15 and 6.16 (extensions at stage 2)",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "extension_agreed",
+        "clocks": [
+          "complaint.stage2.respond"
+        ],
+        "text": "When the landlord decides it needs more time to respond"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "new_timescale",
+          "text": "The expected new timescale",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraphs 6.15 and 6.16 (extensions at stage 2)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "reason",
+          "text": "The reason, clearly explained",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraphs 6.15 and 6.16 (extensions at stage 2)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "ombudsman_contact",
+          "text": "The Housing Ombudsman’s contact details",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraphs 6.15 and 6.16 (extensions at stage 2)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "text",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "complaint.stage2.extension"
+      ],
+      "ohom_activities": [
+        "14.2.2"
+      ],
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "complaint.stage2.response",
+      "version": 1,
+      "label": "The final response, including how to go to the Housing Ombudsman",
+      "resident_label": "Your landlord must reply in writing within 20 working days of acknowledging your request, and tell you how to go to the Housing Ombudsman",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 6.19 (what the stage 2 response must say, in writing)",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "complaint.stage2.respond",
+        "text": "When the landlord acknowledges the request to escalate"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "complaint.stage2.respond",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "stage",
+          "text": "The complaint stage",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.19 (what the stage 2 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "complaint_definition",
+          "text": "The complaint definition",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.19 (what the stage 2 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "decision",
+          "text": "The decision on the complaint",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.19 (what the stage 2 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "reasons",
+          "text": "The reasons for the decision",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.19 (what the stage 2 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "remedy",
+          "text": "Details of any remedy offered",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.19 (what the stage 2 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "outstanding_actions",
+          "text": "Details of any outstanding actions",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.19 (what the stage 2 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "how_to_escalate",
+          "text": "How to go to the Housing Ombudsman if they’re still not satisfied",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+              "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+              "section": "Paragraph 6.19 (what the stage 2 response must say, in writing)",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal"
+        ],
+        "must_be_in_writing": true
+      },
+      "templates": [
+        "complaint.stage2.response"
+      ],
+      "ohom_activities": [
+        "14.2.2",
+        "14.2.3"
+      ],
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "stairs.request.acknowledge",
+      "version": 1,
+      "label": "Acknowledge the information request, and say when to expect a reply",
+      "resident_label": "Your landlord must acknowledge your request promptly",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 2, paragraph 18 (acknowledge requests promptly)",
+          "ohom_register_id": "rsh-stairs"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "stairs.request.respond",
+        "text": "When the landlord receives the request"
+      },
+      "send_by": {
+        "type": "next_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "request_received",
+          "text": "That we’ve got the request, and what we understand it to be",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraph 18 (acknowledge requests promptly)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        },
+        {
+          "id": "when_to_expect",
+          "text": "The date by which we must reply",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal",
+          "text"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "stairs.request.acknowledge"
+      ],
+      "ohom_activities": [
+        "14.9.2"
+      ],
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "stairs.request.more_time",
+      "version": 1,
+      "label": "If you need more time, explain why and when to expect a reply",
+      "resident_label": "If your landlord needs more time, they must tell you why, and when to expect a reply",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 2, paragraphs 19 to 21 (more time, refusals and delays)",
+          "ohom_register_id": "rsh-stairs"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "extension_agreed",
+        "clocks": [
+          "stairs.request.respond"
+        ],
+        "text": "When the landlord decides it needs more time, in exceptional circumstances"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "reason",
+          "text": "Why we need more time",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraphs 19 to 21 (more time, refusals and delays)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        },
+        {
+          "id": "new_timescale",
+          "text": "When to expect a reply",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraphs 19 to 21 (more time, refusals and delays)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal",
+          "text"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "stairs.request.more_time"
+      ],
+      "ohom_activities": [
+        "14.9.4"
+      ],
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "stairs.request.response",
+      "version": 1,
+      "label": "Reply to the request, with reasons for anything withheld",
+      "resident_label": "Your landlord must reply within 30 calendar days, and explain any information they won’t share",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 2, paragraph 19 (respond within 30 calendar days)",
+          "ohom_register_id": "rsh-stairs"
+        },
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 2, paragraphs 19 to 21 (more time, refusals and delays)",
+          "ohom_register_id": "rsh-stairs"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "stairs.request.respond",
+        "text": "When the landlord receives the request"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "stairs.request.respond",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "information",
+          "text": "The information, or where to find it",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraph 19 (respond within 30 calendar days)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        },
+        {
+          "id": "withheld_and_why",
+          "text": "Anything we’re not sharing, and why",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraphs 19 to 21 (more time, refusals and delays)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        },
+        {
+          "id": "other_sources",
+          "text": "Other places they may find relevant information",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraph 24 (other sources of information)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        },
+        {
+          "id": "other_formats",
+          "text": "That we can provide it in another format",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraph 23 (accessible formats)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        },
+        {
+          "id": "how_to_ask_for_review",
+          "text": "How to ask us to look at it again if they’re unhappy",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "stairs.request.response"
+      ],
+      "ohom_activities": [
+        "14.9.3",
+        "14.9.5"
+      ],
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "stairs.review.acknowledge",
+      "version": 1,
+      "label": "Acknowledge the request for a review, and say when to expect the outcome",
+      "resident_label": "Your landlord should confirm they’ve got your request for a review, and when to expect the outcome",
+      "basis": "good_practice",
+      "open_housing_suggestion": true,
+      "sources": [],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "stairs.review.respond",
+        "text": "When the landlord receives the request for a review"
+      },
+      "send_by": {
+        "type": "next_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "request_received",
+          "text": "That we’ve got the request for a review",
+          "basis": "good_practice"
+        },
+        {
+          "id": "when_to_expect",
+          "text": "When we normally expect to finish the review",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraphs 26 and 27 (reviews)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal",
+          "text"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "stairs.review.acknowledge"
+      ],
+      "ohom_activities": [
+        "14.9.6"
+      ],
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "stairs.review.more_time",
+      "version": 1,
+      "label": "If the review needs more time, explain why and when to expect the outcome",
+      "resident_label": "If your landlord needs more time for the review, they should tell you why, and when to expect the outcome",
+      "basis": "good_practice",
+      "open_housing_suggestion": true,
+      "sources": [],
+      "trigger": {
+        "code": "event",
+        "event": "extension_agreed",
+        "clocks": [
+          "stairs.review.respond"
+        ],
+        "text": "When the landlord decides the review needs more time"
+      },
+      "send_by": {
+        "type": "same_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "reason",
+          "text": "Why we need more time",
+          "basis": "good_practice"
+        },
+        {
+          "id": "new_timescale",
+          "text": "When to expect the outcome",
+          "basis": "good_practice"
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal",
+          "text"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "stairs.review.more_time"
+      ],
+      "ohom_activities": [
+        "14.9.6"
+      ],
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "stairs.review.outcome",
+      "version": 1,
+      "label": "The review outcome, including the right to go to the Housing Ombudsman",
+      "resident_label": "Your landlord should tell you the outcome of the review, normally within 30 calendar days, and that you can go to the Housing Ombudsman",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 2, paragraphs 26 and 27 (reviews)",
+          "ohom_register_id": "rsh-stairs"
+        },
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 2, paragraph 28 (the right to go to the Housing Ombudsman)",
+          "ohom_register_id": "rsh-stairs"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "stairs.review.respond",
+        "text": "When the landlord receives the request for a review"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "stairs.review.respond",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "outcome",
+          "text": "The outcome of the review, and the reasons",
+          "basis": "good_practice"
+        },
+        {
+          "id": "ombudsman",
+          "text": "That they can go to the Housing Ombudsman if they’re still unhappy, and how",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 2, paragraph 28 (the right to go to the Housing Ombudsman)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "stairs.review.outcome"
+      ],
+      "ohom_activities": [
+        "14.9.6"
+      ],
+      "effective_from": "2027-04-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "stairs.publication.acknowledge",
+      "version": 1,
+      "label": "Acknowledge the complaint about the publication scheme, and say when to expect the outcome",
+      "resident_label": "Your landlord should confirm they’ve got your complaint, and when to expect the outcome",
+      "basis": "good_practice",
+      "open_housing_suggestion": true,
+      "sources": [],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "stairs.publication_scheme.review",
+        "text": "When the landlord receives the complaint"
+      },
+      "send_by": {
+        "type": "next_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "complaint_received",
+          "text": "That we’ve got the complaint, and what information it’s about",
+          "basis": "good_practice"
+        },
+        {
+          "id": "when_to_expect",
+          "text": "When we normally expect to finish looking into it",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 1, paragraphs 5 to 8 (complaints about the publication scheme)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal",
+          "text"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "stairs.publication.acknowledge"
+      ],
+      "ohom_activities": [
+        "14.9.1",
+        "14.9.6"
+      ],
+      "effective_from": "2026-10-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "stairs.publication.outcome",
+      "version": 1,
+      "label": "The outcome of the complaint, including the right to go to the Housing Ombudsman",
+      "resident_label": "Your landlord should tell you the outcome, normally within 30 calendar days, and that you can go to the Housing Ombudsman",
+      "basis": "guidance",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Social Tenant Access to Information Requirements: policy statement",
+          "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+          "section": "Chapter 1, paragraphs 5 to 8 (complaints about the publication scheme)",
+          "ohom_register_id": "rsh-stairs"
+        }
+      ],
+      "trigger": {
+        "code": "clock_started",
+        "clock": "stairs.publication_scheme.review",
+        "text": "When the landlord receives the complaint"
+      },
+      "send_by": {
+        "type": "clock",
+        "clock": "stairs.publication_scheme.review",
+        "set_by": "clocks"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "outcome",
+          "text": "The outcome, and the reasons",
+          "basis": "good_practice"
+        },
+        {
+          "id": "ombudsman",
+          "text": "That they can go to the Housing Ombudsman if they’re still unhappy, and how",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Social Tenant Access to Information Requirements: policy statement",
+              "url": "https://www.gov.uk/government/consultations/social-tenant-access-to-information-requirements-consultation/outcome/social-tenant-access-to-information-requirements-policy-statement",
+              "section": "Chapter 1, paragraphs 5 to 8 (complaints about the publication scheme)",
+              "ohom_register_id": "rsh-stairs"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "email",
+          "letter",
+          "portal"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "stairs.publication.outcome"
+      ],
+      "ohom_activities": [
+        "14.9.1",
+        "14.9.6"
+      ],
+      "effective_from": "2026-10-01",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    }
+  ],
+  "plans": [
+    {
+      "situation": "damp-and-mould",
+      "family": "awaab",
+      "updates": [
+        "awaab.significant.acknowledge",
+        "awaab.significant.inspection_booked",
+        "awaab.significant.access_failed",
+        "awaab.significant.written_summary",
+        "awaab.significant.safety_work_booked",
+        "awaab.significant.alternative_accommodation",
+        "awaab.significant.safety_work_done",
+        "awaab.supplementary.work_booked",
+        "awaab.supplementary.work_done",
+        "awaab.significant.running_late"
+      ]
+    },
+    {
+      "situation": "significant-hazard",
+      "family": "awaab",
+      "updates": [
+        "awaab.significant.acknowledge",
+        "awaab.significant.inspection_booked",
+        "awaab.significant.access_failed",
+        "awaab.significant.written_summary",
+        "awaab.significant.safety_work_booked",
+        "awaab.significant.alternative_accommodation",
+        "awaab.significant.safety_work_done",
+        "awaab.supplementary.work_booked",
+        "awaab.supplementary.work_done",
+        "awaab.significant.running_late"
+      ]
+    },
+    {
+      "situation": "immediate-danger",
+      "family": "awaab",
+      "updates": [
+        "awaab.emergency.acknowledge",
+        "awaab.emergency.alternative_accommodation",
+        "awaab.emergency.made_safe",
+        "awaab.significant.access_failed",
+        "awaab.emergency.next_steps"
+      ]
+    },
+    {
+      "situation": "inspection-requested",
+      "family": "awaab",
+      "updates": [
+        "awaab.inspection.request_acknowledged",
+        "awaab.significant.inspection_booked",
+        "awaab.significant.access_failed",
+        "awaab.significant.written_summary",
+        "awaab.significant.safety_work_booked",
+        "awaab.significant.alternative_accommodation",
+        "awaab.significant.safety_work_done",
+        "awaab.supplementary.work_booked",
+        "awaab.supplementary.work_done",
+        "awaab.significant.running_late"
+      ]
+    },
+    {
+      "situation": "inspection-after-investigation",
+      "family": "awaab",
+      "updates": [
+        "awaab.renewed.request_acknowledged",
+        "awaab.significant.inspection_booked",
+        "awaab.significant.access_failed",
+        "awaab.significant.written_summary",
+        "awaab.significant.safety_work_booked",
+        "awaab.significant.alternative_accommodation",
+        "awaab.significant.safety_work_done",
+        "awaab.supplementary.work_booked",
+        "awaab.supplementary.work_done",
+        "awaab.significant.running_late"
+      ]
+    },
+    {
+      "situation": "investigation-summary",
+      "family": "awaab",
+      "updates": [
+        "awaab.significant.written_summary",
+        "awaab.significant.safety_work_booked",
+        "awaab.significant.alternative_accommodation",
+        "awaab.significant.safety_work_done",
+        "awaab.supplementary.work_booked",
+        "awaab.supplementary.work_done",
+        "awaab.significant.running_late"
+      ]
+    },
+    {
+      "situation": "emergency-safety-work",
+      "family": "awaab",
+      "updates": [
+        "awaab.emergency.alternative_accommodation",
+        "awaab.emergency.made_safe",
+        "awaab.emergency.next_steps"
+      ]
+    },
+    {
+      "situation": "significant-safety-work",
+      "family": "awaab",
+      "updates": [
+        "awaab.significant.written_summary",
+        "awaab.significant.safety_work_booked",
+        "awaab.significant.access_failed",
+        "awaab.significant.alternative_accommodation",
+        "awaab.significant.safety_work_done",
+        "awaab.supplementary.work_booked",
+        "awaab.supplementary.work_done",
+        "awaab.significant.running_late"
+      ]
+    },
+    {
+      "situation": "supplementary-work",
+      "family": "awaab",
+      "updates": [
+        "awaab.supplementary.work_booked",
+        "awaab.significant.access_failed",
+        "awaab.supplementary.work_done",
+        "awaab.significant.running_late"
+      ]
+    },
+    {
+      "situation": "stage-1-complaint",
+      "family": "complaint",
+      "updates": [
+        "complaint.stage1.acknowledge",
+        "complaint.stage1.extension",
+        "complaint.stage1.response"
+      ]
+    },
+    {
+      "situation": "stage-1-acknowledged",
+      "family": "complaint",
+      "updates": [
+        "complaint.stage1.extension",
+        "complaint.stage1.response"
+      ]
+    },
+    {
+      "situation": "stage-2-complaint",
+      "family": "complaint",
+      "updates": [
+        "complaint.stage2.acknowledge",
+        "complaint.stage2.extension",
+        "complaint.stage2.response"
+      ]
+    },
+    {
+      "situation": "stage-2-acknowledged",
+      "family": "complaint",
+      "updates": [
+        "complaint.stage2.extension",
+        "complaint.stage2.response"
+      ]
+    },
+    {
+      "situation": "stairs-information-request",
+      "family": "stairs",
+      "updates": [
+        "stairs.request.acknowledge",
+        "stairs.request.more_time",
+        "stairs.request.response"
+      ]
+    },
+    {
+      "situation": "stairs-review-request",
+      "family": "stairs",
+      "updates": [
+        "stairs.review.acknowledge",
+        "stairs.review.more_time",
+        "stairs.review.outcome"
+      ]
+    },
+    {
+      "situation": "stairs-publication-complaint",
+      "family": "stairs",
+      "updates": [
+        "stairs.publication.acknowledge",
+        "stairs.publication.outcome"
+      ]
+    }
+  ]
+}

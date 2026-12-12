@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/plans.schema.json",
+  "title": "Housing updates plan file",
+  "description": "One family of update plans: every update, once, and which updates each Housing clocks situation gets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["family", "title", "jurisdiction", "updates", "plans"],
+  "patternProperties": { "^x-": { "description": "Shared values (YAML anchors). Left out of published files." } },
+  "properties": {
+    "family": { "enum": ["awaab", "complaint", "stairs"] },
+    "title": { "type": "string", "minLength": 3 },
+    "jurisdiction": { "enum": ["england"] },
+    "updates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/update" } },
+    "plans": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/plan" } }
+  },
+  "$defs": {
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["situation", "updates"],
+      "properties": {
+        "situation": { "description": "A Housing clocks situation id, such as damp-and-mould.", "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "updates": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/update_id" } }
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "version", "label", "resident_label", "basis", "open_housing_suggestion", "sources", "trigger", "send_by", "urgent",
+        "must_include", "channels", "templates", "ohom_activities", "effective_from", "effective_to", "supersedes", "change_note", "review"
+      ],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/update_id" },
+        "version": { "type": "integer", "minimum": 1 },
+        "label": { "description": "For staff, written plainly.", "type": "string", "minLength": 5 },
+        "resident_label": { "description": "For residents: \"Your landlord should…\" or \"Your landlord must…\".", "type": "string", "pattern": "^(Your landlord|If |When )" },
+        "basis": { "$ref": "common.schema.json#/$defs/basis" },
+        "open_housing_suggestion": { "description": "True when the update is good practice that no published source backs: Open Housing's suggestion, open to challenge.", "type": "boolean" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "trigger": { "$ref": "#/$defs/trigger" },
+        "send_by": { "$ref": "#/$defs/send_by" },
+        "urgent": { "description": "True when quiet hours don't apply, such as an emergency hazard.", "type": "boolean" },
+        "must_include": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/must_include" } },
+        "channels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed", "must_be_in_writing"],
+          "properties": {
+            "allowed": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/channel" } },
+            "must_be_in_writing": { "type": "boolean" }
+          }
+        },
+        "templates": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/template_id" } },
+        "ohom_activities": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^\\d{2}\\.\\d+\\.\\d+$" } },
+        "effective_from": { "$ref": "common.schema.json#/$defs/date" },
+        "effective_to": { "oneOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] },
+        "supersedes": { "type": ["integer", "null"], "minimum": 1 },
+        "change_note": { "type": ["string", "null"] },
+        "review": {
+          "description": "Who checked it and when. Empty until done: the page shows \"not yet reviewed\".",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["legal", "residents"],
+          "properties": {
+            "legal": { "$ref": "#/$defs/review_entry" },
+            "residents": { "$ref": "#/$defs/review_entry" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "basis": { "enum": ["law", "guidance"] } } },
+          "then": { "properties": { "sources": { "type": "array", "minItems": 1 }, "open_housing_suggestion": { "type": "boolean", "const": false } } }
+        },
+        {
+          "if": { "properties": { "open_housing_suggestion": { "const": true } } },
+          "then": { "properties": { "basis": { "type": "string", "const": "good_practice" } } }
+        }
+      ]
+    },
+    "review_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["by", "on"],
+      "properties": {
+        "by": { "description": "Name, qualification and organisation, or the panel's name.", "type": ["string", "null"] },
+        "on": { "oneOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "type": "null" }] }
+      }
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "text"],
+      "properties": {
+        "code": { "enum": ["clock_started", "clock_warning", "clock_at_risk", "clock_met", "clock_breached", "event"] },
+        "clock": { "description": "For clock_started, clock_warning, clock_met and clock_breached: which Housing clocks rule.", "$ref": "common.schema.json#/$defs/clock_rule_id" },
+        "clocks": { "description": "For clock_at_risk and event: only these clocks. Leave out for any.", "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/clock_rule_id" } },
+        "event": { "$ref": "common.schema.json#/$defs/event" },
+        "at": { "description": "For clock_warning: the share of the time used, such as 0.8.", "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "text": { "type": "string", "minLength": 5 }
+      },
+      "allOf": [
+        { "if": { "properties": { "code": { "const": "event" } } }, "then": { "required": ["event"] }, "else": { "not": { "required": ["event"] } } },
+        { "if": { "properties": { "code": { "enum": ["clock_started", "clock_warning", "clock_met", "clock_breached"] } } }, "then": { "required": ["clock"], "not": { "required": ["clocks"] } }, "else": { "not": { "required": ["clock"] } } },
+        { "if": { "properties": { "code": { "const": "clock_warning" } } }, "then": { "required": ["at"] }, "else": { "not": { "required": ["at"] } } }
+      ]
+    },
+    "send_by": {
+      "description": "When the update must go. clock: the due time of a Housing clocks rule. trigger_clock: the due time of the clock named by the trigger. offset: a fixed time after the trigger. same_working_day and next_working_day: by the end of the working day in delivery-rules.yaml.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "set_by"],
+      "properties": {
+        "type": { "enum": ["clock", "trigger_clock", "offset", "same_working_day", "next_working_day"] },
+        "clock": { "$ref": "common.schema.json#/$defs/clock_rule_id" },
+        "value": { "type": "integer", "minimum": 1 },
+        "unit": { "enum": ["hours", "working_days", "calendar_days"] },
+        "set_by": { "description": "Who sets the timing: Housing clocks (the law or the Code), published guidance, or Open Housing's suggestion.", "enum": ["clocks", "guidance", "open_housing"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "clock" } } }, "then": { "required": ["clock"] }, "else": { "not": { "required": ["clock"] } } },
+        { "if": { "properties": { "type": { "const": "offset" } } }, "then": { "required": ["value", "unit"] }, "else": { "not": { "anyOf": [{ "required": ["value"] }, { "required": ["unit"] }] } } },
+        { "if": { "properties": { "type": { "enum": ["clock", "trigger_clock"] } } }, "then": { "properties": { "set_by": { "type": "string", "const": "clocks" } } }, "else": { "properties": { "set_by": { "type": "string", "enum": ["guidance", "open_housing"] } } } }
+      ]
+    },
+    "must_include": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "basis"],
+      "properties": {
+        "id": { "description": "Marked in the full template with {# must: id #}.", "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "text": { "type": "string", "minLength": 5 },
+        "basis": { "$ref": "common.schema.json#/$defs/basis" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" },
+        "templates": { "description": "Only these of the update's templates must say it. Leave out for all.", "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/template_id" } }
+      },
+      "if": { "properties": { "basis": { "enum": ["law", "guidance"] } } },
+      "then": { "required": ["sources"], "properties": { "sources": { "type": "array", "minItems": 1 } } }
+    }
+  }
+}

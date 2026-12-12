@@ -1,0 +1,29 @@
+# The tenant asked for a physical inspection after an investigation without one.
+# Format: schema/template.schema.json.
+id: awaab.renewed.request_acknowledged
+update: awaab.renewed.request_acknowledged
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: thank you for asking us to visit. Ref {{reference}}. We'll inspect your home and look into the
+      problem again by {{due_date}}. We'll be in touch to book a time.
+    full:
+      subject: "Your request for a visit (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: request_received #}Thank you for asking us to visit your home to look at the {{issue}}. We looked into it before without visiting, so we'll look into it again.
+
+        {# must: new_due_date #}Under Awaab's Law, we must finish, including the visit, by {{due_date}}.
+
+        {# must: what_happens_next #}We'll contact you to agree a time that suits you. After the visit, we'll write to tell you what we found.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      If your landlord looked into a problem without visiting, you can ask for a visit. They must then look into it again,
+      with a visit, within 10 working days of the day after you asked.

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/common.schema.json",
+  "title": "Housing updates: shared definitions",
+  "$defs": {
+    "basis": {
+      "description": "law: required by legislation. guidance: expected by regulator, Ombudsman or government guidance. good_practice: recommended, never presented as a duty.",
+      "enum": ["law", "guidance", "good_practice"]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url", "section", "ohom_register_id"],
+      "properties": {
+        "title": { "type": "string", "minLength": 10 },
+        "url": {
+          "description": "legislation.gov.uk, GOV.UK, the Housing Ombudsman or National Gas.",
+          "type": "string",
+          "pattern": "^https://(www\\.legislation\\.gov\\.uk|www\\.gov\\.uk|www\\.housing-ombudsman\\.org\\.uk|www\\.nationalgas\\.com)/"
+        },
+        "section": { "type": ["string", "null"] },
+        "ohom_register_id": { "description": "The matching entry in the Open Housing Operating Model's regulation register.", "type": "string", "pattern": "^[a-z0-9-]+$" }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "channel": { "enum": ["text", "email", "letter", "phone", "portal", "in_person"] },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+    "instant": { "description": "An ISO 8601 date and time with an offset, such as 2027-05-28T15:40:00+01:00.", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$" },
+    "update_id": { "type": "string", "pattern": "^(awaab|complaint|stairs)\\.[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+    "template_id": { "type": "string", "pattern": "^(awaab|complaint|stairs)\\.[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+    "clock_rule_id": { "description": "A Housing clocks rule id, such as awaab.significant.summary.", "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+    "event": {
+      "description": "Named events. Some match a Housing clocks start code (investigation_concluded, complaint_acknowledged, escalation_acknowledged), so a clock that starts on them starts when they happen.",
+      "enum": [
+        "inspection_booked", "investigation_concluded", "works_booked", "works_completed",
+        "supplementary_work_booked", "supplementary_work_completed", "extension_agreed", "response_sent",
+        "access_failed", "complaint_acknowledged", "escalation_acknowledged"
+      ]
+    },
+    "language": { "description": "An IETF language tag. Only en for now.", "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },
+    "needs_review": { "type": "array", "items": { "enum": ["health", "legal", "residents"] }, "uniqueItems": true }
+  }
+}

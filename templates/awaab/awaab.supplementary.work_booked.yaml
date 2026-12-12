@@ -1,0 +1,36 @@
+# The work to stop the problem coming back is booked. Format: schema/template.schema.json.
+id: awaab.supplementary.work_booked
+update: awaab.supplementary.work_booked
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we'll {{preventative_work}} to stop the problem coming back. We'll start on {{start_date}}.
+      Ref {{reference}}. If this doesn't suit you, call {{contact_phone}}.
+    full:
+      subject: "Work to stop the problem coming back (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        We've made your home safe. We now need to do some more work, so the {{issue}} doesn't come back.
+
+        ## What we'll do
+
+        {# must: what_work #}We will {{preventative_work}}. This should stop the problem coming back.
+
+        ## When
+
+        {# must: when_work_will_happen #}We'll start on {{start_date}}, {{appointment_window}}. We expect to finish by {{finish_date}}.
+
+        ## If the time doesn't suit you
+
+        {# must: contact #}Call us on {{contact_phone}} and we'll find a better time. We'll tell you if anything changes.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should tell you when they'll do any work to stop the problem coming back. Under Awaab's Law,
+      they must start it, or take steps to start it, quickly.

@@ -1,0 +1,43 @@
+# The written summary after an emergency investigation. Format: schema/template.schema.json.
+id: awaab.emergency.next_steps
+update: awaab.emergency.next_steps
+credit: >-
+  Adapted from the written summary template in section 7.2 of "Awaab’s Law Phase 2: Guidance for social
+  landlords" (Ministry of Housing, Communities and Local Government), published under the Open Government Licence v3.0.
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've finished looking into the emergency you reported. Ref {{reference}}. We're sending you a
+      written summary of what we found and what happens next. Questions? Call {{contact_phone}}.
+    full:
+      subject: "What we found, and what happens next (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        You told us about the {{issue}} at {{address}} on {{reported_date}}. We dealt with it as an emergency under Awaab's Law. This letter tells you what we found and what happens next.
+
+        ## What we found
+
+        {{findings}}
+
+        {# must: hazard_found #}{{hazard_found}}
+
+        ## What we've done
+
+        {{safety_steps}}
+
+        ## What happens next
+
+        {# must: action_and_timescale #}{{next_step}} We aim to start on {{start_date}} and finish by {{finish_date}}. If nothing more is needed, we'll explain why here.
+
+        {# must: how_to_contact #}{{> contact-us}}
+
+        {# must: how_to_complain #}{{> how-to-complain}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must give you a written summary within 3 working days of finishing the investigation. It must say
+      what they found, what they'll do and when, and how to contact them.

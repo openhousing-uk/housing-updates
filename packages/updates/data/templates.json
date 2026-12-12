@@ -1,0 +1,824 @@
+{
+  "about": "Compiled from templates/, content/ and content/placeholders.yaml by `pnpm data:build`. Don't edit by hand. Format: schema/template.schema.json and schema/content.schema.json.",
+  "placeholders": [
+    {
+      "id": "landlord_name",
+      "description": "The landlord's name as residents know it.",
+      "example": "Riverside Homes"
+    },
+    {
+      "id": "contact_phone",
+      "description": "The phone number residents should call about this case.",
+      "example": "0300 123 4567"
+    },
+    {
+      "id": "contact_url",
+      "description": "The landlord's own web address for contacting it or reporting a problem. Never a shortened link.",
+      "example": "riversidehomes.org.uk/contact"
+    },
+    {
+      "id": "contact_email",
+      "description": "The email address residents can write to about this case.",
+      "example": "repairs@riversidehomes.org.uk"
+    },
+    {
+      "id": "emergency_phone",
+      "description": "The number to call at any time, day or night, if something gets worse.",
+      "example": "0300 123 4999"
+    },
+    {
+      "id": "staff_name",
+      "description": "The name of the person dealing with the case.",
+      "example": "Sam Taylor"
+    },
+    {
+      "id": "staff_role",
+      "description": "That person's job title.",
+      "example": "Repairs Officer"
+    },
+    {
+      "id": "resident_name",
+      "description": "The resident's name, as they like to be addressed.",
+      "example": "Ms Example"
+    },
+    {
+      "id": "address",
+      "description": "The address of the home, on one line.",
+      "example": "Flat 4, 12 Sample Road, Exampleton, EX1 2AB"
+    },
+    {
+      "id": "reference",
+      "description": "The landlord's reference for this case.",
+      "example": "DM-104233"
+    },
+    {
+      "id": "reported_date",
+      "description": "The date the resident told us, in full.",
+      "example": "Monday 11 January 2027"
+    },
+    {
+      "id": "issue",
+      "description": "What the resident told us about, in their words where possible.",
+      "example": "black mould on the bedroom wall"
+    },
+    {
+      "id": "hazard",
+      "description": "The type of hazard, in plain words.",
+      "example": "damp and mould"
+    },
+    {
+      "id": "due_date",
+      "description": "The date something is due, in full.",
+      "example": "Monday 25 January 2027"
+    },
+    {
+      "id": "appointment_date",
+      "description": "The date of a visit, in full.",
+      "example": "Thursday 14 January 2027"
+    },
+    {
+      "id": "appointment_window",
+      "description": "The time window for a visit.",
+      "example": "between 8am and 1pm"
+    },
+    {
+      "id": "start_date",
+      "description": "The date work is expected to start, in full.",
+      "example": "Tuesday 19 January 2027"
+    },
+    {
+      "id": "finish_date",
+      "description": "The date work is expected to be finished, in full.",
+      "example": "Friday 22 January 2027"
+    },
+    {
+      "id": "missed_visit_date",
+      "description": "The date of a visit when we couldn't get in, in full.",
+      "example": "Thursday 14 January 2027"
+    },
+    {
+      "id": "inspection_purpose",
+      "description": "What the inspector will do, in a sentence.",
+      "example": "look at the damp and find out what is causing it"
+    },
+    {
+      "id": "findings",
+      "description": "What the investigation found, in plain words.",
+      "example": "Water is getting in through a gap around the bedroom window. This is causing the damp and mould on the wall."
+    },
+    {
+      "id": "hazard_found",
+      "description": "Whether we found a hazard that puts your health or safety at risk, in a sentence.",
+      "example": "We found a significant hazard. The mould could harm your health, so we must deal with it quickly."
+    },
+    {
+      "id": "work_description",
+      "description": "The work we'll do, in plain words.",
+      "example": "seal the gap around the window, treat the mould and repaint the wall"
+    },
+    {
+      "id": "keep_safe_advice",
+      "description": "Steps to keep safe until the work is done, from the person who investigated. Only advice they're qualified to give.",
+      "example": "Keep the bedroom window open for a few minutes each morning, and keep the dehumidifier running."
+    },
+    {
+      "id": "safety_steps",
+      "description": "Anything we've already done to make the home safe.",
+      "example": "We have put a dehumidifier in the bedroom."
+    },
+    {
+      "id": "preventative_work",
+      "description": "Work to stop the problem coming back, in plain words.",
+      "example": "fit a new extractor fan in the bathroom"
+    },
+    {
+      "id": "no_action_reason",
+      "description": "Why no more action is needed, in plain words, with the evidence.",
+      "example": "The marks on the wall are an old stain. Our tests found the wall is dry and there is no mould."
+    },
+    {
+      "id": "delay_reason",
+      "description": "Why something is late or needs more time, in plain words.",
+      "example": "the part we need has to be made to fit your window"
+    },
+    {
+      "id": "next_step",
+      "description": "What will happen now, in a sentence.",
+      "example": "We will fit a temporary seal tomorrow to keep the water out."
+    },
+    {
+      "id": "accommodation_details",
+      "description": "Where the household can stay, and how we'll help them get there.",
+      "example": "a two-bedroom flat at 8 Example Court, Exampleton. We will pay for a taxi there"
+    },
+    {
+      "id": "return_date",
+      "description": "When we expect the household to be able to move back home, in full.",
+      "example": "Friday 22 January 2027"
+    },
+    {
+      "id": "complaint_summary",
+      "description": "What we understand the complaint is about, in plain words.",
+      "example": "we missed two appointments to fix your kitchen tap, and you took time off work for them"
+    },
+    {
+      "id": "outcome_sought",
+      "description": "What the resident has told us they want to happen.",
+      "example": "the tap fixed, and an apology"
+    },
+    {
+      "id": "not_our_responsibility",
+      "description": "Any part of the complaint we're not responsible for, and who is, or \"none\".",
+      "example": "none"
+    },
+    {
+      "id": "decision",
+      "description": "Our decision on the complaint, in a sentence.",
+      "example": "We have upheld your complaint"
+    },
+    {
+      "id": "reasons",
+      "description": "The reasons for the decision, in plain words.",
+      "example": "We did not keep the two appointments we made with you, and we did not let you know."
+    },
+    {
+      "id": "remedy",
+      "description": "What we'll do to put things right, including any payment.",
+      "example": "We will fix the tap on Tuesday 19 January 2027 and pay you £50 for your time"
+    },
+    {
+      "id": "outstanding_actions",
+      "description": "Anything we still need to do, with dates, or \"none\".",
+      "example": "We will call you after the repair to check you are happy with it."
+    },
+    {
+      "id": "information_requested",
+      "description": "The information the tenant asked for, in plain words.",
+      "example": "the records of repairs to the lifts in your block over the last two years"
+    },
+    {
+      "id": "information_provided",
+      "description": "What we're sending, and how.",
+      "example": "We have attached a list of every lift repair since January 2025."
+    },
+    {
+      "id": "information_withheld",
+      "description": "Any information we're not sharing, and why, or \"none\".",
+      "example": "We have removed the names of contractors' staff, to protect their privacy."
+    },
+    {
+      "id": "review_outcome",
+      "description": "The outcome of the review, and the reasons, in plain words.",
+      "example": "We have looked again and we can share the full report. It is attached."
+    }
+  ],
+  "content": [
+    {
+      "id": "awaabs-law",
+      "title": "What Awaab's Law means",
+      "basis": "law",
+      "needs_review": [],
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulations 5, 6, 9 and 11",
+          "ohom_register_id": "awaabs-law"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 7.2 (written summary template)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "licence": "Adapted from GOV.UK guidance, published under the Open Government Licence v3.0.",
+      "text": {
+        "en": "## What Awaab's Law means\n\nAwaab's Law sets time limits for social landlords to deal with hazards in your home. It means we must:\n\n- deal with a hazard that's an immediate danger within 24 hours\n- look into other serious hazards within 10 working days\n- tell you in writing what we found within 3 working days of finishing\n- make a serious hazard safe within 5 working days of finding it"
+      }
+    },
+    {
+      "id": "contact-us",
+      "title": "Who to contact",
+      "basis": "good_practice",
+      "needs_review": [],
+      "sources": [],
+      "text": {
+        "en": "## Who to contact\n\nIf you have a question, or anything changes, please get in touch. You can speak to {{staff_name}}, {{staff_role}}. Call {{contact_phone}}, email {{contact_email}} or go to {{contact_url}}. Our reference is {{reference}}.\n\nWe can send this in large print, easy read, braille or another language. Just ask."
+      }
+    },
+    {
+      "id": "housing-ombudsman",
+      "title": "The Housing Ombudsman",
+      "basis": "guidance",
+      "needs_review": [],
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraphs 3.7, 6.5 and 6.16 (the Ombudsman's contact details)",
+          "ohom_register_id": "complaint-handling-code"
+        },
+        {
+          "title": "Housing Ombudsman Service, Contact us",
+          "url": "https://www.housing-ombudsman.org.uk/contact-us/",
+          "section": null,
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "text": {
+        "en": "The Housing Ombudsman can look at complaints about social landlords. It is free to use and does not take sides. Call 0300 111 3000 or go to housing-ombudsman.org.uk."
+      }
+    },
+    {
+      "id": "how-to-complain",
+      "title": "If you're unhappy with how we're dealing with this",
+      "basis": "guidance",
+      "needs_review": [],
+      "sources": [
+        {
+          "title": "Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)",
+          "url": "https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/",
+          "section": "Paragraph 3.7 (telling residents about the Ombudsman)",
+          "ohom_register_id": "complaint-handling-code"
+        },
+        {
+          "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+          "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+          "section": "Section 7.5 (information on how to complain)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "text": {
+        "en": "## If you're unhappy with how we're dealing with this\n\nPlease tell us. You can make a complaint by phone, email, letter or in person, and we'll look into it. Call {{contact_phone}} or go to {{contact_url}}.\n\n{{> housing-ombudsman}}"
+      }
+    },
+    {
+      "id": "keep-safe-damp-mould",
+      "title": "How to keep safe until we fix it",
+      "basis": "guidance",
+      "needs_review": [
+        "health"
+      ],
+      "sources": [
+        {
+          "title": "Understanding and addressing the health risks of damp and mould in the home",
+          "url": "https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2",
+          "section": "People at increased risk; Removing mould; Addressing condensation; Ventilation checklist; Responding with urgency and sensitivity",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "licence": "Adapted from GOV.UK guidance (MHCLG, DHSC and UKHSA), published under the Open Government Licence v3.0.",
+      "text": {
+        "en": "## How to keep safe until we fix it\n\nDamp and mould can harm anyone's health. It's a bigger risk for babies and children, older people, pregnant women, and people with asthma or other breathing, heart or long-term conditions.\n\nThese steps may help until we fix the cause. They don't replace our repair.\n\n- Wipe away water that collects on windows and walls.\n- You can clean very small patches of mould with a mould and mildew cleaner. Don't use bleach. Wear gloves and a mask, and open the window.\n- Leave larger areas of mould for us to deal with.\n- Use extractor fans when you cook or wash, and keep the small vents in your windows open.\n- Keep the kitchen and bathroom doors shut when you cook or wash.\n- If you can, dry washing outside, and leave a small gap between furniture and outside walls.\n\nIf you're worried about anyone's health, speak to a doctor or pharmacist. You don't need a note from them for us to act."
+      }
+    },
+    {
+      "id": "keep-safe-emergency",
+      "title": "Keeping safe now",
+      "basis": "good_practice",
+      "needs_review": [
+        "health"
+      ],
+      "sources": [
+        {
+          "title": "Emergency Contacts, National Gas (gas safety advice and carbon monoxide)",
+          "url": "https://www.nationalgas.com/emergency-contacts",
+          "section": "In the event of an emergency; Carbon monoxide",
+          "ohom_register_id": "gas-safety"
+        }
+      ],
+      "text": {
+        "en": "## Keeping safe now\n\nIf anyone is in danger, call 999.\n\nKeep everyone away from the problem if you can do it safely. Follow any advice our team gives you.\n\nIf you smell gas:\n\n- Don't smoke or strike a match, and don't switch anything electrical on or off.\n- Open the doors and windows.\n- Turn off the gas at the meter, unless the meter is in a cellar.\n- Call the National Gas Emergency Service on 0800 111 999. It's free, day and night.\n\nIf a carbon monoxide alarm goes off, or you feel dizzy, sick or sleepy, or have a headache, and think it could be from gas:\n\n- Turn off your gas appliances, and open the doors and windows.\n- Get everyone outside, and don't go back in until you're told it's safe.\n- Call 0800 111 999.\n- Get medical help straight away, even if you feel better outside.\n\nIf things get worse, call us straight away on {{emergency_phone}}, at any time of day or night."
+      }
+    },
+    {
+      "id": "keep-safe-hazard",
+      "title": "How to keep safe until we fix it",
+      "basis": "good_practice",
+      "needs_review": [
+        "health"
+      ],
+      "sources": [],
+      "text": {
+        "en": "## How to keep safe until we fix it\n\nKeep away from the problem if you can, and keep children and pets away too. Follow any advice our team gives you.\n\nIf it gets worse or becomes dangerous, call us straight away on {{emergency_phone}}, at any time. If anyone is in danger, call 999."
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "awaab.emergency.acknowledge",
+      "update": "awaab.emergency.acknowledge",
+      "note": "Phone first if you can. Use the short form as a script, and send it as a text too.",
+      "needs_review": [
+        "health"
+      ],
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we're treating your report as an emergency. Ref {{reference}}. We'll make your home safe within 24 hours, by {{due_date}}. If anyone is in danger, call 999. If it gets worse, call {{emergency_phone}}.",
+          "full": {
+            "subject": "We're treating your report as an emergency (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: emergency #}Thank you for telling us about the {{issue}} at {{address}}. We're treating it as an emergency.\n\n{# must: within_24_hours #}Under Awaab's Law, we must look into it and make your home safe within 24 hours. That means by {{due_date}}. Someone from our team will be in touch very soon.\n\n{# must: keep_safe #}{{> keep-safe-emergency}}\n\n{# must: emergency_contact #}Our emergency number is {{emergency_phone}}. You can call it at any time, day or night.\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should tell you straight away that they're treating it as an emergency. Under Awaab's Law, they must look into it and make your home safe within 24 hours."
+        }
+      }
+    },
+    {
+      "id": "awaab.emergency.alternative_accommodation",
+      "update": "awaab.emergency.alternative_accommodation",
+      "note": "Phone first, then send this in writing as soon as you can. The advice on what to do or avoid must be in writing.",
+      "needs_review": [
+        "health"
+      ],
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we can't make your home safe within 24 hours. Ref {{reference}}. We'll offer you somewhere else to stay, at no cost to you. We'll call you now. Or call {{emergency_phone}}. If anyone is in danger, call 999.",
+          "full": {
+            "subject": "Somewhere else to stay while we make your home safe (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: why #}We're sorry. We can't make your home safe from the {{issue}} within 24 hours. This is because {{delay_reason}}.\n\n## Somewhere else to stay\n\n{# must: offer #}We're offering you and your household somewhere else to stay until your home is safe. You won't have to pay for it. We can offer {{accommodation_details}}.\n\nYou can choose not to accept. If you'd rather stay at home, please tell us.\n\n{# must: how_long #}We expect you'll be able to move back on {{return_date}}. We'll keep you updated, and tell you if this changes.\n\n## If anyone stays in your home\n\n{# must: occupier_actions #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}. If anyone is in danger, call 999.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If your home can't be made safe within 24 hours, your landlord must offer you somewhere else to stay, at no cost to you. They must tell you in writing what to do to keep safe if anyone stays at home."
+        }
+      }
+    },
+    {
+      "id": "awaab.emergency.made_safe",
+      "update": "awaab.emergency.made_safe",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've made your home safe. Ref {{reference}}. We'll write within 3 working days to tell you what we found and anything else we'll do. If the problem comes back, call {{emergency_phone}}.",
+          "full": {
+            "subject": "We've made your home safe (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: made_safe #}We've finished the work to make your home safe from the {{issue}}. Thank you for your help.\n\n## What happens next\n\n{# must: whats_left #}{{outstanding_actions}} We'll write to you within 3 working days of finishing our investigation. We'll tell you what we found and anything else we'll do.\n\n## If the problem comes back\n\n{# must: if_it_comes_back #}Call us straight away on {{emergency_phone}}, at any time. If anyone is in danger, call 999.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must tell you when the work to make your home safe is finished. They must then send a written summary of what they found."
+        }
+      }
+    },
+    {
+      "id": "awaab.emergency.next_steps",
+      "update": "awaab.emergency.next_steps",
+      "credit": "Adapted from the written summary template in section 7.2 of \"Awaab’s Law Phase 2: Guidance for social landlords\" (Ministry of Housing, Communities and Local Government), published under the Open Government Licence v3.0.",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've finished looking into the emergency you reported. Ref {{reference}}. We're sending you a written summary of what we found and what happens next. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "What we found, and what happens next (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nYou told us about the {{issue}} at {{address}} on {{reported_date}}. We dealt with it as an emergency under Awaab's Law. This letter tells you what we found and what happens next.\n\n## What we found\n\n{{findings}}\n\n{# must: hazard_found #}{{hazard_found}}\n\n## What we've done\n\n{{safety_steps}}\n\n## What happens next\n\n{# must: action_and_timescale #}{{next_step}} We aim to start on {{start_date}} and finish by {{finish_date}}. If nothing more is needed, we'll explain why here.\n\n{# must: how_to_contact #}{{> contact-us}}\n\n{# must: how_to_complain #}{{> how-to-complain}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must give you a written summary within 3 working days of finishing the investigation. It must say what they found, what they'll do and when, and how to contact them."
+        }
+      }
+    },
+    {
+      "id": "awaab.inspection.request_acknowledged",
+      "update": "awaab.inspection.request_acknowledged",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: thank you for asking us to visit. Ref {{reference}}. We'll inspect your home and finish looking into the problem by {{due_date}}. We'll be in touch to book a time.",
+          "full": {
+            "subject": "Your request for a visit (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: request_received #}Thank you for asking us to visit your home to look at the {{issue}}.\n\n{# must: new_due_date #}We'll send someone to inspect it. Under Awaab's Law, we must finish looking into the problem, including the visit, by {{due_date}}.\n\n{# must: what_happens_next #}We'll contact you to agree a time that suits you.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If you ask for a visit before your landlord finishes looking into the problem, they must include one. They then have 10 working days from the day after you asked."
+        }
+      }
+    },
+    {
+      "id": "awaab.renewed.request_acknowledged",
+      "update": "awaab.renewed.request_acknowledged",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: thank you for asking us to visit. Ref {{reference}}. We'll inspect your home and look into the problem again by {{due_date}}. We'll be in touch to book a time.",
+          "full": {
+            "subject": "Your request for a visit (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: request_received #}Thank you for asking us to visit your home to look at the {{issue}}. We looked into it before without visiting, so we'll look into it again.\n\n{# must: new_due_date #}Under Awaab's Law, we must finish, including the visit, by {{due_date}}.\n\n{# must: what_happens_next #}We'll contact you to agree a time that suits you. After the visit, we'll write to tell you what we found.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If your landlord looked into a problem without visiting, you can ask for a visit. They must then look into it again, with a visit, within 10 working days of the day after you asked."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.access_failed",
+      "update": "awaab.significant.access_failed",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we came to your home on {{missed_visit_date}} but couldn't get in. Ref {{reference}}. We need to get in to fix the problem. Please call {{contact_phone}} to book a time that suits you.",
+          "full": {
+            "subject": "We couldn't get in on {{missed_visit_date}} (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: we_tried #}We came to your home on {{missed_visit_date}} to deal with the {{issue}}, but we couldn't get in.\n\n## Why we need to get in\n\n{# must: why_access_matters #}We need to see the problem to fix it. Until we can get in, we can't make your home safe, and the work may take longer.\n\n## Book a new time\n\n{# must: how_to_rebook #}Please call us on {{contact_phone}} or go to {{contact_url}}. We'll find a time that suits you, including early mornings or evenings if we can. You can have a family member, friend or support worker with you. If anything makes it hard for you to let us in, please tell us and we'll help.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If your landlord couldn't get into your home, they should tell you, explain why they need to get in, and make it easy to book a time that suits you."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.acknowledge.other_hazard",
+      "update": "awaab.significant.acknowledge",
+      "note": "For significant hazards other than damp and mould.",
+      "needs_review": [
+        "health"
+      ],
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've got your report about {{issue}}. Ref {{reference}}. Awaab's Law applies. We must finish looking into it by {{due_date}}. We'll be in touch to arrange a visit. If it gets worse, call {{contact_phone}}.",
+          "full": {
+            "subject": "Your report about {{hazard}} (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: report_received #}Thank you for telling us about the {{issue}} at {{address}}. We got your report on {{reported_date}}.\n\n## What happens next\n\n{# must: awaabs_law_applies #}Awaab's Law applies to this kind of problem. It means we must finish looking into it by {{due_date}}.\n\n{# must: what_happens_next #}We may need to visit your home to see it. If we do, we'll contact you to agree a time that suits you. After we've looked into it, we'll write to tell you what we found and what we'll do.\n\n{# must: keep_safe #}{{> keep-safe-hazard}}\n\n{# must: contact #}If you have a question, call us on {{contact_phone}}.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should confirm they've got your report, usually on the same working day. They should tell you Awaab's Law applies, when they must finish looking into it, and how to keep safe in the meantime."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.acknowledge",
+      "update": "awaab.significant.acknowledge",
+      "note": "For damp and mould. For other hazards, use awaab.significant.acknowledge.other_hazard.",
+      "needs_review": [
+        "health"
+      ],
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've got your report of damp and mould. Ref {{reference}}. Awaab's Law applies. We must finish looking into it by {{due_date}}. We'll be in touch to arrange a visit. If it gets worse, call {{contact_phone}}.",
+          "full": {
+            "subject": "Your damp and mould report (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: report_received #}Thank you for telling us about the {{issue}} at {{address}}. We got your report on {{reported_date}}.\n\n## What happens next\n\n{# must: awaabs_law_applies #}Awaab's Law applies to damp and mould. It means we must finish looking into it by {{due_date}}.\n\n{# must: what_happens_next #}We may need to visit your home to see it. If we do, we'll contact you to agree a time that suits you. After we've looked into it, we'll write to tell you what we found and what we'll do.\n\n{# must: keep_safe #}{{> keep-safe-damp-mould}}\n\n{# must: contact #}If the damp or mould gets much worse, or you're worried it's affecting someone's health, call us on {{contact_phone}}. Out of hours, call {{emergency_phone}}.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should confirm they've got your report, usually on the same working day. They should tell you Awaab's Law applies, when they must finish looking into it, and how to keep safe in the meantime."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.alternative_accommodation",
+      "update": "awaab.significant.alternative_accommodation",
+      "note": "Phone first if you can, then send this in writing. The advice on what to do or avoid must be in writing.",
+      "needs_review": [
+        "health"
+      ],
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we can't finish the work to make your home safe in time. Ref {{reference}}. We'll offer you somewhere else to stay, at no cost to you. We'll call you today. Or call us on {{contact_phone}}.",
+          "full": {
+            "subject": "Somewhere else to stay while we make your home safe (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: why #}We're sorry. We can't finish the work to make your home safe in time. This is because {{delay_reason}}.\n\n## Somewhere else to stay\n\n{# must: offer #}We're offering you and your household somewhere else to stay until the work is done. You won't have to pay for it. We can offer {{accommodation_details}}.\n\nYou can choose not to accept. If you'd rather stay at home, please tell us.\n\n{# must: how_long #}We expect you'll be able to move back on {{return_date}}. We'll keep you updated, and tell you if this changes.\n\n## If anyone stays in your home\n\n{# must: occupier_actions #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}.\n\n{{> contact-us}}\n\n{{> how-to-complain}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If the safety work can't be done in time, your landlord must offer you somewhere else to stay, at no cost to you. They must tell you in writing what to do to keep safe if anyone stays at home."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.inspection_booked",
+      "update": "awaab.significant.inspection_booked",
+      "note": "Offer a choice of times, and don't send an appointment by letter alone unless the resident asked for that (Housing Ombudsman, damp and mould spotlight report, pages 39 and 40).",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we'll visit on {{appointment_date}}, {{appointment_window}}, to look at the problem you reported. Ref {{reference}}. If this time doesn't suit you, call {{contact_phone}} and we'll change it.",
+          "full": {
+            "subject": "We're visiting on {{appointment_date}} (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nWe've booked a visit to look at the {{issue}} you told us about.\n\n{# must: date_and_window #}We'll visit on {{appointment_date}}, {{appointment_window}}.\n\n## What will happen\n\n{# must: what_inspector_will_do #}Our inspector will {{inspection_purpose}}. We need to get into your home to do this, so we can decide what work is needed. The visit usually takes less than an hour. The inspector will show you their ID.\n\n## If the time doesn't suit you\n\n{# must: rebook #}Call us on {{contact_phone}} and we'll find a better time. You're welcome to have a family member, friend or support worker with you.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should tell you the date and time of any visit, and what the inspector will do. They should make it easy to change the time, and let you have someone with you."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.running_late",
+      "update": "awaab.significant.running_late",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: sorry, we're running late with your repair, ref {{reference}}. This is because {{delay_reason}}. We now expect to finish by {{due_date}}. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "Sorry, we're running late (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: sorry_and_why #}We're sorry. We won't be able to deal with the {{issue}} as quickly as we should. This is because {{delay_reason}}.\n\n## What happens now\n\n{# must: what_happens_now #}{{next_step}} We now expect to finish by {{due_date}}. We'll keep you updated until it's done.\n\n## How to keep safe until then\n\n{# must: keep_safe #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}.\n\nIf we can't make your home safe in time, we'll offer you somewhere else to stay, at no cost to you.\n\n{{> contact-us}}\n\n{# must: how_to_complain #}{{> how-to-complain}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If your landlord can't meet a time limit, they should tell you why, what happens now and when to expect it. You can complain if you're unhappy."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.safety_work_booked",
+      "update": "awaab.significant.safety_work_booked",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we'll do the work to make your home safe on {{appointment_date}}, {{appointment_window}}. Ref {{reference}}. If this time doesn't suit you, call {{contact_phone}} and we'll change it.",
+          "full": {
+            "subject": "We're making your home safe on {{appointment_date}} (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nWe've booked the work to deal with the {{issue}} at your home.\n\n## When\n\n{# must: when_work_will_happen #}We'll start on {{appointment_date}}, {{appointment_window}}. We expect to finish by {{finish_date}}.\n\n## What we'll do\n\n{# must: what_work #}We will {{work_description}}.\n\n## How to keep safe until then\n\n{# must: keep_safe #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}.\n\n## If the time doesn't suit you\n\n{# must: contact #}Call us on {{contact_phone}} and we'll find a better time. We'll tell you if anything changes.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must keep you informed about when the work will happen and how it's going. They should tell you how to keep safe until it's done."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.safety_work_done",
+      "update": "awaab.significant.safety_work_done",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: the work to make your home safe is finished. Ref {{reference}}. We'll check in with you soon. If the problem comes back, call {{contact_phone}}.",
+          "full": {
+            "subject": "The work to make your home safe is finished (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: work_done #}We've finished the work to deal with the {{issue}} at your home. Thank you for letting us in.\n\n## Is there more to do?\n\n{# must: whats_left #}{{outstanding_actions}}\n\n## If the problem comes back\n\n{# must: if_it_comes_back #}Please tell us straight away. We'll contact you in a few weeks to check the work has fixed it.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must tell you when the work is finished. They should check back with you later to make sure it has fixed the problem."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.written_summary.no_action",
+      "update": "awaab.significant.written_summary",
+      "note": "When the investigation found no further action is needed under Awaab's Law. Explain why in full, with the evidence.",
+      "credit": "Adapted from the written summary template in section 7.2 of \"Awaab’s Law Phase 2: Guidance for social landlords\" (Ministry of Housing, Communities and Local Government), published under the Open Government Licence v3.0.",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've finished looking into the problem you reported. Ref {{reference}}. We're sending you a written summary of what we found. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "What we found (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nYou told us about the {{issue}} at {{address}} on {{reported_date}}. We've looked into it under Awaab's Law. This letter tells you what we found.\n\n## What we found\n\n{{findings}}\n\n{# must: hazard_found #}{{hazard_found}}\n\n## Why no more action is needed\n\n{# must: no_further_action #}We don't need to do any more under Awaab's Law. This is because: {{no_action_reason}}\n\nIf you'd like a copy of our inspection report, just ask.\n\nIf you don't agree, or the problem comes back or gets worse, please tell us. You can ask us to visit if we haven't already.\n\n{# must: how_to_contact #}{{> contact-us}}\n\n{# must: how_to_complain #}{{> how-to-complain}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must give you a written summary within 3 working days of finishing the investigation. If they won't do any more, it must say why, and how to contact them."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.written_summary",
+      "update": "awaab.significant.written_summary",
+      "note": "When the investigation found something that needs action. If no action is needed, use awaab.significant.written_summary.no_action.",
+      "credit": "Adapted from the written summary template in section 7.2 of \"Awaab’s Law Phase 2: Guidance for social landlords\" (Ministry of Housing, Communities and Local Government), published under the Open Government Licence v3.0.",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've finished looking into the problem you reported. Ref {{reference}}. We're sending you a written summary of what we found and what we'll do. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "What we found, and what we'll do (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nYou told us about the {{issue}} at {{address}} on {{reported_date}}. We've looked into it under Awaab's Law. This letter tells you what we found and what we'll do.\n\n{{> awaabs-law}}\n\n## What we found\n\n{{findings}}\n\n{# must: hazard_found #}{{hazard_found}}\n\n## What we've done already\n\n{{safety_steps}}\n\n## Fixing the problem\n\n{# must: action_and_timescale #}We will {{work_description}}. We aim to start on {{start_date}} and finish by {{finish_date}}. We'll contact you to agree a time.\n\n## Stopping it coming back\n\nWe will also {{preventative_work}}. We'll write to you with the dates.\n\n## How to keep safe until then\n\n{# must: keep_safe #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}.\n\nIf we can't make your home safe in time, we'll offer you somewhere else to stay, at no cost to you.\n\n{# must: how_to_contact #}{{> contact-us}}\n\n{# must: how_to_complain #}{{> how-to-complain}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must give you a written summary within 3 working days of finishing the investigation. It must say what they found, what they'll do, when they aim to start and finish, and how to contact them."
+        }
+      }
+    },
+    {
+      "id": "awaab.supplementary.work_booked",
+      "update": "awaab.supplementary.work_booked",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we'll {{preventative_work}} to stop the problem coming back. We'll start on {{start_date}}. Ref {{reference}}. If this doesn't suit you, call {{contact_phone}}.",
+          "full": {
+            "subject": "Work to stop the problem coming back (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nWe've made your home safe. We now need to do some more work, so the {{issue}} doesn't come back.\n\n## What we'll do\n\n{# must: what_work #}We will {{preventative_work}}. This should stop the problem coming back.\n\n## When\n\n{# must: when_work_will_happen #}We'll start on {{start_date}}, {{appointment_window}}. We expect to finish by {{finish_date}}.\n\n## If the time doesn't suit you\n\n{# must: contact #}Call us on {{contact_phone}} and we'll find a better time. We'll tell you if anything changes.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should tell you when they'll do any work to stop the problem coming back. Under Awaab's Law, they must start it, or take steps to start it, quickly."
+        }
+      }
+    },
+    {
+      "id": "awaab.supplementary.work_done",
+      "update": "awaab.supplementary.work_done",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've finished the work to stop the problem coming back. Ref {{reference}}. We'll check in with you soon. If the problem comes back, call {{contact_phone}}.",
+          "full": {
+            "subject": "The work is finished (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: work_done #}We've finished the work to stop the {{issue}} coming back. Thank you for letting us in.\n\n## If the problem comes back\n\n{# must: if_it_comes_back #}Please tell us straight away. We'll contact you in a few weeks to check the work has fixed it.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must tell you when the work is finished. They should check back with you later to make sure it has fixed the problem."
+        }
+      }
+    },
+    {
+      "id": "complaint.stage1.acknowledge",
+      "update": "complaint.stage1.acknowledge",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: thank you for your complaint, ref {{reference}}. We're writing to you to check we've understood it. We'll reply in full by {{due_date}}. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "We've received your complaint (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nThank you for your complaint. We'll look into it at stage 1 of our complaints process.\n\n## What we understand your complaint is about\n\n{# must: complaint_definition #}You've told us that {{complaint_summary}}. You'd like {{outcome_sought}}.\n\n{# must: clarify #}If we've got any of this wrong, or missed something out, please tell us by replying to this letter or calling {{contact_phone}}.\n\n{# must: responsibility #}Parts of this we're not responsible for: {{not_our_responsibility}}.\n\n## What happens next\n\n{# must: when_to_expect #}We'll look into your complaint and reply in full by {{due_date}}. If we need more time, we'll tell you why and give you a new date.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must acknowledge your complaint within 5 working days. They must say what they understand it to be about and what you want to happen, so you can correct them."
+        }
+      }
+    },
+    {
+      "id": "complaint.stage1.extension",
+      "update": "complaint.stage1.extension",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: sorry, we need more time to reply to your complaint, ref {{reference}}. This is because {{delay_reason}}. We'll reply by {{due_date}}. Housing Ombudsman: 0300 111 3000.",
+          "full": {
+            "subject": "We need more time to reply to your complaint (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nWe're sorry. We need more time to reply to your complaint properly.\n\n{# must: reason #}This is because {{delay_reason}}.\n\n{# must: new_timescale #}We now expect to reply by {{due_date}}. We'll keep you updated until then.\n\n{# must: ombudsman_contact #}{{> housing-ombudsman}}\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If your landlord needs more time, they must tell you the new date and explain why. They must also give you the Housing Ombudsman's contact details."
+        }
+      }
+    },
+    {
+      "id": "complaint.stage1.response",
+      "update": "complaint.stage1.response",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've replied to your complaint, ref {{reference}}. Please check your email or post. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "Our reply to your complaint (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: stage #}This is our reply to your complaint at stage 1 of our complaints process.\n\n## Your complaint\n\n{# must: complaint_definition #}You told us that {{complaint_summary}}. You'd like {{outcome_sought}}.\n\n## Our decision\n\n{# must: decision #}{{decision}}.\n\n{# must: reasons #}{{reasons}}\n\n## Putting things right\n\n{# must: remedy #}{{remedy}}.\n\n{# must: outstanding_actions #}What we still need to do: {{outstanding_actions}}\n\n## If you're not happy with our reply\n\n{# must: how_to_escalate #}You can ask us to look at your complaint again at stage 2. Someone who wasn't involved at stage 1 will look at it. Just tell us you'd like to take it to stage 2, and why if you can. Call {{contact_phone}}, email {{contact_email}} or go to {{contact_url}}.\n\n{{> housing-ombudsman}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must reply in writing within 10 working days of acknowledging your complaint. They must give their decision and reasons, how they'll put things right, and how to take it to stage 2."
+        }
+      }
+    },
+    {
+      "id": "complaint.stage2.acknowledge",
+      "update": "complaint.stage2.acknowledge",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've got your request to take your complaint to stage 2, ref {{reference}}. We'll reply in full by {{due_date}}. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "Your complaint at stage 2 (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nThank you for telling us you're still unhappy. We'll look at your complaint again at stage 2. Someone who wasn't involved at stage 1 will do this.\n\n## What we understand you're still unhappy about\n\n{# must: complaint_definition #}You've told us that {{complaint_summary}}. You'd like {{outcome_sought}}.\n\n{# must: clarify #}If we've got any of this wrong, or missed something out, please tell us by replying to this letter or calling {{contact_phone}}.\n\n## What happens next\n\n{# must: when_to_expect #}We'll reply in full by {{due_date}}. If we need more time, we'll tell you why and give you a new date.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must acknowledge your request to take the complaint to stage 2 within 5 working days. They must say what they understand you're still unhappy about."
+        }
+      }
+    },
+    {
+      "id": "complaint.stage2.extension",
+      "update": "complaint.stage2.extension",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: sorry, we need more time to reply to your stage 2 complaint, ref {{reference}}. This is because {{delay_reason}}. We'll reply by {{due_date}}. Housing Ombudsman: 0300 111 3000.",
+          "full": {
+            "subject": "We need more time to reply to your complaint (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nWe're sorry. We need more time to reply to your complaint at stage 2.\n\n{# must: reason #}This is because {{delay_reason}}.\n\n{# must: new_timescale #}We now expect to reply by {{due_date}}. We'll keep you updated until then.\n\n{# must: ombudsman_contact #}{{> housing-ombudsman}}\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If your landlord needs more time at stage 2, they must tell you the new date and explain why. They must also give you the Housing Ombudsman's contact details."
+        }
+      }
+    },
+    {
+      "id": "complaint.stage2.response",
+      "update": "complaint.stage2.response",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've sent our final reply to your complaint, ref {{reference}}. Please check your email or post. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "Our final reply to your complaint (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: stage #}This is our final reply to your complaint, at stage 2 of our complaints process.\n\n## Your complaint\n\n{# must: complaint_definition #}You told us that {{complaint_summary}}. You'd like {{outcome_sought}}.\n\n## Our decision\n\n{# must: decision #}{{decision}}.\n\n{# must: reasons #}{{reasons}}\n\n## Putting things right\n\n{# must: remedy #}{{remedy}}.\n\n{# must: outstanding_actions #}What we still need to do: {{outstanding_actions}}\n\n## If you're still not happy\n\n{# must: how_to_escalate #}This is the end of our complaints process. If you're still unhappy, you can ask the Housing Ombudsman to look at your complaint. {{> housing-ombudsman}}\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must reply in writing within 20 working days of acknowledging your request. They must give their decision and reasons, and tell you how to go to the Housing Ombudsman."
+        }
+      }
+    },
+    {
+      "id": "stairs.publication.acknowledge",
+      "update": "stairs.publication.acknowledge",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've got your complaint that we haven't published some information, ref {{reference}}. We expect to reply by {{due_date}}.",
+          "full": {
+            "subject": "Your complaint about information we publish (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: complaint_received #}Thank you for telling us that we haven't published {{information_requested}}.\n\n{# must: when_to_expect #}We'll look into it. We normally finish within 30 days, so we expect to reply by {{due_date}}. If we need longer, we'll tell you why.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should confirm they've got your complaint. They should normally look into it within 30 calendar days."
+        }
+      }
+    },
+    {
+      "id": "stairs.publication.outcome",
+      "update": "stairs.publication.outcome",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've finished looking into your complaint about information we publish, ref {{reference}}. Please check your email or post.",
+          "full": {
+            "subject": "Your complaint about information we publish (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nYou told us that we haven't published {{information_requested}}.\n\n## What we decided\n\n{# must: outcome #}{{review_outcome}}\n\n## If you're still not happy\n\n{# must: ombudsman #}You can ask the Housing Ombudsman to look at it. {{> housing-ombudsman}}\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should tell you the outcome, normally within 30 calendar days. They should tell you that you can go to the Housing Ombudsman if you're still unhappy."
+        }
+      }
+    },
+    {
+      "id": "stairs.request.acknowledge",
+      "update": "stairs.request.acknowledge",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've got your request for information, ref {{reference}}. We'll reply by {{due_date}}. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "We've got your request for information (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: request_received #}Thank you for your request. You've asked for {{information_requested}}. If we've got this wrong, please tell us.\n\n{# must: when_to_expect #}We'll reply by {{due_date}}. That's 30 days after the day we got your request.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must acknowledge your request promptly. They must reply within 30 calendar days of getting it."
+        }
+      }
+    },
+    {
+      "id": "stairs.request.more_time",
+      "update": "stairs.request.more_time",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: sorry, we need more time to reply to your request for information, ref {{reference}}. This is because {{delay_reason}}. We'll reply by {{due_date}}.",
+          "full": {
+            "subject": "We need more time to reply to your request (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nWe're sorry. We need more time to reply to your request for {{information_requested}}.\n\n{# must: reason #}This is because {{delay_reason}}.\n\n{# must: new_timescale #}We now expect to reply by {{due_date}}.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord can only take more time in exceptional cases. If they do, they must tell you why, and when to expect a reply."
+        }
+      }
+    },
+    {
+      "id": "stairs.request.response",
+      "update": "stairs.request.response",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've replied to your request for information, ref {{reference}}. Please check your email or post. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "Our reply to your request for information (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nYou asked us for {{information_requested}}.\n\n## The information\n\n{# must: information #}{{information_provided}}\n\n## Anything we haven't shared\n\n{# must: withheld_and_why #}{{information_withheld}}\n\n## Other places to look\n\n{# must: other_sources #}You may also find useful information on our website, at {{contact_url}}.\n\n{# must: other_formats #}If you need this in another format, such as large print, please tell us.\n\n## If you're not happy with our reply\n\n{# must: how_to_ask_for_review #}You can ask us to look at it again. Just reply to this letter, or call {{contact_phone}}, and tell us why.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord must reply within 30 calendar days. If they won't share something, they must tell you why. You can ask them to look at it again."
+        }
+      }
+    },
+    {
+      "id": "stairs.review.acknowledge",
+      "update": "stairs.review.acknowledge",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've got your request to look again at your information request, ref {{reference}}. We expect to reply by {{due_date}}.",
+          "full": {
+            "subject": "We'll look again at your request (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: request_received #}Thank you for asking us to look again at how we dealt with your request for {{information_requested}}.\n\n{# must: when_to_expect #}We'll review it. We normally finish within 30 days, so we expect to reply by {{due_date}}. If we need longer, we'll tell you why.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should confirm they've got your request for a review. They should normally finish it within 30 calendar days."
+        }
+      }
+    },
+    {
+      "id": "stairs.review.more_time",
+      "update": "stairs.review.more_time",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: sorry, we need more time to finish looking again at your request, ref {{reference}}. This is because {{delay_reason}}. We'll reply by {{due_date}}.",
+          "full": {
+            "subject": "We need more time for our review (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nWe're sorry. We need more time to finish looking again at your request for {{information_requested}}.\n\n{# must: reason #}This is because {{delay_reason}}.\n\n{# must: new_timescale #}We now expect to reply by {{due_date}}.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If your landlord needs more time for the review, they should tell you why, and when to expect the outcome."
+        }
+      }
+    },
+    {
+      "id": "stairs.review.outcome",
+      "update": "stairs.review.outcome",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've finished looking again at your request for information, ref {{reference}}. Please check your email or post. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "We've looked again at your request (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nYou asked us to look again at how we dealt with your request for {{information_requested}}.\n\n## What we decided\n\n{# must: outcome #}{{review_outcome}}\n\n## If you're still not happy\n\n{# must: ombudsman #}You can ask the Housing Ombudsman to look at it. {{> housing-ombudsman}}\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should tell you the outcome of the review, normally within 30 calendar days. They should tell you that you can go to the Housing Ombudsman if you're still unhappy."
+        }
+      }
+    }
+  ]
+}

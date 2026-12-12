@@ -1,0 +1,26 @@
+# Acknowledging a complaint about the publication scheme. Format: schema/template.schema.json.
+id: stairs.publication.acknowledge
+update: stairs.publication.acknowledge
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've got your complaint that we haven't published some information, ref {{reference}}. We
+      expect to reply by {{due_date}}.
+    full:
+      subject: "Your complaint about information we publish (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: complaint_received #}Thank you for telling us that we haven't published {{information_requested}}.
+
+        {# must: when_to_expect #}We'll look into it. We normally finish within 30 days, so we expect to reply by {{due_date}}. If we need longer, we'll tell you why.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should confirm they've got your complaint. They should normally look into it within 30 calendar
+      days.

@@ -1,0 +1,70 @@
+# Delivery rules: when and how updates go, whatever the plan says.
+#
+# The planner (milestone 1) uses `working_day` to work out "same working day"
+# and "next working day". deliver() (milestone 2) uses the rest. Every rule
+# here is Open Housing's suggestion unless it has a source.
+#
+# Format: schema/delivery-rules.schema.json.
+
+version: 1
+jurisdiction: england
+
+# "Same working day" means by this time on the day, if the trigger is on a
+# working day before it. Otherwise by this time on the next working day.
+# Working days are Monday to Friday, except bank holidays in England and Wales,
+# from Housing clocks.
+working_day:
+  ends: "17:00"
+  basis: good_practice
+  note: Open Housing's suggestion. Most landlords' offices close at 5pm.
+
+quiet_hours:
+  # No texts or calls between these times, London time. Landlords can change them.
+  from: "20:00"
+  to: "08:00"
+  channels: [text, phone]
+  basis: good_practice
+  note: >-
+    Open Housing's suggestion. If quiet hours would push an update past a legal
+    deadline, it goes before the quiet period starts instead, and deliver() says so.
+    Updates marked urgent in a plan (such as an emergency hazard) ignore quiet hours.
+
+channels:
+  # Which channels are written, so an update that must be in writing is never
+  # sent only by text message or phone call. A text message is written, but
+  # plans say when it isn't enough on its own (for example, the written summary).
+  - { id: text, written: true }
+  - { id: email, written: true }
+  - { id: letter, written: true }
+  - { id: portal, written: true }
+  - { id: phone, written: false }
+  - { id: in_person, written: false }
+
+# Which template form each channel uses.
+forms:
+  text: short
+  phone: short
+  email: full
+  letter: full
+  portal: full
+  in_person: full
+
+preferred_channel:
+  rule: Use the resident's preferred channel first, then the plan's other allowed channels in the order listed.
+  basis: guidance
+  sources:
+    - title: "Awaab’s Law Phase 2: Guidance for social landlords"
+      url: https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
+      section: Sections 4.4 and 7.3 (preferred contact methods, needs and accessible formats)
+      ohom_register_id: awaabs-law
+
+accessible_formats:
+  # Returned with an update when the resident needs them. The project doesn't
+  # make these formats (see the roadmap in SPEC.md).
+  formats: [large_print, easy_read, translation, braille, british_sign_language]
+  basis: law
+  sources:
+    - title: Equality Act 2010
+      url: https://www.legislation.gov.uk/ukpga/2010/15
+      section: Section 20 (the duty to make reasonable adjustments)
+      ohom_register_id: equality-act

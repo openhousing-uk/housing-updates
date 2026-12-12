@@ -1,0 +1,19 @@
+# What to do while we deal with a hazard that isn't damp and mould. Included
+# with {{> keep-safe-hazard}}. Deliberately general, like keep-safe-emergency:
+# advice for the particular hazard goes in {{keep_safe_advice}}, from the
+# person dealing with it. It needs checking by someone qualified.
+#
+# Format: schema/content.schema.json.
+
+id: keep-safe-hazard
+title: How to keep safe until we fix it
+basis: good_practice
+needs_review: [health]
+sources: []
+text:
+  en: |-
+    ## How to keep safe until we fix it
+
+    Keep away from the problem if you can, and keep children and pets away too. Follow any advice our team gives you.
+
+    If it gets worse or becomes dangerous, call us straight away on {{emergency_phone}}, at any time. If anyone is in danger, call 999.

@@ -1,0 +1,40 @@
+# The safety work is booked. Format: schema/template.schema.json.
+id: awaab.significant.safety_work_booked
+update: awaab.significant.safety_work_booked
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we'll do the work to make your home safe on {{appointment_date}}, {{appointment_window}}.
+      Ref {{reference}}. If this time doesn't suit you, call {{contact_phone}} and we'll change it.
+    full:
+      subject: "We're making your home safe on {{appointment_date}} (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        We've booked the work to deal with the {{issue}} at your home.
+
+        ## When
+
+        {# must: when_work_will_happen #}We'll start on {{appointment_date}}, {{appointment_window}}. We expect to finish by {{finish_date}}.
+
+        ## What we'll do
+
+        {# must: what_work #}We will {{work_description}}.
+
+        ## How to keep safe until then
+
+        {# must: keep_safe #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}.
+
+        ## If the time doesn't suit you
+
+        {# must: contact #}Call us on {{contact_phone}} and we'll find a better time. We'll tell you if anything changes.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must keep you informed about when the work will happen and how it's going. They should tell you
+      how to keep safe until it's done.

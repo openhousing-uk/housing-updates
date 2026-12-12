@@ -1,0 +1,345 @@
+# The Housing Ombudsman's Complaint Handling Code: what to tell a resident, and
+# when, at stage 1 and stage 2.
+#
+# The Code is statutory guidance from the Housing Ombudsman. Its "must" items
+# are marked `guidance`, as Richard decided on 12 December 2026
+# (docs/decisions.md).
+#
+# Format: schema/plans.schema.json.
+
+family: complaint
+title: Housing Ombudsman Complaint Handling Code
+jurisdiction: england
+
+x-sources:
+  code_5_6: &code_5_6
+    title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraph 5.6 (the complaint definition)
+    ohom_register_id: complaint-handling-code
+  code_5_7: &code_5_7
+    title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraph 5.7 (what the landlord is and isn’t responsible for)
+    ohom_register_id: complaint-handling-code
+  code_6_2: &code_6_2
+    title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraph 6.2 (acknowledge within 5 working days)
+    ohom_register_id: complaint-handling-code
+  code_6_4: &code_6_4
+    title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraphs 6.4 and 6.5 (extensions at stage 1)
+    ohom_register_id: complaint-handling-code
+  code_6_9: &code_6_9
+    title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraph 6.9 (what the stage 1 response must say, in writing)
+    ohom_register_id: complaint-handling-code
+  code_6_11: &code_6_11
+    title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraph 6.11 (acknowledge stage 2 within 5 working days)
+    ohom_register_id: complaint-handling-code
+  code_6_15: &code_6_15
+    title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraphs 6.15 and 6.16 (extensions at stage 2)
+    ohom_register_id: complaint-handling-code
+  code_6_19: &code_6_19
+    title: Housing Ombudsman Complaint Handling Code (statutory from 1 April 2024)
+    url: https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/
+    section: Paragraph 6.19 (what the stage 2 response must say, in writing)
+    ohom_register_id: complaint-handling-code
+
+  no_review: &no_review
+    legal: { by: null, on: null }
+    residents: { by: null, on: null }
+
+updates:
+  # ------------------------------------------------------------ Stage 1
+  - id: complaint.stage1.acknowledge
+    version: 1
+    label: Acknowledge the complaint, and say what you understand it to be about
+    resident_label: Your landlord must acknowledge your complaint within 5 working days, and say what they understand it to be about
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*code_6_2, *code_5_6, *code_5_7]
+    trigger:
+      code: clock_started
+      clock: complaint.stage1.ack
+      text: When the landlord receives the complaint
+    send_by:
+      type: clock
+      clock: complaint.stage1.ack
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: complaint_definition
+        text: Our understanding of the complaint, and the outcome the resident wants
+        basis: guidance
+        sources: [*code_5_6]
+      - id: clarify
+        text: An invitation to tell us if we’ve got anything wrong
+        basis: guidance
+        sources: [*code_5_6]
+      - id: responsibility
+        text: Any part we’re not responsible for, and who is
+        basis: guidance
+        sources: [*code_5_7]
+      - id: when_to_expect
+        text: When to expect our response
+        basis: good_practice
+    channels:
+      allowed: [email, letter, text, phone]
+      must_be_in_writing: false
+    templates: [complaint.stage1.acknowledge]
+    ohom_activities: ["14.1.1", "14.1.2"]
+    effective_from: "2024-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: complaint.stage1.extension
+    version: 1
+    label: If you need more time, give the new date and the reason
+    resident_label: If your landlord needs more time, they must tell you the new date, explain why, and give you the Housing Ombudsman’s contact details
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*code_6_4]
+    trigger:
+      code: event
+      event: extension_agreed
+      clocks: [complaint.stage1.respond]
+      text: When the landlord decides it needs more time to respond
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: new_timescale
+        text: The expected new timescale
+        basis: guidance
+        sources: [*code_6_4]
+      - id: reason
+        text: The reason, clearly explained
+        basis: guidance
+        sources: [*code_6_4]
+      - id: ombudsman_contact
+        text: The Housing Ombudsman’s contact details
+        basis: guidance
+        sources: [*code_6_4]
+    channels:
+      allowed: [email, letter, text, phone]
+      must_be_in_writing: false
+    templates: [complaint.stage1.extension]
+    ohom_activities: ["14.1.5"]
+    effective_from: "2024-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: complaint.stage1.response
+    version: 1
+    label: The stage 1 response, including how to escalate
+    resident_label: Your landlord must reply in writing within 10 working days of acknowledging your complaint, and tell you how to take it further if you’re not happy
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*code_6_9]
+    trigger:
+      code: clock_started
+      clock: complaint.stage1.respond
+      text: When the landlord acknowledges the complaint
+    send_by:
+      type: clock
+      clock: complaint.stage1.respond
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: stage
+        text: The complaint stage
+        basis: guidance
+        sources: [*code_6_9]
+      - id: complaint_definition
+        text: The complaint definition
+        basis: guidance
+        sources: [*code_6_9]
+      - id: decision
+        text: The decision on the complaint
+        basis: guidance
+        sources: [*code_6_9]
+      - id: reasons
+        text: The reasons for the decision
+        basis: guidance
+        sources: [*code_6_9]
+      - id: remedy
+        text: Details of any remedy offered
+        basis: guidance
+        sources: [*code_6_9]
+      - id: outstanding_actions
+        text: Details of any outstanding actions
+        basis: guidance
+        sources: [*code_6_9]
+      - id: how_to_escalate
+        text: How to escalate to stage 2 if they’re not satisfied
+        basis: guidance
+        sources: [*code_6_9]
+    channels:
+      allowed: [email, letter, portal]
+      must_be_in_writing: true
+    templates: [complaint.stage1.response]
+    ohom_activities: ["14.1.3", "14.1.4"]
+    effective_from: "2024-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  # ------------------------------------------------------------ Stage 2
+  - id: complaint.stage2.acknowledge
+    version: 1
+    label: Acknowledge the request to escalate, and say what you understand it to be about
+    resident_label: Your landlord must acknowledge your request to take the complaint to stage 2 within 5 working days
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*code_6_11, *code_5_6, *code_5_7]
+    trigger:
+      code: clock_started
+      clock: complaint.stage2.ack
+      text: When the landlord receives the request to escalate
+    send_by:
+      type: clock
+      clock: complaint.stage2.ack
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: complaint_definition
+        text: Our understanding of the complaint, why they’re still unhappy, and the outcome they want
+        basis: guidance
+        sources: [*code_5_6]
+      - id: clarify
+        text: An invitation to tell us if we’ve got anything wrong
+        basis: guidance
+        sources: [*code_5_6]
+      - id: when_to_expect
+        text: When to expect our response
+        basis: good_practice
+    channels:
+      allowed: [email, letter, text, phone]
+      must_be_in_writing: false
+    templates: [complaint.stage2.acknowledge]
+    ohom_activities: ["14.2.1"]
+    effective_from: "2024-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: complaint.stage2.extension
+    version: 1
+    label: If you need more time, give the new date and the reason
+    resident_label: If your landlord needs more time at stage 2, they must tell you the new date, explain why, and give you the Housing Ombudsman’s contact details
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*code_6_15]
+    trigger:
+      code: event
+      event: extension_agreed
+      clocks: [complaint.stage2.respond]
+      text: When the landlord decides it needs more time to respond
+    send_by:
+      type: same_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: new_timescale
+        text: The expected new timescale
+        basis: guidance
+        sources: [*code_6_15]
+      - id: reason
+        text: The reason, clearly explained
+        basis: guidance
+        sources: [*code_6_15]
+      - id: ombudsman_contact
+        text: The Housing Ombudsman’s contact details
+        basis: guidance
+        sources: [*code_6_15]
+    channels:
+      allowed: [email, letter, text, phone]
+      must_be_in_writing: false
+    templates: [complaint.stage2.extension]
+    ohom_activities: ["14.2.2"]
+    effective_from: "2024-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: complaint.stage2.response
+    version: 1
+    label: The final response, including how to go to the Housing Ombudsman
+    resident_label: Your landlord must reply in writing within 20 working days of acknowledging your request, and tell you how to go to the Housing Ombudsman
+    basis: guidance
+    open_housing_suggestion: false
+    sources: [*code_6_19]
+    trigger:
+      code: clock_started
+      clock: complaint.stage2.respond
+      text: When the landlord acknowledges the request to escalate
+    send_by:
+      type: clock
+      clock: complaint.stage2.respond
+      set_by: clocks
+    urgent: false
+    must_include:
+      - id: stage
+        text: The complaint stage
+        basis: guidance
+        sources: [*code_6_19]
+      - id: complaint_definition
+        text: The complaint definition
+        basis: guidance
+        sources: [*code_6_19]
+      - id: decision
+        text: The decision on the complaint
+        basis: guidance
+        sources: [*code_6_19]
+      - id: reasons
+        text: The reasons for the decision
+        basis: guidance
+        sources: [*code_6_19]
+      - id: remedy
+        text: Details of any remedy offered
+        basis: guidance
+        sources: [*code_6_19]
+      - id: outstanding_actions
+        text: Details of any outstanding actions
+        basis: guidance
+        sources: [*code_6_19]
+      - id: how_to_escalate
+        text: How to go to the Housing Ombudsman if they’re still not satisfied
+        basis: guidance
+        sources: [*code_6_19]
+    channels:
+      allowed: [email, letter, portal]
+      must_be_in_writing: true
+    templates: [complaint.stage2.response]
+    ohom_activities: ["14.2.2", "14.2.3"]
+    effective_from: "2024-04-01"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+plans:
+  - situation: stage-1-complaint
+    updates: [complaint.stage1.acknowledge, complaint.stage1.extension, complaint.stage1.response]
+  - situation: stage-1-acknowledged
+    updates: [complaint.stage1.extension, complaint.stage1.response]
+  - situation: stage-2-complaint
+    updates: [complaint.stage2.acknowledge, complaint.stage2.extension, complaint.stage2.response]
+  - situation: stage-2-acknowledged
+    updates: [complaint.stage2.extension, complaint.stage2.response]

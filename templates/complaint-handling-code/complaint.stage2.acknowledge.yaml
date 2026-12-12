@@ -1,0 +1,34 @@
+# Acknowledging a request to escalate to stage 2. Format: schema/template.schema.json.
+id: complaint.stage2.acknowledge
+update: complaint.stage2.acknowledge
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've got your request to take your complaint to stage 2, ref {{reference}}. We'll reply in full
+      by {{due_date}}. Questions? Call {{contact_phone}}.
+    full:
+      subject: "Your complaint at stage 2 (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        Thank you for telling us you're still unhappy. We'll look at your complaint again at stage 2. Someone who wasn't involved at stage 1 will do this.
+
+        ## What we understand you're still unhappy about
+
+        {# must: complaint_definition #}You've told us that {{complaint_summary}}. You'd like {{outcome_sought}}.
+
+        {# must: clarify #}If we've got any of this wrong, or missed something out, please tell us by replying to this letter or calling {{contact_phone}}.
+
+        ## What happens next
+
+        {# must: when_to_expect #}We'll reply in full by {{due_date}}. If we need more time, we'll tell you why and give you a new date.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must acknowledge your request to take the complaint to stage 2 within 5 working days. They must say
+      what they understand you're still unhappy about.

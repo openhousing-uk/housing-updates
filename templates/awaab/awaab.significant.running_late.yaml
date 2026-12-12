@@ -1,0 +1,36 @@
+# We're running late. Format: schema/template.schema.json.
+id: awaab.significant.running_late
+update: awaab.significant.running_late
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: sorry, we're running late with your repair, ref {{reference}}. This is because {{delay_reason}}.
+      We now expect to finish by {{due_date}}. Questions? Call {{contact_phone}}.
+    full:
+      subject: "Sorry, we're running late (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: sorry_and_why #}We're sorry. We won't be able to deal with the {{issue}} as quickly as we should. This is because {{delay_reason}}.
+
+        ## What happens now
+
+        {# must: what_happens_now #}{{next_step}} We now expect to finish by {{due_date}}. We'll keep you updated until it's done.
+
+        ## How to keep safe until then
+
+        {# must: keep_safe #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}.
+
+        If we can't make your home safe in time, we'll offer you somewhere else to stay, at no cost to you.
+
+        {{> contact-us}}
+
+        {# must: how_to_complain #}{{> how-to-complain}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      If your landlord can't meet a time limit, they should tell you why, what happens now and when to expect it. You
+      can complain if you're unhappy.

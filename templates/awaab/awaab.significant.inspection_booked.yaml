@@ -1,0 +1,35 @@
+# The inspection is booked. Format: schema/template.schema.json.
+id: awaab.significant.inspection_booked
+update: awaab.significant.inspection_booked
+note: Offer a choice of times, and don't send an appointment by letter alone unless the resident asked for that (Housing Ombudsman, damp and mould spotlight report, pages 39 and 40).
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we'll visit on {{appointment_date}}, {{appointment_window}}, to look at the problem you
+      reported. Ref {{reference}}. If this time doesn't suit you, call {{contact_phone}} and we'll change it.
+    full:
+      subject: "We're visiting on {{appointment_date}} (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        We've booked a visit to look at the {{issue}} you told us about.
+
+        {# must: date_and_window #}We'll visit on {{appointment_date}}, {{appointment_window}}.
+
+        ## What will happen
+
+        {# must: what_inspector_will_do #}Our inspector will {{inspection_purpose}}. We need to get into your home to do this, so we can decide what work is needed. The visit usually takes less than an hour. The inspector will show you their ID.
+
+        ## If the time doesn't suit you
+
+        {# must: rebook #}Call us on {{contact_phone}} and we'll find a better time. You're welcome to have a family member, friend or support worker with you.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should tell you the date and time of any visit, and what the inspector will do. They should
+      make it easy to change the time, and let you have someone with you.

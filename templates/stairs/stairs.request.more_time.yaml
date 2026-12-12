@@ -1,0 +1,28 @@
+# More time for an information request. Format: schema/template.schema.json.
+id: stairs.request.more_time
+update: stairs.request.more_time
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: sorry, we need more time to reply to your request for information, ref {{reference}}. This is
+      because {{delay_reason}}. We'll reply by {{due_date}}.
+    full:
+      subject: "We need more time to reply to your request (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        We're sorry. We need more time to reply to your request for {{information_requested}}.
+
+        {# must: reason #}This is because {{delay_reason}}.
+
+        {# must: new_timescale #}We now expect to reply by {{due_date}}.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord can only take more time in exceptional cases. If they do, they must tell you why, and when to
+      expect a reply.

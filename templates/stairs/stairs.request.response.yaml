@@ -1,0 +1,42 @@
+# Replying to an information request. Format: schema/template.schema.json.
+id: stairs.request.response
+update: stairs.request.response
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've replied to your request for information, ref {{reference}}. Please check your email or
+      post. Questions? Call {{contact_phone}}.
+    full:
+      subject: "Our reply to your request for information (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        You asked us for {{information_requested}}.
+
+        ## The information
+
+        {# must: information #}{{information_provided}}
+
+        ## Anything we haven't shared
+
+        {# must: withheld_and_why #}{{information_withheld}}
+
+        ## Other places to look
+
+        {# must: other_sources #}You may also find useful information on our website, at {{contact_url}}.
+
+        {# must: other_formats #}If you need this in another format, such as large print, please tell us.
+
+        ## If you're not happy with our reply
+
+        {# must: how_to_ask_for_review #}You can ask us to look at it again. Just reply to this letter, or call {{contact_phone}}, and tell us why.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must reply within 30 calendar days. If they won't share something, they must tell you why. You can
+      ask them to look at it again.

@@ -1,0 +1,44 @@
+# The stage 1 response. Format: schema/template.schema.json.
+id: complaint.stage1.response
+update: complaint.stage1.response
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've replied to your complaint, ref {{reference}}. Please check your email or post. Questions?
+      Call {{contact_phone}}.
+    full:
+      subject: "Our reply to your complaint (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: stage #}This is our reply to your complaint at stage 1 of our complaints process.
+
+        ## Your complaint
+
+        {# must: complaint_definition #}You told us that {{complaint_summary}}. You'd like {{outcome_sought}}.
+
+        ## Our decision
+
+        {# must: decision #}{{decision}}.
+
+        {# must: reasons #}{{reasons}}
+
+        ## Putting things right
+
+        {# must: remedy #}{{remedy}}.
+
+        {# must: outstanding_actions #}What we still need to do: {{outstanding_actions}}
+
+        ## If you're not happy with our reply
+
+        {# must: how_to_escalate #}You can ask us to look at your complaint again at stage 2. Someone who wasn't involved at stage 1 will look at it. Just tell us you'd like to take it to stage 2, and why if you can. Call {{contact_phone}}, email {{contact_email}} or go to {{contact_url}}.
+
+        {{> housing-ombudsman}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must reply in writing within 10 working days of acknowledging your complaint. They must give their
+      decision and reasons, how they'll put things right, and how to take it to stage 2.

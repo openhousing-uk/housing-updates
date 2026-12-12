@@ -1,0 +1,32 @@
+# The home has been made safe after an emergency. Format: schema/template.schema.json.
+id: awaab.emergency.made_safe
+update: awaab.emergency.made_safe
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've made your home safe. Ref {{reference}}. We'll write within 3 working days to tell you what
+      we found and anything else we'll do. If the problem comes back, call {{emergency_phone}}.
+    full:
+      subject: "We've made your home safe (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: made_safe #}We've finished the work to make your home safe from the {{issue}}. Thank you for your help.
+
+        ## What happens next
+
+        {# must: whats_left #}{{outstanding_actions}} We'll write to you within 3 working days of finishing our investigation. We'll tell you what we found and anything else we'll do.
+
+        ## If the problem comes back
+
+        {# must: if_it_comes_back #}Call us straight away on {{emergency_phone}}, at any time. If anyone is in danger, call 999.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must tell you when the work to make your home safe is finished. They must then send a written
+      summary of what they found.

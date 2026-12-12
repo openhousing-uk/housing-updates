@@ -1,0 +1,32 @@
+# We couldn't get in. Format: schema/template.schema.json.
+id: awaab.significant.access_failed
+update: awaab.significant.access_failed
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we came to your home on {{missed_visit_date}} but couldn't get in. Ref {{reference}}. We need to
+      get in to fix the problem. Please call {{contact_phone}} to book a time that suits you.
+    full:
+      subject: "We couldn't get in on {{missed_visit_date}} (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: we_tried #}We came to your home on {{missed_visit_date}} to deal with the {{issue}}, but we couldn't get in.
+
+        ## Why we need to get in
+
+        {# must: why_access_matters #}We need to see the problem to fix it. Until we can get in, we can't make your home safe, and the work may take longer.
+
+        ## Book a new time
+
+        {# must: how_to_rebook #}Please call us on {{contact_phone}} or go to {{contact_url}}. We'll find a time that suits you, including early mornings or evenings if we can. You can have a family member, friend or support worker with you. If anything makes it hard for you to let us in, please tell us and we'll help.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      If your landlord couldn't get into your home, they should tell you, explain why they need to get in, and make it
+      easy to book a time that suits you.

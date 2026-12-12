@@ -1,0 +1,31 @@
+# Acknowledgement of a hazard that's an immediate danger. Phone first if you can.
+# Format: schema/template.schema.json.
+id: awaab.emergency.acknowledge
+update: awaab.emergency.acknowledge
+note: Phone first if you can. Use the short form as a script, and send it as a text too.
+needs_review: [health]
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we're treating your report as an emergency. Ref {{reference}}. We'll make your home safe within
+      24 hours, by {{due_date}}. If anyone is in danger, call 999. If it gets worse, call {{emergency_phone}}.
+    full:
+      subject: "We're treating your report as an emergency (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: emergency #}Thank you for telling us about the {{issue}} at {{address}}. We're treating it as an emergency.
+
+        {# must: within_24_hours #}Under Awaab's Law, we must look into it and make your home safe within 24 hours. That means by {{due_date}}. Someone from our team will be in touch very soon.
+
+        {# must: keep_safe #}{{> keep-safe-emergency}}
+
+        {# must: emergency_contact #}Our emergency number is {{emergency_phone}}. You can call it at any time, day or night.
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should tell you straight away that they're treating it as an emergency. Under Awaab's Law, they must
+      look into it and make your home safe within 24 hours.

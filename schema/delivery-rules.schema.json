@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/delivery-rules.schema.json",
+  "title": "Housing updates delivery rules",
+  "description": "When and how updates go: the working day, quiet hours, written channels, forms, preferred channels and accessible formats.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "jurisdiction", "working_day", "quiet_hours", "channels", "forms", "preferred_channel", "accessible_formats"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "jurisdiction": { "enum": ["england"] },
+    "working_day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ends", "basis", "note"],
+      "properties": {
+        "ends": { "$ref": "common.schema.json#/$defs/time" },
+        "basis": { "$ref": "common.schema.json#/$defs/basis" },
+        "note": { "type": "string" }
+      }
+    },
+    "quiet_hours": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "channels", "basis", "note"],
+      "properties": {
+        "from": { "$ref": "common.schema.json#/$defs/time" },
+        "to": { "$ref": "common.schema.json#/$defs/time" },
+        "channels": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/channel" } },
+        "basis": { "$ref": "common.schema.json#/$defs/basis" },
+        "note": { "type": "string" }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "written"],
+        "properties": { "id": { "$ref": "common.schema.json#/$defs/channel" }, "written": { "type": "boolean" } }
+      }
+    },
+    "forms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "email", "letter", "phone", "portal", "in_person"],
+      "properties": {
+        "text": { "enum": ["short", "full"] }, "email": { "enum": ["short", "full"] }, "letter": { "enum": ["short", "full"] },
+        "phone": { "enum": ["short", "full"] }, "portal": { "enum": ["short", "full"] }, "in_person": { "enum": ["short", "full"] }
+      }
+    },
+    "preferred_channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "basis", "sources"],
+      "properties": { "rule": { "type": "string" }, "basis": { "$ref": "common.schema.json#/$defs/basis" }, "sources": { "$ref": "common.schema.json#/$defs/sources" } }
+    },
+    "accessible_formats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formats", "basis", "sources"],
+      "properties": {
+        "formats": { "type": "array", "items": { "enum": ["large_print", "easy_read", "translation", "braille", "british_sign_language"] } },
+        "basis": { "$ref": "common.schema.json#/$defs/basis" },
+        "sources": { "$ref": "common.schema.json#/$defs/sources" }
+      }
+    }
+  }
+}

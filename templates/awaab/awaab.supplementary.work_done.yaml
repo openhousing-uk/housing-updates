@@ -1,0 +1,28 @@
+# The work to stop the problem coming back is done. Format: schema/template.schema.json.
+id: awaab.supplementary.work_done
+update: awaab.supplementary.work_done
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've finished the work to stop the problem coming back. Ref {{reference}}. We'll check in with
+      you soon. If the problem comes back, call {{contact_phone}}.
+    full:
+      subject: "The work is finished (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: work_done #}We've finished the work to stop the {{issue}} coming back. Thank you for letting us in.
+
+        ## If the problem comes back
+
+        {# must: if_it_comes_back #}Please tell us straight away. We'll contact you in a few weeks to check the work has fixed it.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must tell you when the work is finished. They should check back with you later to make sure it
+      has fixed the problem.

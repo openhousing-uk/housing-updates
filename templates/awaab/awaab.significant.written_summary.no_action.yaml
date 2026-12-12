@@ -1,0 +1,45 @@
+# The written summary after an investigation, when no further action is needed.
+# Format: schema/template.schema.json.
+id: awaab.significant.written_summary.no_action
+update: awaab.significant.written_summary
+note: When the investigation found no further action is needed under Awaab's Law. Explain why in full, with the evidence.
+credit: >-
+  Adapted from the written summary template in section 7.2 of "Awaab’s Law Phase 2: Guidance for social
+  landlords" (Ministry of Housing, Communities and Local Government), published under the Open Government Licence v3.0.
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've finished looking into the problem you reported. Ref {{reference}}. We're sending you a
+      written summary of what we found. Questions? Call {{contact_phone}}.
+    full:
+      subject: "What we found (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        You told us about the {{issue}} at {{address}} on {{reported_date}}. We've looked into it under Awaab's Law. This letter tells you what we found.
+
+        ## What we found
+
+        {{findings}}
+
+        {# must: hazard_found #}{{hazard_found}}
+
+        ## Why no more action is needed
+
+        {# must: no_further_action #}We don't need to do any more under Awaab's Law. This is because: {{no_action_reason}}
+
+        If you'd like a copy of our inspection report, just ask.
+
+        If you don't agree, or the problem comes back or gets worse, please tell us. You can ask us to visit if we haven't already.
+
+        {# must: how_to_contact #}{{> contact-us}}
+
+        {# must: how_to_complain #}{{> how-to-complain}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must give you a written summary within 3 working days of finishing the investigation. If they
+      won't do any more, it must say why, and how to contact them.

@@ -1,0 +1,39 @@
+# An emergency hazard can't be made safe within 24 hours: somewhere else to stay.
+# Format: schema/template.schema.json.
+id: awaab.emergency.alternative_accommodation
+update: awaab.emergency.alternative_accommodation
+note: Phone first, then send this in writing as soon as you can. The advice on what to do or avoid must be in writing.
+needs_review: [health]
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we can't make your home safe within 24 hours. Ref {{reference}}. We'll offer you somewhere else
+      to stay, at no cost to you. We'll call you now. Or call {{emergency_phone}}. If anyone is in danger, call 999.
+    full:
+      subject: "Somewhere else to stay while we make your home safe (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: why #}We're sorry. We can't make your home safe from the {{issue}} within 24 hours. This is because {{delay_reason}}.
+
+        ## Somewhere else to stay
+
+        {# must: offer #}We're offering you and your household somewhere else to stay until your home is safe. You won't have to pay for it. We can offer {{accommodation_details}}.
+
+        You can choose not to accept. If you'd rather stay at home, please tell us.
+
+        {# must: how_long #}We expect you'll be able to move back on {{return_date}}. We'll keep you updated, and tell you if this changes.
+
+        ## If anyone stays in your home
+
+        {# must: occupier_actions #}{{keep_safe_advice}} If things get worse, call us straight away on {{emergency_phone}}. If anyone is in danger, call 999.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      If your home can't be made safe within 24 hours, your landlord must offer you somewhere else to stay, at no cost to
+      you. They must tell you in writing what to do to keep safe if anyone stays at home.

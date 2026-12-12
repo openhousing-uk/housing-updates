@@ -1,0 +1,41 @@
+# What to do while we deal with a hazard that's an immediate danger. Included
+# with {{> keep-safe-emergency}}. Mostly general: the hazard could be anything,
+# so specific advice goes in the update itself, from the person dealing with it.
+# The gas and carbon monoxide steps are from National Gas's emergency page, in
+# our own words: the page grants no licence to reuse its text, so don't copy it.
+# It needs checking by someone qualified.
+#
+# Format: schema/content.schema.json.
+
+id: keep-safe-emergency
+title: Keeping safe now
+basis: good_practice
+needs_review: [health]
+sources:
+  - title: "Emergency Contacts, National Gas (gas safety advice and carbon monoxide)"
+    url: https://www.nationalgas.com/emergency-contacts
+    section: In the event of an emergency; Carbon monoxide
+    ohom_register_id: gas-safety
+text:
+  en: |-
+    ## Keeping safe now
+
+    If anyone is in danger, call 999.
+
+    Keep everyone away from the problem if you can do it safely. Follow any advice our team gives you.
+
+    If you smell gas:
+
+    - Don't smoke or strike a match, and don't switch anything electrical on or off.
+    - Open the doors and windows.
+    - Turn off the gas at the meter, unless the meter is in a cellar.
+    - Call the National Gas Emergency Service on 0800 111 999. It's free, day and night.
+
+    If a carbon monoxide alarm goes off, or you feel dizzy, sick or sleepy, or have a headache, and think it could be from gas:
+
+    - Turn off your gas appliances, and open the doors and windows.
+    - Get everyone outside, and don't go back in until you're told it's safe.
+    - Call 0800 111 999.
+    - Get medical help straight away, even if you feel better outside.
+
+    If things get worse, call us straight away on {{emergency_phone}}, at any time of day or night.

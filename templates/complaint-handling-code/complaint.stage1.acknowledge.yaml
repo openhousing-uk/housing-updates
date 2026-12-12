@@ -1,0 +1,36 @@
+# Acknowledging a stage 1 complaint. Format: schema/template.schema.json.
+id: complaint.stage1.acknowledge
+update: complaint.stage1.acknowledge
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: thank you for your complaint, ref {{reference}}. We're writing to you to check we've understood
+      it. We'll reply in full by {{due_date}}. Questions? Call {{contact_phone}}.
+    full:
+      subject: "We've received your complaint (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        Thank you for your complaint. We'll look into it at stage 1 of our complaints process.
+
+        ## What we understand your complaint is about
+
+        {# must: complaint_definition #}You've told us that {{complaint_summary}}. You'd like {{outcome_sought}}.
+
+        {# must: clarify #}If we've got any of this wrong, or missed something out, please tell us by replying to this letter or calling {{contact_phone}}.
+
+        {# must: responsibility #}Parts of this we're not responsible for: {{not_our_responsibility}}.
+
+        ## What happens next
+
+        {# must: when_to_expect #}We'll look into your complaint and reply in full by {{due_date}}. If we need more time, we'll tell you why and give you a new date.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord must acknowledge your complaint within 5 working days. They must say what they understand it to be
+      about and what you want to happen, so you can correct them.

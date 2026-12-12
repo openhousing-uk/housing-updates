@@ -1,0 +1,29 @@
+# The tenant asked for a physical inspection before the investigation finished.
+# Format: schema/template.schema.json.
+id: awaab.inspection.request_acknowledged
+update: awaab.inspection.request_acknowledged
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: thank you for asking us to visit. Ref {{reference}}. We'll inspect your home and finish looking
+      into the problem by {{due_date}}. We'll be in touch to book a time.
+    full:
+      subject: "Your request for a visit (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: request_received #}Thank you for asking us to visit your home to look at the {{issue}}.
+
+        {# must: new_due_date #}We'll send someone to inspect it. Under Awaab's Law, we must finish looking into the problem, including the visit, by {{due_date}}.
+
+        {# must: what_happens_next #}We'll contact you to agree a time that suits you.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      If you ask for a visit before your landlord finishes looking into the problem, they must include one. They then
+      have 10 working days from the day after you asked.
