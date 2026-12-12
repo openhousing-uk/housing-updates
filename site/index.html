@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!--head-->
+<title>What to tell residents, and when: {{name}}</title>
+<meta name="description" content="What a social landlord in England should tell a resident, when, and in what words, while a hazard, complaint or information request is under way, with the law behind it.">
+<link rel="canonical" href="{{url}}/">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<!--header:index-->
+<main id="main">
+<div class="page calc"><div class="in">
+ <p class="eyebrow">{{name}}</p>
+ <h1>What to tell residents, and when</h1>
+ <p class="lead">What a social landlord in England should tell a resident, when, and in what words, under Awaab’s Law, the Complaint Handling Code or STAIRs. Each update says whether it’s the law, guidance or good practice. Nothing you enter leaves your device.</p>
+
+ <noscript><p class="panel">This page needs JavaScript. You can still <a href="api.html">download the plans and templates</a>.</p></noscript>
+
+ <form id="plan" class="calc-form" novalidate>
+  <fieldset class="field">
+   <legend>Who are you?</legend>
+   <div class="segmented">
+    <div class="radio"><input type="radio" name="view" id="view-staff" value="staff" checked><label for="view-staff">I’m staff</label></div>
+    <div class="radio"><input type="radio" name="view" id="view-resident" value="resident"><label for="view-resident">I’m a resident</label></div>
+   </div>
+  </fieldset>
+
+  <div class="field">
+   <label for="situation">What happened?</label>
+   <select id="situation" name="situation" required aria-describedby="situation-error">
+    <option value="">Choose what happened</option>
+   </select>
+   <p class="error" id="situation-error" hidden></p>
+  </div>
+
+  <div class="field" id="hazard-field" hidden>
+   <label for="hazard">What type of hazard is it?</label>
+   <select id="hazard" name="hazard" aria-describedby="hazard-error">
+    <option value="">Choose the type of hazard</option>
+   </select>
+   <p class="error" id="hazard-error" hidden></p>
+  </div>
+
+  <fieldset class="field" id="landlord-field" hidden aria-describedby="landlord-hint landlord-error">
+   <legend>What type of landlord is it?</legend>
+   <p class="hint" id="landlord-hint">STAIRs applies to housing associations only.</p>
+   <div class="radios" id="landlord-options"></div>
+   <p class="error" id="landlord-error" hidden></p>
+  </fieldset>
+
+  <fieldset class="field" aria-describedby="when-hint when-error">
+   <legend id="when-legend">When did it start?</legend>
+   <p class="hint" id="when-hint">London time. It starts as now: change it if it started earlier.</p>
+   <div class="when">
+    <div><label for="date">Date</label><input type="date" id="date" name="date" required></div>
+    <div><label for="time">Time</label><input type="time" id="time" name="time" required></div>
+    <button type="button" class="btn ghost small" id="now">Use the time now</button>
+   </div>
+   <p class="error" id="when-error" hidden></p>
+  </fieldset>
+
+  <details class="events field" id="events-box">
+   <summary>What’s happened since? (optional)</summary>
+   <p class="hint" id="events-hint">Add what has happened, such as the inspection being booked or the investigation finishing, to turn later updates into actual dates. London time.</p>
+   <div id="events"></div>
+   <p class="error" id="events-error" hidden></p>
+   <button type="button" class="btn ghost small" id="add-event">Add something that happened</button>
+  </details>
+
+  <button type="submit" class="btn primary">Show the updates</button>
+ </form>
+
+ <div class="vh" id="announce" aria-live="polite" aria-atomic="true"></div>
+
+ <section id="result" class="result" aria-labelledby="result-h" hidden></section>
+
+ <template id="havent-heard">
+  <div class="haven-t">
+   <h3>If you haven’t heard</h3>
+   <ol>
+    <li><b>Contact your landlord.</b> Give them your reference number if you have one, and ask what’s happening and when.</li>
+    <li><b>If that doesn’t sort it out, make a complaint.</b> Your landlord should have a complaints process and tell you how to use it, as the Housing Ombudsman’s <a href="https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/">Complaint Handling Code</a> says. It’s free.</li>
+    <li><b>If you’ve complained and you’re still not happy,</b> contact the <a href="https://www.housing-ombudsman.org.uk/">Housing Ombudsman</a>. It’s free and doesn’t take sides. Call 0300 111 3000. You can also ask it for help while you’re still complaining.</li>
+   </ol>
+   <p>If you think you’re in danger right now, for example from gas, fire or electricity, call the emergency services or the gas emergency number, 0800 111 999.</p>
+  </div>
+ </template>
+
+ <p class="aside">Building updates into a system? <a href="api.html">Use the plans in your own system</a>: every plan and template, with sources and hand-worked test cases, as files any system can read. For the legal deadlines themselves, see <a href="{{clocks}}/">Housing clocks</a>.</p>
+</div></div>
+</main>
+<!--footer-->
+</body>
+</html>

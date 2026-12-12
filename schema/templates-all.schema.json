@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/templates-all.schema.json",
+  "title": "Housing updates templates (all)",
+  "description": "Every template as published at /v1/templates.json, with shared content written in and the must-include markers taken out, so the wording is ready to use. Placeholders stay as {{name}}. Fields can be added, never renamed, removed or changed in meaning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "placeholders", "content", "templates"],
+  "properties": {
+    "about": { "type": "string" },
+    "placeholders": { "$ref": "placeholders.schema.json#/properties/placeholders" },
+    "content": { "description": "The shared content, for reference: it's already written into each template.", "type": "array", "items": { "$ref": "content.schema.json" } },
+    "templates": { "type": "array", "minItems": 1, "items": { "$ref": "template.schema.json" } }
+  }
+}

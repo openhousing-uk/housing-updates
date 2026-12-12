@@ -8,6 +8,8 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 
 ### Open
 
+- **Publishing the page.** When you're ready: in the repository's Settings, Pages, choose "GitHub Actions" as the source and set the custom domain to `updates.openhousing.org.uk`, then add the DNS record. `publish.yml` does the rest on every merge to main. Nothing is pushed or published until you do.
+- **Someone to try the page with a screen reader**, and a few residents to try the resident view, before it's announced. The automated checks pass, but they can't tell us whether it makes sense to the people it's for.
 - **Who should check the "keep safe" wording** (question 7). Richard doesn't know yet (12 December 2026). Until someone is found, the three blocks stay marked `needs_review: health`, their reviews stay empty and the page will show "not yet reviewed" (decision 4). The suggestion is an environmental health officer at a council, for all three blocks: they deal with damp, mould and home hazards every day. The Chartered Institute of Environmental Health could help find one. A Gas Safe registered engineer could also check the gas steps. The wording sticks closely to its published sources (UKHSA, GOV.UK and National Gas), which keeps the risk low while it waits.
 
 ### Answered 12 December 2026
@@ -37,6 +39,44 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 5. **Licences:** Apache 2.0 for code (`LICENSE`), CC BY 4.0 for plans, templates, content, schemas and tests (`LICENSE-DATA`). Both are the official texts, copied from Housing clocks. `@openhousing/updates` is `Apache-2.0 AND CC-BY-4.0`, because it ships the data. Wording adapted from GOV.UK is credited under the Open Government Licence (see "Templates").
 6. **Languages:** England and English only, but templates and shared content are keyed by language (`languages.en`, `text.en`) from the start.
 7. **Agentic-Housing:** not used.
+
+## Milestone 3 decisions
+
+### The page
+
+- **One page, `site/index.html`, built like Housing clocks:** the same Open Housing styles, header, footer, fonts and content security policy (`connect-src 'none'`, so the page can't send anything anywhere). `pnpm site:build` bundles `site/app.ts` with esbuild into `_site/`.
+- **Everything it shows comes from `answer()`** in `@openhousing/updates`, and every legal deadline from `answer()` in `@openhousing/clocks`. The page only reads the form, draws the timeline and keeps the link up to date, so a hosted API built later would return exactly what the page shows.
+- **Who are you?** Staff see each update's wording (a text message and a letter or email, each with a copy button), what it must say and where that comes from. Residents see the same timeline in their own words (`resident_label` and the resident explainer), with no templates, and an "If you haven't heard" box: contact your landlord, then complain, then the Housing Ombudsman, plus the emergency number for gas.
+- **The timeline:** dated updates and Housing clocks deadlines together, in time order, then "when this happens" updates in plan order. Each says its basis in words (Law, Guidance, Good practice), not by colour alone, and where its timing comes from: Open Housing's suggestion, published guidance, or a Housing clocks deadline with a link to that calculation on clocks.openhousing.org.uk.
+- **Deadlines from Housing clocks** are marked **Law** for Awaab's Law and **Guidance** for the Complaint Handling Code and STAIRs (answer 1). That mapping is in `site/app.ts`, because clocks' rules don't carry a basis. If clocks adds one, the page should use it.
+- **"What's happened since?"** lets you add events (a booking with its visit time, a finished investigation, work done, a failed visit, a deadline at risk, more time agreed, and so on). It only offers the events that matter to the chosen plan. Once added, "when this happens" updates become dates.
+- **The words for events** ("An inspection was booked") are page text in `site/app.ts`, not plan data. They label form controls and don't appear in any update.
+- **Links:** `?situation=…&reported=YYYY-MM-DDTHH:MM` (London time), with `hazard`, `landlord`, `view=resident`, repeatable `event=name,YYYY-MM-DDTHH:MM[,visit=…][,clock=…][,until=YYYY-MM-DD][,all=yes]` and `open=<update id>` to open one update's wording. The address bar updates as you go, so a link always recreates what's on screen.
+- **Templates with options** (the written summary has one for action needed and one for no further action) show as "Option 1 of 2", with the template's note underneath.
+- **"This isn't legal advice"** shows above every timeline, with "The plans and wording haven't yet been reviewed by a lawyer or a residents' panel" until every update shown is reviewed. Each update also says "Not yet reviewed" (decision 4).
+
+### Use the plans in your own system (`/v1/`)
+
+- **Six files at `updates.openhousing.org.uk/v1/`:** `plans.json`, `templates.json` (resolved: shared content filled in, markers removed, placeholders left as `{{name}}`), `templates.csv` (one row per template, language and form, for spreadsheets and low-code tools), `delivery-rules.json`, `golden-tests.json` and `index.json` (version, build time, the Housing clocks version, counts, and each file with its schema). Each has a JSON Schema under `/schema/`.
+- **The promise is Housing clocks':** add, never rename or remove; a breaking change goes in `/v2/`, with `/v1/` kept for at least 12 months.
+- **The build checks the files it writes:** they match their schemas, the plans equal the planner's data, the templates equal `render()`'s output, the CSV has a row for every form, and every golden test passes through the planner from `golden-tests.json`.
+- `api.html` covers journeys 3 and 5 (a supplier building updates into a system, and a small association setting up automatic messages), with the situations, events and quiet hours filled in from the data.
+
+### Checks
+
+- `pnpm site:check`: axe-core accessibility checks and no sideways scrolling, in light and dark, at 1300px, 390px and 320px, on 9 pages and states (copied from Housing clocks).
+- `pnpm site:test`: 53 Playwright tests, in New York time to prove the page uses London time whatever the device's time zone:
+  - the five user journeys in the spec;
+  - every golden test case through a share link (all 34), checking the updates and send-by times on the page against the hand-worked answers;
+  - adding events by hand, errors that say what to fix and move focus to it, keyboard use, and no network requests after the page loads;
+  - a page on another website can fetch every `/v1/` file.
+- **Playwright is pinned to 1.65**, the version Housing clocks uses, so both projects share the same downloaded browsers.
+- **CI** runs the site checks after `pnpm check` and `pnpm build`. As in Housing clocks, Firefox and WebKit report problems without failing a pull request for now. `.github/workflows/publish.yml` publishes `_site/` with GitHub Pages on every merge to main, then checks the live `/v1/` files from another site.
+
+### Not done in milestone 3
+
+- Publishing: GitHub Pages and the custom domain need setting up (see Open).
+- A dark-mode screenshot review by a person: the automated checks pass in both, but nobody has looked at it with assistive technology yet.
 
 ## Milestone 2 decisions
 

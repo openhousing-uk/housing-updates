@@ -38,3 +38,19 @@ jobs:
         run: pnpm deps:check
       - name: Package builds
         run: pnpm build
+      - name: Build the site and check every /v1/ file
+        run: pnpm site:build
+      - name: Install the browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Check accessibility and phone widths (Chrome and Edge's engine)
+        run: pnpm site:check --browser chromium
+      # Firefox and Safari's engine report problems without blocking a pull request,
+      # as in Housing clocks, until they've run cleanly for a while.
+      - name: Check accessibility and phone widths (Firefox)
+        run: pnpm site:check --browser firefox
+        continue-on-error: true
+      - name: Check accessibility and phone widths (Safari's engine, WebKit)
+        run: pnpm site:check --browser webkit
+        continue-on-error: true
+      - name: The five user journeys, the page and cross-site tests
+        run: pnpm site:test

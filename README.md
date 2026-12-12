@@ -2,7 +2,7 @@
 
 What a social landlord in England should tell a resident, when, and in what words, while a repair, hazard, complaint or information request is under way. The companion to [Housing clocks](https://github.com/openhousing-uk/housing-clocks): clocks says when something is due; updates says what the resident should hear on the way there.
 
-**Status: milestone 2 of 4.** The update plans, templates and their checks are here, and so is the planner: `plan()`, `render()`, `deliver()` and `answer()`. The page isn't built yet. Nothing here has been reviewed by a lawyer or a residents' panel. It isn't legal advice.
+**Status: milestone 3 of 4.** The update plans, templates and their checks are here, and so are the planner (`plan()`, `render()`, `deliver()` and `answer()`) and the page, which will be at updates.openhousing.org.uk. It isn't published yet. Nothing here has been reviewed by a lawyer or a residents' panel. It isn't legal advice.
 
 ## What's here
 
@@ -13,6 +13,7 @@ What a social landlord in England should tell a resident, when, and in what word
 - `tests/golden/`: hand-worked cases: a situation, a start time and some events give the updates due, with send-by times.
 - `schema/`: JSON Schemas for every data file.
 - `packages/updates`: `@openhousing/updates`, the planner: `plan()` gives the updates due and their send-by times, `render()` fills in a template, `deliver()` says when and how to send an update, and `answer()` gives everything the page will show, as JSON.
+- `site/`: the page. It shows the updates for a situation as a timeline, for staff or for residents, and publishes every plan, template and golden test as files at `/v1/`.
 - `docs/`: `writing-guide.md`, `decisions.md` (choices and open questions) and `sources.md` (what each source says).
 
 ## Running the checks
@@ -25,6 +26,15 @@ pnpm check
 ```
 
 `pnpm data:build` recompiles `packages/updates/data/` after you change any YAML.
+
+To build and check the page:
+
+```bash
+pnpm exec playwright install chromium
+pnpm check:site
+```
+
+`pnpm site:serve` serves `_site/` at <http://localhost:4173>.
 
 ## Licences
 

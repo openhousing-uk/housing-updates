@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!--head-->
+<title>Use the plans in your own system: {{name}}</title>
+<meta name="description" content="Every update plan, template and hand-worked test case, as files any housing system, low-code tool or spreadsheet can download and check itself against.">
+<link rel="canonical" href="{{url}}/api.html">
+</head>
+<body>
+<!--header:api-->
+<main id="main">
+<div class="page prose"><div class="in">
+<p class="eyebrow">{{name}}</p>
+<h1>Use the plans in your own system</h1>
+<p class="lead">Every update plan and template, with its sources and hand-worked test cases, as plain files at fixed addresses. Any system can download them, whatever it’s built with: a housing management system, Power Automate, a CRM or a spreadsheet.</p>
+
+<h2 id="files">The files</h2>
+<p>There’s no server and no sign-up. Download the files, keep a copy and check your system against them.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="files-caption">
+<table>
+<caption class="vh" id="files-caption">The published files</caption>
+<thead><tr><th scope="col">Address</th><th scope="col">What’s in it</th><th scope="col">Format</th></tr></thead>
+<tbody>
+<tr><td><a href="v1/plans.json"><code>/v1/plans.json</code></a></td><td>Every plan and update: what starts it, when it must go, what it must say, which channels it can use, and whether it’s the law, guidance or good practice, with sources</td><td><a href="schema/plans-all.schema.json">JSON Schema</a></td></tr>
+<tr><td><a href="v1/templates.json"><code>/v1/templates.json</code></a></td><td>Every template, ready to use, plus the list of placeholders</td><td><a href="schema/templates-all.schema.json">JSON Schema</a></td></tr>
+<tr><td><a href="v1/templates.csv"><code>/v1/templates.csv</code></a></td><td>One row per template and form, for spreadsheets and low-code tools</td><td><a href="schema/templates-csv.schema.json">JSON Schema for a row</a></td></tr>
+<tr><td><a href="v1/delivery-rules.json"><code>/v1/delivery-rules.json</code></a></td><td>The working day, quiet hours, which channels count as writing, and which form each channel uses</td><td><a href="schema/delivery-rules.schema.json">JSON Schema</a></td></tr>
+<tr><td><a href="v1/golden-tests.json"><code>/v1/golden-tests.json</code></a></td><td>Every golden test case, with its expected updates, send-by times and why</td><td><a href="schema/golden-tests-all.schema.json">JSON Schema</a></td></tr>
+<tr><td><a href="v1/index.json"><code>/v1/index.json</code></a></td><td>What’s here: the project version, when it was built, the Housing clocks version used, and each file’s address and schema</td><td><a href="schema/index.schema.json">JSON Schema</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>Any website can fetch these files from a browser, as well as from a server.</p>
+<pre><code>const plans = await fetch("{{url}}/v1/plans.json").then((r) =&gt; r.json());</code></pre>
+
+<h2 id="promise">Our promise about <code>/v1/</code></h2>
+<ul>
+<li>We may add fields, updates, templates and test cases to the <code>/v1/</code> files.</li>
+<li>We will never rename or remove a field, or change what one means.</li>
+<li>A change that would break that promise goes in a new <code>/v2/</code>. We’ll keep <code>/v1/</code> for at least 12 months after that, and announce the change in the changelog.</li>
+</ul>
+<p>So read the files in a way that ignores fields you don’t know about.</p>
+
+<h2 id="system">Building updates into a housing system</h2>
+<ol>
+<li><b>Map the triggers.</b> Each update has a <code>trigger</code>. Most start when the situation starts (<code>clock_started</code>) or when something happens (<code>event</code>, such as <code>inspection_booked</code> or <code>investigation_concluded</code>). Map each event to the matching step in your workflow. The table below lists them.</li>
+<li><b>Work out the send-by time.</b> <code>send_by</code> says how. Where it names a Housing clocks rule (<code>type: clock</code>), the time is the legal deadline: take it from <a href="{{clocks}}/api.html">Housing clocks’ files</a>, so the two never disagree. <code>same_working_day</code> and <code>next_working_day</code> mean by the end of the working day in <code>delivery-rules.json</code>.</li>
+<li><b>Say what it must.</b> Each update’s <code>must_include</code> lists what it must say, with the basis of each item. The templates say all of it.</li>
+<li><b>Ship the templates as editable defaults.</b> Use the <code>short</code> form for texts and calls, and the <code>full</code> form for letters, emails and portal messages. Fill in the placeholders, such as <code>&#123;&#123;landlord_name&#125;&#125;</code>, from your own data. Never make up a value: if you don’t have one, leave the template for a person to finish.</li>
+<li><b>Check yourself against the golden tests.</b> For each case, give your system the situation, the start time and the events. Check it gives the same updates, in the same order, with the same send-by times (exact instants). Where a case has <code>deliver</code>, also check when and how you’d send it. Where they differ, read the case’s <code>why</code>. If you think we’re wrong, <a href="{{repository}}/issues">tell us on GitHub</a>.</li>
+<li><b>Credit us and say which version you follow.</b> The plans and templates are under CC BY 4.0: credit “Housing updates, Open Housing”, and tell your customers which version of <code>index.json</code> you follow.</li>
+</ol>
+
+<h2 id="automatic">Sending updates automatically</h2>
+<p>If you’re setting up automatic messages in a low-code tool such as Power Automate:</p>
+<ol>
+<li>Download <a href="v1/templates.csv"><code>templates.csv</code></a> and <a href="v1/delivery-rules.json"><code>delivery-rules.json</code></a>. Each row of the CSV is one form of one template, and says which channels use it.</li>
+<li>Build your flow from each plan’s triggers, and use the <code>short</code> rows for text messages.</li>
+<li>Follow the delivery rules:
+ <ul>
+ <li><b>Quiet hours:</b> no texts or calls between <!--quiet-hours--> (London time), unless the update is marked <code>urgent</code>. If waiting would miss the deadline, use email or a letter instead.</li>
+ <li><b>In writing:</b> never send an update that must be in writing (<code>must_be_in_writing</code>) by text or phone alone.</li>
+ <li><b>Preferred channel first:</b> use the resident’s preferred channel if the update allows it, then the others in the order the plan lists them.</li>
+ <li><b>Accessible formats:</b> if a resident needs large print, easy read, a translation, braille or British Sign Language, send it that way too.</li>
+ </ul>
+</li>
+<li>Check a few dates against <a href="./">the page</a> before you go live.</li>
+</ol>
+<p>Our own planner, <code>@openhousing/updates</code>, does all of this in TypeScript, and never sends anything itself.</p>
+
+<h2 id="situations">Situations</h2>
+<p>There’s a plan for every situation in Housing clocks, with the same ids. Links to the page use them, for example <a href="./?situation=damp-and-mould&amp;reported=2027-01-11T10:15"><code>?situation=damp-and-mould&amp;reported=2027-01-11T10:15</code></a>, where <code>reported</code> is in London time. Add <code>&amp;view=resident</code> for the resident view.</p>
+<!--situations-->
+
+<h2 id="events">Events</h2>
+<p>The events a plan reacts to. A link can include them too: <code>&amp;event=inspection_booked,2027-01-12T09:00,visit=2027-01-14T10:00</code>.</p>
+<!--events-->
+
+<h2 id="binding">For decisions that matter, keep your own copy</h2>
+<p>If your system relies on these plans, it should hold its own copy, test it against the golden tests, and update it on purpose when the plans change. Don’t fetch the files at the moment of sending: these pages come with no promise that they’ll be up.</p>
+<p>The plans and wording haven’t yet been reviewed by a lawyer or a residents’ panel. Each update says whether it has. Nothing here is legal advice.</p>
+
+<h2 id="licence">Licence</h2>
+<p>The plans, templates, test cases and schemas are under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. You can use them for anything, including commercial systems, if you credit “Housing updates, Open Housing”. Some wording is adapted from GOV.UK under the Open Government Licence v3.0: each template says where. The code is under the Apache License 2.0.</p>
+</div></div>
+</main>
+<!--footer-->
+</body>
+</html>

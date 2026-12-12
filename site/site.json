@@ -1,0 +1,6 @@
+{
+  "name": "Housing updates",
+  "url": "https://updates.openhousing.org.uk",
+  "repository": "https://github.com/openhousing-uk/housing-updates",
+  "clocks": "https://clocks.openhousing.org.uk"
+}

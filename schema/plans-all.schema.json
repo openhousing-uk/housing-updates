@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/plans-all.schema.json",
+  "title": "Housing updates plans (all families)",
+  "description": "Every plan and every version of every update, as published at /v1/plans.json. Each update has the same format as in plans/*.yaml. Fields can be added, never renamed, removed or changed in meaning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "families", "updates", "plans"],
+  "properties": {
+    "about": { "type": "string" },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["family", "title", "jurisdiction"],
+        "properties": {
+          "family": { "enum": ["awaab", "complaint", "stairs"] },
+          "title": { "type": "string" },
+          "jurisdiction": { "enum": ["england"] }
+        }
+      }
+    },
+    "updates": { "type": "array", "minItems": 1, "items": { "$ref": "plans.schema.json#/$defs/update" } },
+    "plans": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["situation", "family", "updates"],
+        "properties": {
+          "situation": { "description": "A Housing clocks situation id, such as damp-and-mould.", "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "family": { "enum": ["awaab", "complaint", "stairs"] },
+          "updates": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/update_id" } }
+        }
+      }
+    }
+  }
+}

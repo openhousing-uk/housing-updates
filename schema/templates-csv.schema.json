@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updates.openhousing.org.uk/schema/templates-csv.schema.json",
+  "title": "Housing updates templates CSV (one row)",
+  "description": "One row of /v1/templates.csv: one form of one template in one language, with shared content written in. The columns are in the order of required. Lists are separated by \" | \". Columns can be added at the end, never renamed, removed or changed in meaning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["template_id", "update_id", "family", "language", "form", "channels", "subject", "text", "placeholders", "must_be_in_writing", "basis", "note", "credit", "needs_review"],
+  "properties": {
+    "template_id": { "type": "string", "pattern": "^(awaab|complaint|stairs)\\.[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+    "update_id": { "type": "string", "pattern": "^(awaab|complaint|stairs)\\.[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+    "family": { "enum": ["awaab", "complaint", "stairs"] },
+    "language": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },
+    "form": { "description": "short: a text message or phone call. full: a letter, email or portal message. resident_explainer: a sentence for residents.", "enum": ["short", "full", "resident_explainer"] },
+    "channels": { "description": "The channels that use this form, of those the update allows. Empty for resident_explainer.", "type": "string" },
+    "subject": { "description": "The subject line, for the full form only.", "type": "string" },
+    "text": { "type": "string", "minLength": 1 },
+    "placeholders": { "type": "string" },
+    "must_be_in_writing": { "enum": ["true", "false"] },
+    "basis": { "enum": ["law", "guidance", "good_practice"] },
+    "note": { "type": "string" },
+    "credit": { "type": "string" },
+    "needs_review": { "type": "string" }
+  }
+}
