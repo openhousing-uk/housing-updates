@@ -347,6 +347,21 @@
   ],
   "templates": [
     {
+      "id": "awaab.appointment.reminder",
+      "update": "awaab.appointment.reminder",
+      "note": "Send it automatically if you can. The Housing Ombudsman suggests a text message the day before.",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: a reminder that we're visiting tomorrow, {{appointment_date}}, {{appointment_window}}. Ref {{reference}}. If this time no longer suits you, call {{contact_phone}} and we'll change it.",
+          "full": {
+            "subject": "Reminder: we're visiting tomorrow (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\n{# must: date_and_window #}This is a reminder that we're visiting you tomorrow, {{appointment_date}}, {{appointment_window}}, about the {{issue}}.\n\nWhoever comes will show you their ID.\n\n{# must: rebook #}If this time no longer suits you, call us on {{contact_phone}} as soon as you can. We'll find a better time.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "Your landlord should remind you the day before a visit. Then you can be in, or change the time if you need to."
+        }
+      }
+    },
+    {
       "id": "awaab.emergency.acknowledge",
       "update": "awaab.emergency.acknowledge",
       "note": "Phone first if you can. Use the short form as a script, and send it as a text too.",
@@ -519,6 +534,21 @@
             "body": "Dear {{resident_name}},\n\nWe've booked a visit to look at the {{issue}} you told us about.\n\n{# must: date_and_window #}We'll visit on {{appointment_date}}, {{appointment_window}}.\n\n## What will happen\n\n{# must: what_inspector_will_do #}Our inspector will {{inspection_purpose}}. We need to get into your home to do this, so we can decide what work is needed. The visit usually takes less than an hour. The inspector will show you their ID.\n\n## If the time doesn't suit you\n\n{# must: rebook #}Call us on {{contact_phone}} and we'll find a better time. You're welcome to have a family member, friend or support worker with you.\n\n{{> contact-us}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
           },
           "resident_explainer": "Your landlord should tell you the date and time of any visit, and what the inspector will do. They should make it easy to change the time, and let you have someone with you."
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.no_longer_needed",
+      "update": "awaab.significant.no_longer_needed",
+      "note": "Regulation 14(5) says this must be a document, given as soon as reasonably practicable. Explain the reason fully.",
+      "languages": {
+        "en": {
+          "short": "{{landlord_name}}: we've decided the work for the problem you reported is no longer needed. Ref {{reference}}. We're writing to you to explain why. Questions? Call {{contact_phone}}.",
+          "full": {
+            "subject": "The work is no longer needed (ref {{reference}})",
+            "body": "Dear {{resident_name}},\n\nYou told us about the {{issue}} at {{address}}. We've been dealing with it under Awaab's Law.\n\n{# must: no_further_action #}We've decided we don't need to do any more work for this under Awaab's Law.\n\n{# must: why #}This is because: {{no_action_reason}}\n\nIf you don't agree, or the problem comes back or gets worse, please tell us straight away.\n\n{# must: how_to_contact #}{{> contact-us}}\n\n{# must: how_to_complain #}{{> how-to-complain}}\n\nYours sincerely,\n\n{{staff_name}}\n{{landlord_name}}"
+          },
+          "resident_explainer": "If the work stops being needed, your landlord must tell you in writing as soon as they reasonably can. They must say why, and how to contact them."
         }
       }
     },

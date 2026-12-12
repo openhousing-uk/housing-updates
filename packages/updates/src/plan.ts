@@ -1,18 +1,18 @@
 // The planner: turns a situation, a start time and the events so far into the
-// updates a resident should get, each with its send-by time.
-//
-// Milestone 1 has the core that the golden tests need. Milestone 2 adds the
-// labels, sources and "when this happens" entries the page shows, render(),
-// deliver() and answer().
+// updates a resident should get, each with its send-by time, plus the updates
+// still waiting for something to happen, and any that aren't needed after all.
 //
 // Pure: no network, no files, no clock reads. Times, events and the
 // working-day calendar are passed in. Deadlines come from @openhousing/clocks.
 import {
-  WorkingCalendar, addDays, computeDue, endOfLondonDay, endOfPeriod, londonDate, londonInstant, ruleApplying, ruleById, situationById,
+  WorkingCalendar, addDays, computeDue, endOfLondonDay, endOfPeriod, londonDate, londonInstant, londonMidnight, ruleApplying, ruleById, situationById,
   type ClockRule, type HazardCategory, type LandlordType, type NotCoveredReason, type Situation,
 } from "@openhousing/clocks";
 import { DELIVERY_RULES, planFor, updateInForceOn } from "./data.js";
-import type { EventName, SendBy, TriggerCode, Update } from "./types.js";
+import type { BookingEvent, EventName, SendBy, TriggerCode, Update } from "./types.js";
+
+const BOOKINGS: readonly EventName[] = ["inspection_booked", "works_booked", "supplementary_work_booked"] satisfies BookingEvent[];
+const COMPLETIONS: readonly EventName[] = ["works_completed", "supplementary_work_completed"];
 
 export type PlanEvent = {
   event: EventName | "clock_at_risk";
@@ -21,6 +21,10 @@ export type PlanEvent = {
   clock?: string;
   /** For extension_agreed: the new date (YYYY-MM-DD, London). */
   until?: string;
+  /** For inspection_booked, works_booked and supplementary_work_booked: when the visit is. */
+  appointmentAt?: Date;
+  /** For works_completed and supplementary_work_completed: true when all the required work is now finished. */
+  allWorkDone?: boolean;
 };
 
 export type PlanOptions = {
@@ -38,7 +42,17 @@ export type PlannedUpdate = {
 };
 
 export type PlanResult =
-  | { covered: true; situation: Situation; rule: ClockRule; updates: PlannedUpdate[] }
+  | {
+      covered: true;
+      situation: Situation;
+      rule: ClockRule;
+      /** Updates whose trigger has happened, in order of send-by time. */
+      updates: PlannedUpdate[];
+      /** Updates whose trigger happened but which aren't needed after all (see not_needed_if), in plan order. */
+      notNeeded: PlannedUpdate[];
+      /** Updates in the plan whose trigger hasn't happened yet: "when this happens". In plan order. */
+      waiting: Update[];
+    }
   | { covered: false; situation: Situation; reason: NotCoveredReason };
 
 export class PlanInputError extends Error {
@@ -63,6 +77,9 @@ export function plan(situationId: string, startedAt: Date, options: PlanOptions 
   const events = [...(options.events ?? [])].sort((a, b) => a.at.getTime() - b.at.getTime());
   for (const e of events) {
     if (e.event === "clock_at_risk" && !e.clock) throw new PlanInputError("bad_event", "Say which deadline is at risk.");
+    if (e.appointmentAt && !BOOKINGS.includes(e.event as EventName)) throw new PlanInputError("bad_event", `Only a booking can have an appointment time, not ${e.event}.`);
+    if (e.appointmentAt && e.appointmentAt.getTime() < e.at.getTime()) throw new PlanInputError("bad_event", "An appointment can't be before it was booked.");
+    if (e.allWorkDone !== undefined && !COMPLETIONS.includes(e.event as EventName)) throw new PlanInputError("bad_event", `Only finished work can say all the work is done, not ${e.event}.`);
   }
 
   const main = ruleApplying(situation.rule, startedAt, context);
@@ -109,6 +126,11 @@ export function plan(situationId: string, startedAt: Date, options: PlanOptions 
       }
       case "next_working_day":
         return londonInstant(nextWorkingDay(londonDate(trigger.at)), ends);
+      case "same_day": {
+        const day = londonDate(trigger.at);
+        const close = londonInstant(day, ends);
+        return trigger.at.getTime() < close.getTime() ? close : endOfLondonDay(day);
+      }
     }
   };
 
@@ -134,19 +156,42 @@ export function plan(situationId: string, startedAt: Date, options: PlanOptions 
         if (!start || !due) return [];
         return [{ at: new Date(start.getTime() + t.at! * (due.getTime() - start.getTime())), clock: t.clock! }];
       }
+      case "appointment": {
+        // From the start of the day, days_before days before each appointment. Not if it was booked on or after that
+        // day (the booking update covers it), or if the same kind of visit was booked again before then.
+        const bookings = events.filter((e) => t.events!.includes(e.event as BookingEvent) && e.appointmentAt);
+        return bookings.flatMap((e) => {
+          const at = londonMidnight(addDays(londonDate(e.appointmentAt!), -t.days_before!));
+          if (e.at.getTime() >= at.getTime()) return [];
+          const rebooked = bookings.some((later) => later !== e && later.event === e.event && later.at.getTime() > e.at.getTime() && later.at.getTime() < at.getTime());
+          return rebooked ? [] : [{ at, clock: null }];
+        });
+      }
       case "clock_met":
-        // Needs to know when the duty was met, which milestone 1 doesn't take.
+        // Needs to know when the duty was met, which plan() doesn't take yet.
         return [];
     }
   };
 
+  /** Whether an update that has happened isn't needed after all. */
+  const notNeeded = (u: Update, by: Date | null): boolean => {
+    if (!u.not_needed_if || !by) return false;
+    return events.some((e) => e.allWorkDone === true && e.at.getTime() <= by.getTime());
+  };
+
   const day = londonDate(startedAt);
   const planned: (PlannedUpdate & { order: number })[] = [];
+  const skipped: PlannedUpdate[] = [];
+  const waiting: Update[] = [];
   entry.updates.forEach((id, order) => {
     const update = updateInForceOn(id, day);
     if (!update) return;
-    for (const trigger of triggers(update)) {
-      planned.push({ update, trigger: { code: update.trigger.code, ...trigger }, sendBy: sendBy(update.send_by, trigger), order });
+    const happened = triggers(update);
+    if (!happened.length) waiting.push(update);
+    for (const trigger of happened) {
+      const item = { update, trigger: { code: update.trigger.code, ...trigger }, sendBy: sendBy(update.send_by, trigger) };
+      if (notNeeded(update, item.sendBy)) skipped.push(item);
+      else planned.push({ ...item, order });
     }
   });
   planned.sort((a, b) => {
@@ -154,5 +199,5 @@ export function plan(situationId: string, startedAt: Date, options: PlanOptions 
     const bs = b.sendBy?.getTime() ?? Infinity;
     return as - bs || a.trigger.at.getTime() - b.trigger.at.getTime() || a.order - b.order;
   });
-  return { covered: true, situation, rule: main.rule, updates: planned.map(({ order: _order, ...p }) => p) };
+  return { covered: true, situation, rule: main.rule, updates: planned.map(({ order: _order, ...p }) => p), notNeeded: skipped, waiting };
 }

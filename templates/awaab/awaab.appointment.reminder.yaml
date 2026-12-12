@@ -1,0 +1,29 @@
+# A reminder the day before a visit: an inspection, safety work or other work.
+# Format: schema/template.schema.json.
+id: awaab.appointment.reminder
+update: awaab.appointment.reminder
+note: Send it automatically if you can. The Housing Ombudsman suggests a text message the day before.
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: a reminder that we're visiting tomorrow, {{appointment_date}}, {{appointment_window}}.
+      Ref {{reference}}. If this time no longer suits you, call {{contact_phone}} and we'll change it.
+    full:
+      subject: "Reminder: we're visiting tomorrow (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        {# must: date_and_window #}This is a reminder that we're visiting you tomorrow, {{appointment_date}}, {{appointment_window}}, about the {{issue}}.
+
+        Whoever comes will show you their ID.
+
+        {# must: rebook #}If this time no longer suits you, call us on {{contact_phone}} as soon as you can. We'll find a better time.
+
+        {{> contact-us}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      Your landlord should remind you the day before a visit. Then you can be in, or change the time if you need to.

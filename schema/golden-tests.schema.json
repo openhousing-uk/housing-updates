@@ -31,17 +31,20 @@
               "event": { "anyOf": [{ "$ref": "common.schema.json#/$defs/event" }, { "enum": ["clock_at_risk"] }] },
               "at": { "$ref": "common.schema.json#/$defs/instant" },
               "clock": { "description": "For clock_at_risk and extension_agreed: which Housing clocks rule.", "$ref": "common.schema.json#/$defs/clock_rule_id" },
-              "until": { "description": "For extension_agreed: the new date, in London.", "$ref": "common.schema.json#/$defs/date" }
+              "until": { "description": "For extension_agreed: the new date, in London.", "$ref": "common.schema.json#/$defs/date" },
+              "appointment_at": { "description": "For inspection_booked, works_booked and supplementary_work_booked: when the visit is.", "$ref": "common.schema.json#/$defs/instant" },
+              "all_work_done": { "description": "For works_completed and supplementary_work_completed: true when all the required work is now finished.", "type": "boolean" }
             }
           }
         },
         "preferences": {
-          "description": "The resident's preferences, for deliver() (milestone 2).",
+          "description": "The resident's preferences, for deliver().",
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "channels": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/channel" } },
-            "formats": { "type": "array", "items": { "enum": ["large_print", "easy_read", "translation", "braille", "british_sign_language"] } }
+            "formats": { "type": "array", "items": { "enum": ["large_print", "easy_read", "translation", "braille", "british_sign_language"] } },
+            "quiet_hours": { "description": "The landlord's own quiet hours, instead of the default.", "type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": { "from": { "$ref": "common.schema.json#/$defs/time" }, "to": { "$ref": "common.schema.json#/$defs/time" } } }
           }
         },
         "expect": {
@@ -55,18 +58,25 @@
               "update": { "$ref": "common.schema.json#/$defs/update_id" },
               "send_by": { "$ref": "common.schema.json#/$defs/instant" },
               "deliver": {
-                "description": "What deliver() should return, for cases about quiet hours and channels (checked from milestone 2).",
+                "description": "What deliver() should return, for cases about quiet hours and channels.",
                 "type": "object",
                 "additionalProperties": false,
                 "required": ["at", "channel"],
                 "properties": {
                   "at": { "$ref": "common.schema.json#/$defs/instant" },
                   "channel": { "$ref": "common.schema.json#/$defs/channel" },
-                  "also_in_writing": { "$ref": "common.schema.json#/$defs/channel" }
+                  "also_in_writing": { "$ref": "common.schema.json#/$defs/channel" },
+                  "formats": { "type": "array", "items": { "enum": ["large_print", "easy_read", "translation", "braille", "british_sign_language"] } },
+                  "notes": { "description": "The codes deliver() gives, in order, from delivery-rules.yaml notes.", "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" } }
                 }
               }
             }
           }
+        },
+        "expect_not_needed": {
+          "description": "Updates whose trigger happened but which aren't needed after all (not_needed_if), in plan order.",
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/update_id" }
         },
         "expect_not_covered": { "enum": ["not_in_force", "hazard_not_covered", "landlord_not_covered"] },
         "why": { "type": "string", "minLength": 20 }

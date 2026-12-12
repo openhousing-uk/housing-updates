@@ -294,3 +294,120 @@ cases:
       Monday 1 March 2027 at 9am GMT: acknowledge by 5pm. On Wednesday 10 March at 9pm staff expect to miss the
       investigation deadline. That's after 5pm, so the "running late" update is due by 5pm on Thursday 11 March. It
       isn't urgent, so the text waits until quiet hours end at 8am on Thursday 11 March, well before it's due.
+
+  # ------------------------------------------------------------------ Milestone 2: reminders, work no longer needed, regulation 9(4), delivery
+  - name: Inspection booked for Thursday morning, with a reminder text the day before
+    situation: damp-and-mould
+    started: "2027-02-01T10:00:00Z"
+    events:
+      - { event: inspection_booked, at: "2027-02-02T11:00:00Z", appointment_at: "2027-02-04T09:00:00Z" }
+    preferences: { channels: [text] }
+    expect:
+      - { update: awaab.significant.acknowledge, send_by: "2027-02-01T17:00:00Z", deliver: { at: "2027-02-01T10:00:00Z", channel: text, notes: [] } }
+      - { update: awaab.significant.inspection_booked, send_by: "2027-02-02T17:00:00Z", deliver: { at: "2027-02-02T11:00:00Z", channel: text, notes: [] } }
+      - { update: awaab.appointment.reminder, send_by: "2027-02-03T17:00:00Z", deliver: { at: "2027-02-03T08:00:00Z", channel: text, notes: [held_for_quiet_hours] } }
+    why: >-
+      Monday 1 February 2027 at 10am GMT: acknowledge by 5pm that day, and a text can go straight away. The inspection
+      is booked on Tuesday 2 February at 11am, for Thursday 4 February at 9am: tell them by 5pm on Tuesday. The
+      reminder is due the day before the visit, Wednesday 3 February, from midnight, by 5pm. Midnight is in quiet hours
+      (8pm to 8am), so the text waits until 8am on Wednesday, well before 5pm.
+
+  - name: Supplementary work booked on a Friday for Monday, with a reminder on the Sunday in summer time
+    situation: supplementary-work
+    started: "2027-06-07T09:00:00+01:00"
+    events:
+      - { event: supplementary_work_booked, at: "2027-06-11T15:00:00+01:00", appointment_at: "2027-06-14T08:00:00+01:00" }
+    preferences: { channels: [text] }
+    expect:
+      - { update: awaab.supplementary.work_booked, send_by: "2027-06-11T16:00:00Z" }
+      - { update: awaab.appointment.reminder, send_by: "2027-06-13T16:00:00Z", deliver: { at: "2027-06-13T07:00:00Z", channel: text, notes: [held_for_quiet_hours] } }
+    why: >-
+      The work is booked on Friday 11 June 2027 at 3pm BST, for Monday 14 June at 8am: tell them by 5pm BST on Friday
+      (16:00Z). The reminder is due the calendar day before the visit, Sunday 13 June, even though it isn't a working
+      day: from midnight BST (23:00Z on Saturday 12 June) by 5pm BST (16:00Z). Midnight is in quiet hours, so the text
+      waits until 8am BST (07:00Z) on Sunday.
+
+  - name: Supplementary work rebooked for the next morning, so no reminder is due
+    situation: supplementary-work
+    started: "2027-09-06T09:00:00+01:00"
+    events:
+      - { event: supplementary_work_booked, at: "2027-09-06T10:00:00+01:00", appointment_at: "2027-09-09T13:00:00+01:00" }
+      - { event: supplementary_work_booked, at: "2027-09-07T14:00:00+01:00", appointment_at: "2027-09-08T08:00:00+01:00" }
+    expect:
+      - { update: awaab.supplementary.work_booked, send_by: "2027-09-06T16:00:00Z" }
+      - { update: awaab.supplementary.work_booked, send_by: "2027-09-07T16:00:00Z" }
+    why: >-
+      Monday 6 September 2027 at 10am BST: work booked for Thursday 9 September, so tell them by 5pm BST (16:00Z). Its
+      reminder would be due from midnight on Wednesday 8 September, but on Tuesday 7 September at 2pm, before then, the
+      same kind of visit is rebooked, so the new booking replaces it: tell them by 5pm BST on Tuesday. The new visit is
+      on Wednesday 8 September at 8am. Its reminder would be due from midnight on Tuesday 7 September, but it was booked
+      after that, so the booking update is the reminder and there's no separate one.
+
+  - name: All the work is finished within 3 working days, so no written summary is needed (regulation 9(4))
+    situation: damp-and-mould
+    started: "2027-01-04T09:00:00Z"
+    events:
+      - { event: investigation_concluded, at: "2027-01-05T15:00:00Z" }
+      - { event: works_booked, at: "2027-01-05T15:30:00Z" }
+      - { event: works_completed, at: "2027-01-07T11:00:00Z", all_work_done: true }
+    expect:
+      - { update: awaab.significant.acknowledge, send_by: "2027-01-04T17:00:00Z" }
+      - { update: awaab.significant.safety_work_booked, send_by: "2027-01-05T17:00:00Z" }
+      - { update: awaab.significant.safety_work_done, send_by: "2027-01-08T17:00:00Z" }
+    expect_not_needed: [awaab.significant.written_summary]
+    why: >-
+      Monday 4 January 2027 at 9am GMT: acknowledge by 5pm. The investigation finishes on Tuesday 5 January, so the
+      written summary would be due by the end of Wednesday 6 (1), Thursday 7 (2), Friday 8 January (3). The work is
+      booked at 3:30pm on Tuesday: tell them by 5pm. All the work is finished on Thursday 7 January at 11am, before the
+      summary is due, so regulation 9(4) means no summary is needed. Regulation 14(4) still means telling them the
+      work is done: by 5pm on the next working day, Friday 8 January.
+
+  - name: Work no longer needed, decided on a Friday evening, for a resident who prefers texts and needs large print
+    situation: damp-and-mould
+    started: "2027-03-03T14:00:00Z"
+    events:
+      - { event: investigation_concluded, at: "2027-03-05T16:00:00Z" }
+      - { event: work_no_longer_needed, at: "2027-03-12T18:30:00Z" }
+    preferences: { channels: [text], formats: [large_print] }
+    expect:
+      - { update: awaab.significant.acknowledge, send_by: "2027-03-03T17:00:00Z" }
+      - { update: awaab.significant.written_summary, send_by: "2027-03-10T23:59:59.999Z" }
+      - { update: awaab.significant.no_longer_needed, send_by: "2027-03-15T17:00:00Z", deliver: { at: "2027-03-12T18:30:00Z", channel: letter, formats: [large_print], notes: [preferred_channel_not_allowed, accessible_formats] } }
+    why: >-
+      Wednesday 3 March 2027 at 2pm GMT: acknowledge by 5pm. The investigation finishes on Friday 5 March, so the
+      written summary is due by the end of Monday 8 (1), Tuesday 9 (2), Wednesday 10 March (3). On Friday 12 March at
+      6:30pm we decide the work is no longer needed. The law says "as soon as reasonably practicable"; Open Housing
+      suggests by 5pm the next working day, Monday 15 March. It must be a document, so a text isn't allowed: it goes by
+      letter, the first channel the plan allows, in large print. Quiet hours don't cover letters.
+
+  - name: Safety work won't be done in time, noticed at 9pm on the last day, for a resident who prefers phone calls
+    situation: significant-safety-work
+    started: "2027-02-05T10:00:00Z"
+    events:
+      - { event: clock_at_risk, clock: awaab.significant.safety_work, at: "2027-02-12T21:00:00Z" }
+    preferences: { channels: [phone, email] }
+    expect:
+      - { update: awaab.significant.written_summary, send_by: "2027-02-10T23:59:59.999Z" }
+      - { update: awaab.significant.alternative_accommodation, send_by: "2027-02-12T23:59:59.999Z", deliver: { at: "2027-02-12T21:00:00Z", channel: email, notes: [switched_channel_for_deadline] } }
+    why: >-
+      The investigation finishes on Friday 5 February 2027 (GMT). The written summary is due by the end of Monday 8
+      (1), Tuesday 9 (2), Wednesday 10 February (3). The safety work is due by the end of the fifth working day, Friday
+      12 February, and the offer of somewhere else to stay is due by then too. At 9pm that Friday staff expect to miss
+      it. A phone call would have to wait until 8am on Saturday, after the deadline, so the offer goes now by the
+      resident's next choice, email, which quiet hours don't cover. Email is in writing, so nothing else is needed.
+
+  - name: Emergency hazard at 10pm, with an urgent call and somewhere else to stay offered at 10:40pm
+    situation: immediate-danger
+    hazard: carbon_monoxide_fuel
+    started: "2027-03-09T22:00:00Z"
+    events:
+      - { event: clock_at_risk, clock: awaab.emergency, at: "2027-03-09T22:40:00Z" }
+    preferences: { channels: [phone] }
+    expect:
+      - { update: awaab.emergency.acknowledge, send_by: "2027-03-09T23:00:00Z", deliver: { at: "2027-03-09T22:00:00Z", channel: phone, notes: [urgent] } }
+      - { update: awaab.emergency.alternative_accommodation, send_by: "2027-03-10T22:00:00Z", deliver: { at: "2027-03-09T22:40:00Z", channel: phone, also_in_writing: letter, notes: [urgent, also_in_writing] } }
+    why: >-
+      Tuesday 9 March 2027 at 10pm GMT. The acknowledgement is due within 1 hour, by 11pm, and it's urgent, so the call
+      goes now despite quiet hours. The emergency deadline is 24 hours, by 10pm on Wednesday 10 March. At 10:40pm staff
+      expect to miss it, so the offer of somewhere else to stay is due by then. It's urgent too, so the call goes now,
+      but the offer must be in writing, so it goes by letter as well, the first written channel the plan allows.

@@ -40,6 +40,34 @@ describe("plan()", () => {
     expect(r).toMatchObject({ covered: false, reason: "hazard_not_covered" });
   });
 
+  it("rejects appointment times and all-work-done flags on the wrong events", () => {
+    const at = new Date("2027-01-12T10:00:00Z");
+    expect(() => plan("damp-and-mould", new Date("2027-01-11T10:00:00Z"), { events: [{ event: "access_failed", at, appointmentAt: at }] })).toThrow(/Only a booking/);
+    expect(() =>
+      plan("damp-and-mould", new Date("2027-01-11T10:00:00Z"), { events: [{ event: "inspection_booked", at, appointmentAt: new Date("2027-01-12T09:00:00Z") }] }),
+    ).toThrow(/before it was booked/);
+    expect(() => plan("damp-and-mould", new Date("2027-01-11T10:00:00Z"), { events: [{ event: "works_booked", at, allWorkDone: true }] })).toThrow(/Only finished work/);
+  });
+
+  it("lists the updates still waiting for their trigger, in plan order", () => {
+    const r = plan("stage-1-complaint", new Date("2027-01-11T10:00:00Z"));
+    expect(r.covered && r.waiting.map((u) => u.id)).toEqual(["complaint.stage1.extension", "complaint.stage1.response"]);
+  });
+
+  it("gives no reminder for a booking without an appointment time", () => {
+    const r = plan("damp-and-mould", new Date("2027-01-11T10:00:00Z"), { events: [{ event: "inspection_booked", at: new Date("2027-01-11T11:00:00Z") }] });
+    expect(ids(r)).not.toContain("awaab.appointment.reminder");
+    expect(r.covered && r.waiting.map((u) => u.id)).toContain("awaab.appointment.reminder");
+  });
+
+  it("still needs the written summary if all the work is finished after it's due", () => {
+    const r = plan("investigation-summary", new Date("2027-01-21T15:00:00Z"), {
+      events: [{ event: "works_completed", at: new Date("2027-01-27T09:00:00Z"), allWorkDone: true }],
+    });
+    expect(ids(r)).toContain("awaab.significant.written_summary");
+    expect(r.covered && r.notNeeded).toEqual([]);
+  });
+
   it("gives the send-by time from Housing clocks for a legal deadline", () => {
     const r = plan("investigation-summary", new Date("2027-01-21T15:00:00Z"));
     expect(r.covered && r.updates[0]!.sendBy!.toISOString()).toBe("2027-01-26T23:59:59.999Z");

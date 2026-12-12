@@ -14,7 +14,7 @@
       "phone"
     ],
     "basis": "good_practice",
-    "note": "Open Housing's suggestion. If quiet hours would push an update past a legal deadline, it goes before the quiet period starts instead, and deliver() says so. Updates marked urgent in a plan (such as an emergency hazard) ignore quiet hours."
+    "note": "Open Housing's suggestion. Landlords can set their own. If waiting for quiet hours to end would miss the update's deadline, deliver() uses the next allowed channel that quiet hours don't cover, such as email, or if there isn't one, sends it straight away, and says so. Updates marked urgent in a plan (such as an emergency hazard) ignore quiet hours."
   },
   "channels": [
     {
@@ -79,5 +79,15 @@
         "ohom_register_id": "equality-act"
       }
     ]
+  },
+  "notes": {
+    "urgent": "This is urgent, so it goes straight away, whatever the time.",
+    "held_for_quiet_hours": "It's quiet hours, so this waits until they end. It will still go before it's due.",
+    "switched_channel_for_deadline": "Waiting for quiet hours to end would miss the deadline, so this goes now by a channel quiet hours don't cover.",
+    "sent_in_quiet_hours_for_deadline": "Waiting for quiet hours to end would miss the deadline, and there's no other way to send it, so it goes now.",
+    "preferred_channel_not_allowed": "The resident's preferred channel can't be used for this update, so it uses the next one allowed.",
+    "also_in_writing": "This must be in writing, so send it in writing too.",
+    "accessible_formats": "The resident needs this in an accessible format. Send it in that format too.",
+    "too_late": "This is already past the time it was due. Send it now, and say sorry for the delay."
   }
 }

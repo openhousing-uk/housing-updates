@@ -18,9 +18,13 @@ export type EventName =
   | "response_sent"
   | "access_failed"
   | "complaint_acknowledged"
-  | "escalation_acknowledged";
+  | "escalation_acknowledged"
+  | "work_no_longer_needed";
 
-export type TriggerCode = "clock_started" | "clock_warning" | "clock_at_risk" | "clock_met" | "clock_breached" | "event";
+/** The booking events that can carry an appointment time. */
+export type BookingEvent = "inspection_booked" | "works_booked" | "supplementary_work_booked";
+
+export type TriggerCode = "clock_started" | "clock_warning" | "clock_at_risk" | "clock_met" | "clock_breached" | "event" | "appointment";
 
 export type Source = { title: string; url: string; section: string | null; ohom_register_id: string };
 
@@ -33,6 +37,10 @@ export type Trigger = {
   event?: EventName;
   /** For clock_warning: the share of the time used. */
   at?: number;
+  /** For appointment: the booking events it watches. */
+  events?: BookingEvent[];
+  /** For appointment: how many calendar days before the appointment. */
+  days_before?: number;
   text: string;
 };
 
@@ -40,7 +48,10 @@ export type SendBy =
   | { type: "clock"; clock: string; set_by: "clocks" }
   | { type: "trigger_clock"; set_by: "clocks" }
   | { type: "offset"; value: number; unit: "hours" | "working_days" | "calendar_days"; set_by: "guidance" | "open_housing" }
-  | { type: "same_working_day" | "next_working_day"; set_by: "guidance" | "open_housing" };
+  | { type: "same_working_day" | "next_working_day" | "same_day"; set_by: "guidance" | "open_housing" };
+
+/** When an update isn't needed after all. */
+export type NotNeededIf = { code: "all_work_done_before_send_by"; text: string; basis: Basis; sources: Source[] };
 
 export type MustInclude = { id: string; text: string; basis: Basis; sources?: Source[]; templates?: string[] };
 export type ReviewEntry = { by: string | null; on: string | null };
@@ -56,6 +67,7 @@ export type Update = {
   trigger: Trigger;
   send_by: SendBy;
   urgent: boolean;
+  not_needed_if?: NotNeededIf;
   must_include: MustInclude[];
   channels: { allowed: Channel[]; must_be_in_writing: boolean };
   templates: string[];
@@ -96,6 +108,19 @@ export type Placeholder = { id: string; description: string; example: string };
 /** The compiled templates: data/templates.json. Shared content is kept separate, not resolved. */
 export type TemplateData = { about: string; placeholders: Placeholder[]; content: Content[]; templates: Template[] };
 
+export type AccessibleFormat = "large_print" | "easy_read" | "translation" | "braille" | "british_sign_language";
+
+/** The notes deliver() can give. Their wording is in delivery-rules.yaml. */
+export type DeliveryNote =
+  | "urgent"
+  | "held_for_quiet_hours"
+  | "switched_channel_for_deadline"
+  | "sent_in_quiet_hours_for_deadline"
+  | "preferred_channel_not_allowed"
+  | "also_in_writing"
+  | "accessible_formats"
+  | "too_late";
+
 export type DeliveryRules = {
   version: number;
   jurisdiction: "england";
@@ -104,5 +129,6 @@ export type DeliveryRules = {
   channels: { id: Channel; written: boolean }[];
   forms: Record<Channel, Form>;
   preferred_channel: { rule: string; basis: Basis; sources: Source[] };
-  accessible_formats: { formats: string[]; basis: Basis; sources: Source[] };
+  accessible_formats: { formats: AccessibleFormat[]; basis: Basis; sources: Source[] };
+  notes: Record<DeliveryNote, string>;
 };

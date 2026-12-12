@@ -5,7 +5,7 @@
   "description": "When and how updates go: the working day, quiet hours, written channels, forms, preferred channels and accessible formats.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "jurisdiction", "working_day", "quiet_hours", "channels", "forms", "preferred_channel", "accessible_formats"],
+  "required": ["version", "jurisdiction", "working_day", "quiet_hours", "channels", "forms", "preferred_channel", "accessible_formats", "notes"],
   "properties": {
     "version": { "type": "integer", "minimum": 1 },
     "jurisdiction": { "enum": ["england"] },
@@ -64,6 +64,13 @@
         "basis": { "$ref": "common.schema.json#/$defs/basis" },
         "sources": { "$ref": "common.schema.json#/$defs/sources" }
       }
+    },
+    "notes": {
+      "description": "What each note deliver() can give means, in plain English.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["urgent", "held_for_quiet_hours", "switched_channel_for_deadline", "sent_in_quiet_hours_for_deadline", "preferred_channel_not_allowed", "also_in_writing", "accessible_formats", "too_late"],
+      "patternProperties": { "^[a-z_]+$": { "type": "string", "minLength": 10 } }
     }
   }
 }

@@ -1,0 +1,34 @@
+# The work is no longer needed, for example because we couldn't get consent or
+# a later investigation found no hazard. Format: schema/template.schema.json.
+id: awaab.significant.no_longer_needed
+update: awaab.significant.no_longer_needed
+note: Regulation 14(5) says this must be a document, given as soon as reasonably practicable. Explain the reason fully.
+languages:
+  en:
+    short: >-
+      {{landlord_name}}: we've decided the work for the problem you reported is no longer needed. Ref {{reference}}.
+      We're writing to you to explain why. Questions? Call {{contact_phone}}.
+    full:
+      subject: "The work is no longer needed (ref {{reference}})"
+      body: |-
+        Dear {{resident_name}},
+
+        You told us about the {{issue}} at {{address}}. We've been dealing with it under Awaab's Law.
+
+        {# must: no_further_action #}We've decided we don't need to do any more work for this under Awaab's Law.
+
+        {# must: why #}This is because: {{no_action_reason}}
+
+        If you don't agree, or the problem comes back or gets worse, please tell us straight away.
+
+        {# must: how_to_contact #}{{> contact-us}}
+
+        {# must: how_to_complain #}{{> how-to-complain}}
+
+        Yours sincerely,
+
+        {{staff_name}}
+        {{landlord_name}}
+    resident_explainer: >-
+      If the work stops being needed, your landlord must tell you in writing as soon as they reasonably can. They
+      must say why, and how to contact them.

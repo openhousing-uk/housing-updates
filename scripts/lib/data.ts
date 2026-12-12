@@ -232,12 +232,12 @@ function checkTemplates(plans: PlanData, data: TemplateData): Problems {
 export const EVENTS = [
   "inspection_booked", "investigation_concluded", "works_booked", "works_completed",
   "supplementary_work_booked", "supplementary_work_completed", "extension_agreed", "response_sent",
-  "access_failed", "complaint_acknowledged", "escalation_acknowledged",
+  "access_failed", "complaint_acknowledged", "escalation_acknowledged", "work_no_longer_needed",
 ] as const;
 
 // ------------------------------------------------------------------ Golden tests
 
-export type GoldenEvent = { event: string; at: string; clock?: string; until?: string };
+export type GoldenEvent = { event: string; at: string; clock?: string; until?: string; appointment_at?: string; all_work_done?: boolean };
 export type GoldenCase = {
   name: string;
   situation: string;
@@ -245,8 +245,9 @@ export type GoldenCase = {
   hazard?: string;
   landlord?: "private_registered_providers" | "local_authorities";
   events: GoldenEvent[];
-  preferences?: { channels?: string[]; formats?: string[] };
-  expect?: { update: string; send_by: string; deliver?: { at: string; channel: string; also_in_writing?: string } }[];
+  preferences?: { channels?: string[]; formats?: string[]; quiet_hours?: { from: string; to: string } };
+  expect?: { update: string; send_by: string; deliver?: { at: string; channel: string; also_in_writing?: string; formats?: string[]; notes?: string[] } }[];
+  expect_not_needed?: string[];
   expect_not_covered?: "not_in_force" | "hazard_not_covered" | "landlord_not_covered";
   why: string;
 };
@@ -272,8 +273,12 @@ export function loadGoldenTests(plans: PlanData): { files: { file: string; doc: 
         if (e.clock && !versionsOf(e.clock).length) problems.push(`${at}: Housing clocks has no rule ${e.clock}`);
         if (e.event === "clock_at_risk" && !e.clock) problems.push(`${at}: say which clock is at risk`);
         if (e.until && e.event !== "extension_agreed") problems.push(`${at}: only extension_agreed has until`);
+        if (e.appointment_at && !["inspection_booked", "works_booked", "supplementary_work_booked"].includes(e.event)) problems.push(`${at}: only a booking has appointment_at`);
+        if (e.all_work_done !== undefined && !["works_completed", "supplementary_work_completed"].includes(e.event)) problems.push(`${at}: only finished work has all_work_done`);
       }
       for (const x of c.expect ?? []) if (p && !p.updates.includes(x.update)) problems.push(`${at}: ${x.update} isn't in the plan for ${c.situation}`);
+      for (const x of c.expect_not_needed ?? []) if (p && !p.updates.includes(x)) problems.push(`${at}: ${x} isn't in the plan for ${c.situation}`);
+      for (const x of c.expect ?? []) for (const n of x.deliver?.notes ?? []) if (!(n in (readYaml(DELIVERY_FILE) as DeliveryRules).notes)) problems.push(`${at}: no delivery note ${n}`);
     });
     const names = golden.cases.map((c) => c.name);
     for (const n of names.filter((x, i) => names.indexOf(x) !== i)) problems.push(`${file}: two cases are called "${n}"`);

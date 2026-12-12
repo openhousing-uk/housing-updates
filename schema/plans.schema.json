@@ -42,6 +42,18 @@
         "trigger": { "$ref": "#/$defs/trigger" },
         "send_by": { "$ref": "#/$defs/send_by" },
         "urgent": { "description": "True when quiet hours don't apply, such as an emergency hazard.", "type": "boolean" },
+        "not_needed_if": {
+          "description": "When the update isn't needed after all. all_work_done_before_send_by: an event with all_work_done: true happens before it's due.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "text", "basis", "sources"],
+          "properties": {
+            "code": { "enum": ["all_work_done_before_send_by"] },
+            "text": { "type": "string", "minLength": 5 },
+            "basis": { "$ref": "common.schema.json#/$defs/basis" },
+            "sources": { "$ref": "common.schema.json#/$defs/sources" }
+          }
+        },
         "must_include": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/must_include" } },
         "channels": {
           "type": "object",
@@ -94,26 +106,29 @@
       "additionalProperties": false,
       "required": ["code", "text"],
       "properties": {
-        "code": { "enum": ["clock_started", "clock_warning", "clock_at_risk", "clock_met", "clock_breached", "event"] },
+        "code": { "enum": ["clock_started", "clock_warning", "clock_at_risk", "clock_met", "clock_breached", "event", "appointment"] },
         "clock": { "description": "For clock_started, clock_warning, clock_met and clock_breached: which Housing clocks rule.", "$ref": "common.schema.json#/$defs/clock_rule_id" },
         "clocks": { "description": "For clock_at_risk and event: only these clocks. Leave out for any.", "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/clock_rule_id" } },
         "event": { "$ref": "common.schema.json#/$defs/event" },
         "at": { "description": "For clock_warning: the share of the time used, such as 0.8.", "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "events": { "description": "For appointment: the booking events whose appointment_at it watches.", "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["inspection_booked", "works_booked", "supplementary_work_booked"] } },
+        "days_before": { "description": "For appointment: how many calendar days before the appointment the update becomes due, from the start of that day in London.", "type": "integer", "minimum": 1 },
         "text": { "type": "string", "minLength": 5 }
       },
       "allOf": [
         { "if": { "properties": { "code": { "const": "event" } } }, "then": { "required": ["event"] }, "else": { "not": { "required": ["event"] } } },
         { "if": { "properties": { "code": { "enum": ["clock_started", "clock_warning", "clock_met", "clock_breached"] } } }, "then": { "required": ["clock"], "not": { "required": ["clocks"] } }, "else": { "not": { "required": ["clock"] } } },
-        { "if": { "properties": { "code": { "const": "clock_warning" } } }, "then": { "required": ["at"] }, "else": { "not": { "required": ["at"] } } }
+        { "if": { "properties": { "code": { "const": "clock_warning" } } }, "then": { "required": ["at"] }, "else": { "not": { "required": ["at"] } } },
+        { "if": { "properties": { "code": { "const": "appointment" } } }, "then": { "required": ["events", "days_before"] }, "else": { "not": { "anyOf": [{ "required": ["events"] }, { "required": ["days_before"] }] } } }
       ]
     },
     "send_by": {
-      "description": "When the update must go. clock: the due time of a Housing clocks rule. trigger_clock: the due time of the clock named by the trigger. offset: a fixed time after the trigger. same_working_day and next_working_day: by the end of the working day in delivery-rules.yaml.",
+      "description": "When the update must go. clock: the due time of a Housing clocks rule. trigger_clock: the due time of the clock named by the trigger. offset: a fixed time after the trigger. same_working_day and next_working_day: by the end of the working day in delivery-rules.yaml. same_day: by the end of the working day on the day of the trigger, working day or not.",
       "type": "object",
       "additionalProperties": false,
       "required": ["type", "set_by"],
       "properties": {
-        "type": { "enum": ["clock", "trigger_clock", "offset", "same_working_day", "next_working_day"] },
+        "type": { "enum": ["clock", "trigger_clock", "offset", "same_working_day", "next_working_day", "same_day"] },
         "clock": { "$ref": "common.schema.json#/$defs/clock_rule_id" },
         "value": { "type": "integer", "minimum": 1 },
         "unit": { "enum": ["hours", "working_days", "calendar_days"] },

@@ -257,6 +257,19 @@
         "set_by": "clocks"
       },
       "urgent": false,
+      "not_needed_if": {
+        "code": "all_work_done_before_send_by",
+        "text": "All the required work is finished before the written summary is due. You must still tell the tenant the work is done.",
+        "basis": "law",
+        "sources": [
+          {
+            "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+            "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+            "section": "Regulation 9(4) (no written summary needed if all the required work is finished within the 3 working days)",
+            "ohom_register_id": "awaabs-law"
+          }
+        ]
+      },
       "must_include": [
         {
           "id": "hazard_found",
@@ -1443,6 +1456,19 @@
         "set_by": "clocks"
       },
       "urgent": false,
+      "not_needed_if": {
+        "code": "all_work_done_before_send_by",
+        "text": "All the required work is finished before the written summary is due. You must still tell the tenant the work is done.",
+        "basis": "law",
+        "sources": [
+          {
+            "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+            "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+            "section": "Regulation 9(4) (no written summary needed if all the required work is finished within the 3 working days)",
+            "ohom_register_id": "awaabs-law"
+          }
+        ]
+      },
       "must_include": [
         {
           "id": "hazard_found",
@@ -1641,6 +1667,203 @@
       "ohom_activities": [
         "11.4.1",
         "11.4.4"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.appointment.reminder",
+      "version": 1,
+      "label": "Remind them of the visit the day before",
+      "resident_label": "Your landlord should remind you the day before a visit",
+      "basis": "good_practice",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "Spotlight on: Knowledge and information management (Housing Ombudsman, May 2023)",
+          "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2023/05/KIM-report-v2-100523.pdf",
+          "section": "Recommendation 21 (automated appointment reminders, such as a text message the day before), page 41",
+          "ohom_register_id": "complaint-handling-code"
+        }
+      ],
+      "trigger": {
+        "code": "appointment",
+        "events": [
+          "inspection_booked",
+          "works_booked",
+          "supplementary_work_booked"
+        ],
+        "days_before": 1,
+        "text": "The day before a visit we've booked, if it was booked before that day"
+      },
+      "send_by": {
+        "type": "same_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "date_and_window",
+          "text": "The date and time window of the visit",
+          "basis": "good_practice",
+          "sources": [
+            {
+              "title": "Spotlight on: Knowledge and information management (Housing Ombudsman, May 2023)",
+              "url": "https://www.housing-ombudsman.org.uk/wp-content/uploads/2023/05/KIM-report-v2-100523.pdf",
+              "section": "Recommendation 21 (automated appointment reminders, such as a text message the day before), page 41",
+              "ohom_register_id": "complaint-handling-code"
+            }
+          ]
+        },
+        {
+          "id": "rebook",
+          "text": "How to change the appointment if it no longer suits them",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 5.2 (access)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "text",
+          "email",
+          "phone"
+        ],
+        "must_be_in_writing": false
+      },
+      "templates": [
+        "awaab.appointment.reminder"
+      ],
+      "ohom_activities": [
+        "11.5.2",
+        "11.5.5"
+      ],
+      "effective_from": "2025-10-27",
+      "effective_to": null,
+      "supersedes": null,
+      "change_note": null,
+      "review": {
+        "legal": {
+          "by": null,
+          "on": null
+        },
+        "residents": {
+          "by": null,
+          "on": null
+        }
+      }
+    },
+    {
+      "id": "awaab.significant.no_longer_needed",
+      "version": 1,
+      "label": "Tell them in writing the work is no longer needed, and why",
+      "resident_label": "If the work is no longer needed, your landlord must tell you in writing, and say why",
+      "basis": "law",
+      "open_housing_suggestion": false,
+      "sources": [
+        {
+          "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+          "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+          "section": "Regulation 14(5) and (6) (a document saying the work is no longer needed, and why)",
+          "ohom_register_id": "awaabs-law"
+        }
+      ],
+      "trigger": {
+        "code": "event",
+        "event": "work_no_longer_needed",
+        "text": "When we decide the work is no longer needed, for example because we couldn't get consent or a later investigation found no hazard"
+      },
+      "send_by": {
+        "type": "next_working_day",
+        "set_by": "open_housing"
+      },
+      "urgent": false,
+      "must_include": [
+        {
+          "id": "no_further_action",
+          "text": "That no further action is needed",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 14(5) and (6) (a document saying the work is no longer needed, and why)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "text": "Why no further action is needed",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 14(5) and (6) (a document saying the work is no longer needed, and why)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "how_to_contact",
+          "text": "How to contact us",
+          "basis": "law",
+          "sources": [
+            {
+              "title": "The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025",
+              "url": "https://www.legislation.gov.uk/uksi/2025/1042/contents/made",
+              "section": "Regulation 14(5) and (6) (a document saying the work is no longer needed, and why)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        },
+        {
+          "id": "how_to_complain",
+          "text": "How to complain if they don't agree",
+          "basis": "guidance",
+          "sources": [
+            {
+              "title": "Awaab’s Law Phase 2: Guidance for social landlords",
+              "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+              "section": "Section 7.5 (information on how to complain)",
+              "ohom_register_id": "awaabs-law"
+            }
+          ]
+        }
+      ],
+      "channels": {
+        "allowed": [
+          "letter",
+          "email",
+          "portal"
+        ],
+        "must_be_in_writing": true
+      },
+      "templates": [
+        "awaab.significant.no_longer_needed"
+      ],
+      "ohom_activities": [
+        "11.5.3",
+        "11.5.5"
       ],
       "effective_from": "2025-10-27",
       "effective_to": null,
@@ -3016,11 +3239,13 @@
       "updates": [
         "awaab.significant.acknowledge",
         "awaab.significant.inspection_booked",
+        "awaab.appointment.reminder",
         "awaab.significant.access_failed",
         "awaab.significant.written_summary",
         "awaab.significant.safety_work_booked",
         "awaab.significant.alternative_accommodation",
         "awaab.significant.safety_work_done",
+        "awaab.significant.no_longer_needed",
         "awaab.supplementary.work_booked",
         "awaab.supplementary.work_done",
         "awaab.significant.running_late"
@@ -3032,11 +3257,13 @@
       "updates": [
         "awaab.significant.acknowledge",
         "awaab.significant.inspection_booked",
+        "awaab.appointment.reminder",
         "awaab.significant.access_failed",
         "awaab.significant.written_summary",
         "awaab.significant.safety_work_booked",
         "awaab.significant.alternative_accommodation",
         "awaab.significant.safety_work_done",
+        "awaab.significant.no_longer_needed",
         "awaab.supplementary.work_booked",
         "awaab.supplementary.work_done",
         "awaab.significant.running_late"
@@ -3049,6 +3276,7 @@
         "awaab.emergency.acknowledge",
         "awaab.emergency.alternative_accommodation",
         "awaab.emergency.made_safe",
+        "awaab.significant.no_longer_needed",
         "awaab.significant.access_failed",
         "awaab.emergency.next_steps"
       ]
@@ -3059,11 +3287,13 @@
       "updates": [
         "awaab.inspection.request_acknowledged",
         "awaab.significant.inspection_booked",
+        "awaab.appointment.reminder",
         "awaab.significant.access_failed",
         "awaab.significant.written_summary",
         "awaab.significant.safety_work_booked",
         "awaab.significant.alternative_accommodation",
         "awaab.significant.safety_work_done",
+        "awaab.significant.no_longer_needed",
         "awaab.supplementary.work_booked",
         "awaab.supplementary.work_done",
         "awaab.significant.running_late"
@@ -3075,11 +3305,13 @@
       "updates": [
         "awaab.renewed.request_acknowledged",
         "awaab.significant.inspection_booked",
+        "awaab.appointment.reminder",
         "awaab.significant.access_failed",
         "awaab.significant.written_summary",
         "awaab.significant.safety_work_booked",
         "awaab.significant.alternative_accommodation",
         "awaab.significant.safety_work_done",
+        "awaab.significant.no_longer_needed",
         "awaab.supplementary.work_booked",
         "awaab.supplementary.work_done",
         "awaab.significant.running_late"
@@ -3091,8 +3323,10 @@
       "updates": [
         "awaab.significant.written_summary",
         "awaab.significant.safety_work_booked",
+        "awaab.appointment.reminder",
         "awaab.significant.alternative_accommodation",
         "awaab.significant.safety_work_done",
+        "awaab.significant.no_longer_needed",
         "awaab.supplementary.work_booked",
         "awaab.supplementary.work_done",
         "awaab.significant.running_late"
@@ -3104,6 +3338,7 @@
       "updates": [
         "awaab.emergency.alternative_accommodation",
         "awaab.emergency.made_safe",
+        "awaab.significant.no_longer_needed",
         "awaab.emergency.next_steps"
       ]
     },
@@ -3113,9 +3348,11 @@
       "updates": [
         "awaab.significant.written_summary",
         "awaab.significant.safety_work_booked",
+        "awaab.appointment.reminder",
         "awaab.significant.access_failed",
         "awaab.significant.alternative_accommodation",
         "awaab.significant.safety_work_done",
+        "awaab.significant.no_longer_needed",
         "awaab.supplementary.work_booked",
         "awaab.supplementary.work_done",
         "awaab.significant.running_late"
@@ -3126,8 +3363,10 @@
       "family": "awaab",
       "updates": [
         "awaab.supplementary.work_booked",
+        "awaab.appointment.reminder",
         "awaab.significant.access_failed",
         "awaab.supplementary.work_done",
+        "awaab.significant.no_longer_needed",
         "awaab.significant.running_late"
       ]
     },

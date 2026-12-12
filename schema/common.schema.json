@@ -35,7 +35,7 @@
       "enum": [
         "inspection_booked", "investigation_concluded", "works_booked", "works_completed",
         "supplementary_work_booked", "supplementary_work_completed", "extension_agreed", "response_sent",
-        "access_failed", "complaint_acknowledged", "escalation_acknowledged"
+        "access_failed", "complaint_acknowledged", "escalation_acknowledged", "work_no_longer_needed"
       ]
     },
     "language": { "description": "An IETF language tag. Only en for now.", "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },

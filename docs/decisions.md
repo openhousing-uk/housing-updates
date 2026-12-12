@@ -17,13 +17,16 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 3. **The written summary** goes by letter, email or portal, not text, and a portal message counts. No change.
 4. **24 hours' written notice of a visit isn't law.** "Inspection booked" stays good practice. No change.
 5. **Supplementary work:** "booked" stays `guidance` and "done" stays `law` (regulation 14(4)). No change.
-6. **Yes to both, in milestone 2:** add an update for regulation 14(5) (a document saying the work is no longer needed, and why, as soon as reasonably practicable), and model regulation 9(1) (no written summary is needed if all the work is finished within 3 working days; the tenant must still be told it's done).
+6. **Yes to both, done in milestone 2 (see below):** add an update for regulation 14(5) (a document saying the work is no longer needed, and why, as soon as reasonably practicable), and model regulation 9(1) (no written summary is needed if all the work is finished within 3 working days; the tenant must still be told it's done).
 7. **Health reviewer:** not known yet (see Open).
 8. **Spotlight reports:** you downloaded all five, and I read them (notes in `docs/sources.md`). **None gives a contact timing,** so every good-practice timing stays Open Housing's suggestion. The damp and mould report (2021) backs several good-practice updates, so it's now a source on: inspection booked (and the date and time item), a failed visit, running late, supplementary work booked (explaining why it's needed), and both "work done" updates (checking back afterwards). Two template changes follow it: the inspection booked template now says to offer a choice of times and not to send an appointment by letter alone unless the resident asked; and the "no further action" written summary now offers a copy of the inspection report. The reports aren't in the operating model's regulation register, so these sources use the Housing Ombudsman's entry, `complaint-handling-code`. 
 9. **STAIRs responses** tell the tenant they can ask for a review, as good practice. No change.
 10. **Gas and carbon monoxide:** added to `content/keep-safe-emergency.yaml` from National Gas's emergency contacts page (<https://www.nationalgas.com/emergency-contacts>): what to do if you smell gas, what to do if a carbon monoxide alarm goes off, and the free 24-hour number, 0800 111 999. The page grants no licence to reuse its text, so the steps are in our own words, credited as the source. Sources may now be on `www.nationalgas.com` as well as legislation.gov.uk, GOV.UK and the Housing Ombudsman. The block stays `good_practice` and `needs_review: health`.
 11. **Publishing the clocks packages:** agreed. When they're on npm, or a new tag ships `src`, this project drops the submodule.
-12. **Appointment reminder: yes, in milestone 2.** Add a good-practice update reminding the resident the day before a visit (Housing Ombudsman, knowledge and information management report, recommendation 21, which suggests a text message the day before). The `inspection_booked` and `works_booked` events gain an `appointment_at` time, so the planner can work out when the reminder is due.
+12. **Appointment reminder: yes, done in milestone 2 (see below).** Add a good-practice update reminding the resident the day before a visit (Housing Ombudsman, knowledge and information management report, recommendation 21, which suggests a text message the day before). The `inspection_booked` and `works_booked` events gain an `appointment_at` time, so the planner can work out when the reminder is due.
+13. **Regulation 14 covers emergency hazards as well as significant ones.** Checked against the regulation on legislation.gov.uk: it applies whenever "a relevant investigation identifies required work", with no hazard type, and 14(3)(c) names both "significant hazard or emergency hazard". So the "work no longer needed" update stays in all nine Awaab's Law plans, including the two emergency ones. No change.
+14. **"Work no longer needed" by 5pm the next working day** is fine, still labelled Open Housing's suggestion for "as soon as reasonably practicable". No change.
+15. **Quiet hours:** when `deliver()` is asked about a time that's already in quiet hours and waiting would miss the deadline, switching to a channel quiet hours don't cover, or sending straight away, is the right reading of the spec's "send it before the quiet period starts". No change.
 
 ## Decisions for Richard (answered 12 December 2026)
 
@@ -34,6 +37,45 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 5. **Licences:** Apache 2.0 for code (`LICENSE`), CC BY 4.0 for plans, templates, content, schemas and tests (`LICENSE-DATA`). Both are the official texts, copied from Housing clocks. `@openhousing/updates` is `Apache-2.0 AND CC-BY-4.0`, because it ships the data. Wording adapted from GOV.UK is credited under the Open Government Licence (see "Templates").
 6. **Languages:** England and English only, but templates and shared content are keyed by language (`languages.en`, `text.en`) from the start.
 7. **Agentic-Housing:** not used.
+
+## Milestone 2 decisions
+
+### plan()
+
+- **What it returns:** `updates` (triggered, in order of send-by time), `notNeeded` (triggered, but not needed after all) and `waiting` (in the plan, with no trigger yet: "when this happens", in plan order). Each entry carries the whole update, so labels, basis, sources, channels and templates come with it.
+- **Regulation 14(5), work no longer needed:** a new event, `work_no_longer_needed`, and a new update, `awaab.significant.no_longer_needed` (law, must be in writing: letter, email or portal). It must say no further action is needed, why, and how to contact us (all regulation 14(5) and (6)), plus how to complain (guidance 7.5). It's in all nine Awaab's Law plans, because regulation 14 covers emergency hazards too (answer 13). Timing: the next working day by 5pm, Open Housing's suggestion for "as soon as reasonably practicable".
+- **Regulation 9(4), no written summary needed:** `works_completed` and `supplementary_work_completed` events can say `all_work_done: true`. An update with `not_needed_if: all_work_done_before_send_by` (the written summary, and the emergency "next steps" summary, which is the same duty) moves to `notNeeded` if such an event happens by the time it's due. The "work done" update still goes, as regulation 14(4) requires.
+- **Appointment reminder:** a new update, `awaab.appointment.reminder` (good practice, from the Ombudsman's information management report, recommendation 21). `inspection_booked`, `works_booked` and `supplementary_work_booked` events can carry `appointment_at`. A new trigger code, `appointment`, makes the reminder due from midnight London time on the calendar day before the visit (`days_before: 1`, in the plan), and a new send-by type, `same_day`, means by 5pm that day, working day or not, because visits can be on a Monday. In seven plans: every one with a booking.
+  - **No reminder** if the visit was booked on or after the day before (the booking update does the job).
+  - **A rebooking replaces the earlier booking:** if the same kind of visit is booked again before the first reminder is due, only the new one gets a reminder, so nobody is reminded of a cancelled visit. A system with two separate visits of the same kind should send both bookings; the second would then replace the first's reminder only if it was made before that reminder was due.
+- **Errors:** an appointment time on anything but a booking, an appointment before its booking, or `all_work_done` on anything but finished work, is a `bad_event`.
+
+### render()
+
+- `render(templateId, values, form, language = "en")`, where `form` is `short`, `full` or `resident_explainer`. It includes shared content, removes the must-include markers, and fills placeholders. **It never invents a value:** a missing one stays as `{{name}}` and is listed in `missing`. The full form returns its subject line too.
+- **Unit tests for every template:** every form of every template, in every language, filled in with the example values, has nothing missing and no syntax left over (102 tests).
+
+### deliver()
+
+- `deliver({ update, sendBy }, preferences, at)` returns when (`at`), how (`channel`, and the template `form` for it), `alsoInWriting`, `formats` and `notes`. It never sends anything.
+- **Channel order:** the resident's preferred channels that the plan allows, then the plan's other allowed channels in the order listed (delivery-rules.yaml, guidance 4.4 and 7.3).
+- **Quiet hours:** 8pm to 8am by default; a landlord can pass its own, or `null` for none. Only texts and calls wait. An urgent update goes straight away. **If waiting would miss the deadline,** it goes now by the next allowed channel that quiet hours don't cover (such as email), or, if there isn't one, it goes now anyway. This applies to every deadline, not just legal ones, because it only changes the channel or sends sooner, never later. The spec says "send it before the quiet period starts", but deliver() only knows the time it's asked about, so if that's already in quiet hours it can only switch channel or send now.
+- **In writing:** an update that must be in writing, sent by phone (only the offers of somewhere else to stay allow it), names the first allowed written channel in `alsoInWriting`.
+- **Notes** are codes (`held_for_quiet_hours`, `switched_channel_for_deadline`, `sent_in_quiet_hours_for_deadline`, `urgent`, `also_in_writing`, `preferred_channel_not_allowed`, `accessible_formats`, `too_late`). Their wording is in `delivery-rules.yaml`, not in code.
+
+### answer()
+
+- `answer(situation, startedAt, options)` returns plain JSON (dates as ISO strings) with the timeline, the not-needed and waiting updates, and for each update its labels, basis, sources, what it must say, channels, review status (`reviewed: false` until both reviews are recorded), and its templates rendered with any values given. With `preferences`, each update also says when and how to send it, from the trigger time or `now`, whichever is later. `ANSWER_FORMAT` is 1.
+
+### Golden tests
+
+- **34 cases** (24 for Awaab's Law). The 7 new ones cover: the reminder held for quiet hours; a Sunday reminder in summer time; a rebooking with no reminder; regulation 9(4); work no longer needed, by letter in large print for a resident who prefers texts; switching from phone to email to meet a deadline at 9pm; and an urgent emergency call with a letter as well. Every answer was worked out by hand first, and the planner agreed with all of them.
+- **The runner now checks `deliver()`** for every expectation that has `deliver`, and `notNeeded` against `expect_not_needed`. The two quiet-hours cases from milestone 1 now run instead of showing as "todo".
+
+### Not done in milestone 2
+
+- `clock_met`: no update uses it, and `plan()` doesn't yet take when a duty was met.
+- Checking an agreed extension's new date against the Code's usual limit.
 
 ## Milestone 1 decisions
 

@@ -43,6 +43,11 @@ x-sources:
     url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
     section: Regulation 9(3)(d)
     ohom_register_id: awaabs-law
+  reg9_4: &reg9_4
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 9(4) (no written summary needed if all the required work is finished within the 3 working days)
+    ohom_register_id: awaabs-law
   reg14: &reg14
     title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
     url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
@@ -52,6 +57,11 @@ x-sources:
     title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
     url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
     section: Regulation 14(4) (telling the tenant the required work is completed)
+    ohom_register_id: awaabs-law
+  reg14_5: &reg14_5
+    title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
+    url: https://www.legislation.gov.uk/uksi/2025/1042/contents/made
+    section: Regulation 14(5) and (6) (a document saying the work is no longer needed, and why)
     ohom_register_id: awaabs-law
   reg16: &reg16
     title: The Hazards in Social Housing (Prescribed Requirements) (England) Regulations 2025
@@ -107,6 +117,11 @@ x-sources:
     title: "Spotlight on: Damp and mould. It’s not lifestyle (Housing Ombudsman, October 2021)"
     url: https://www.housing-ombudsman.org.uk/wp-content/uploads/2021/10/Spotlight-report-Damp-and-mould-final.pdf
     section: "Missed appointments, page 33"
+    ohom_register_id: complaint-handling-code
+  hos_kim: &hos_kim
+    title: "Spotlight on: Knowledge and information management (Housing Ombudsman, May 2023)"
+    url: https://www.housing-ombudsman.org.uk/wp-content/uploads/2023/05/KIM-report-v2-100523.pdf
+    section: "Recommendation 21 (automated appointment reminders, such as a text message the day before), page 41"
     ohom_register_id: complaint-handling-code
   ukhsa: &ukhsa
     title: "Understanding and addressing the health risks of damp and mould in the home"
@@ -218,6 +233,11 @@ updates:
       clock: awaab.significant.summary
       set_by: clocks
     urgent: false
+    not_needed_if:
+      code: all_work_done_before_send_by
+      text: All the required work is finished before the written summary is due. You must still tell the tenant the work is done.
+      basis: law
+      sources: [*reg9_4]
     must_include:
       - id: hazard_found
         text: Whether the investigation found a significant or emergency hazard and, if so, what it is
@@ -709,6 +729,11 @@ updates:
       clock: awaab.significant.summary
       set_by: clocks
     urgent: false
+    not_needed_if:
+      code: all_work_done_before_send_by
+      text: All the required work is finished before the written summary is due. You must still tell the tenant the work is done.
+      basis: law
+      sources: [*reg9_4]
     must_include:
       - id: hazard_found
         text: Whether the investigation found an emergency or significant hazard and, if so, what it is
@@ -780,16 +805,97 @@ updates:
     change_note: null
     review: *no_review
 
+  - id: awaab.appointment.reminder
+    version: 1
+    label: Remind them of the visit the day before
+    resident_label: Your landlord should remind you the day before a visit
+    basis: good_practice
+    open_housing_suggestion: false
+    sources: [*hos_kim]
+    trigger:
+      code: appointment
+      events: [inspection_booked, works_booked, supplementary_work_booked]
+      days_before: 1
+      text: The day before a visit we've booked, if it was booked before that day
+    send_by:
+      type: same_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: date_and_window
+        text: The date and time window of the visit
+        basis: good_practice
+        sources: [*hos_kim]
+      - id: rebook
+        text: How to change the appointment if it no longer suits them
+        basis: guidance
+        sources: [*g5_2]
+    channels:
+      allowed: [text, email, phone]
+      must_be_in_writing: false
+    templates: [awaab.appointment.reminder]
+    ohom_activities: ["11.5.2", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
+  - id: awaab.significant.no_longer_needed
+    version: 1
+    label: Tell them in writing the work is no longer needed, and why
+    resident_label: If the work is no longer needed, your landlord must tell you in writing, and say why
+    basis: law
+    open_housing_suggestion: false
+    sources: [*reg14_5]
+    trigger:
+      code: event
+      event: work_no_longer_needed
+      text: When we decide the work is no longer needed, for example because we couldn't get consent or a later investigation found no hazard
+    send_by:
+      type: next_working_day
+      set_by: open_housing
+    urgent: false
+    must_include:
+      - id: no_further_action
+        text: That no further action is needed
+        basis: law
+        sources: [*reg14_5]
+      - id: why
+        text: Why no further action is needed
+        basis: law
+        sources: [*reg14_5]
+      - id: how_to_contact
+        text: How to contact us
+        basis: law
+        sources: [*reg14_5]
+      - id: how_to_complain
+        text: How to complain if they don't agree
+        basis: guidance
+        sources: [*g7_5]
+    channels:
+      allowed: [letter, email, portal]
+      must_be_in_writing: true
+    templates: [awaab.significant.no_longer_needed]
+    ohom_activities: ["11.5.3", "11.5.5"]
+    effective_from: "2025-10-27"
+    effective_to: null
+    supersedes: null
+    change_note: null
+    review: *no_review
+
 plans:
   - situation: damp-and-mould
     updates:
       - awaab.significant.acknowledge
       - awaab.significant.inspection_booked
+      - awaab.appointment.reminder
       - awaab.significant.access_failed
       - awaab.significant.written_summary
       - awaab.significant.safety_work_booked
       - awaab.significant.alternative_accommodation
       - awaab.significant.safety_work_done
+      - awaab.significant.no_longer_needed
       - awaab.supplementary.work_booked
       - awaab.supplementary.work_done
       - awaab.significant.running_late
@@ -798,11 +904,13 @@ plans:
     updates:
       - awaab.significant.acknowledge
       - awaab.significant.inspection_booked
+      - awaab.appointment.reminder
       - awaab.significant.access_failed
       - awaab.significant.written_summary
       - awaab.significant.safety_work_booked
       - awaab.significant.alternative_accommodation
       - awaab.significant.safety_work_done
+      - awaab.significant.no_longer_needed
       - awaab.supplementary.work_booked
       - awaab.supplementary.work_done
       - awaab.significant.running_late
@@ -812,6 +920,7 @@ plans:
       - awaab.emergency.acknowledge
       - awaab.emergency.alternative_accommodation
       - awaab.emergency.made_safe
+      - awaab.significant.no_longer_needed
       - awaab.significant.access_failed
       - awaab.emergency.next_steps
 
@@ -819,11 +928,13 @@ plans:
     updates:
       - awaab.inspection.request_acknowledged
       - awaab.significant.inspection_booked
+      - awaab.appointment.reminder
       - awaab.significant.access_failed
       - awaab.significant.written_summary
       - awaab.significant.safety_work_booked
       - awaab.significant.alternative_accommodation
       - awaab.significant.safety_work_done
+      - awaab.significant.no_longer_needed
       - awaab.supplementary.work_booked
       - awaab.supplementary.work_done
       - awaab.significant.running_late
@@ -832,11 +943,13 @@ plans:
     updates:
       - awaab.renewed.request_acknowledged
       - awaab.significant.inspection_booked
+      - awaab.appointment.reminder
       - awaab.significant.access_failed
       - awaab.significant.written_summary
       - awaab.significant.safety_work_booked
       - awaab.significant.alternative_accommodation
       - awaab.significant.safety_work_done
+      - awaab.significant.no_longer_needed
       - awaab.supplementary.work_booked
       - awaab.supplementary.work_done
       - awaab.significant.running_late
@@ -845,8 +958,10 @@ plans:
     updates:
       - awaab.significant.written_summary
       - awaab.significant.safety_work_booked
+      - awaab.appointment.reminder
       - awaab.significant.alternative_accommodation
       - awaab.significant.safety_work_done
+      - awaab.significant.no_longer_needed
       - awaab.supplementary.work_booked
       - awaab.supplementary.work_done
       - awaab.significant.running_late
@@ -855,15 +970,18 @@ plans:
     updates:
       - awaab.emergency.alternative_accommodation
       - awaab.emergency.made_safe
+      - awaab.significant.no_longer_needed
       - awaab.emergency.next_steps
 
   - situation: significant-safety-work
     updates:
       - awaab.significant.written_summary
       - awaab.significant.safety_work_booked
+      - awaab.appointment.reminder
       - awaab.significant.access_failed
       - awaab.significant.alternative_accommodation
       - awaab.significant.safety_work_done
+      - awaab.significant.no_longer_needed
       - awaab.supplementary.work_booked
       - awaab.supplementary.work_done
       - awaab.significant.running_late
@@ -871,6 +989,8 @@ plans:
   - situation: supplementary-work
     updates:
       - awaab.supplementary.work_booked
+      - awaab.appointment.reminder
       - awaab.significant.access_failed
       - awaab.supplementary.work_done
+      - awaab.significant.no_longer_needed
       - awaab.significant.running_late

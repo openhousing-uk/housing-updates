@@ -2,7 +2,7 @@
 
 What a social landlord in England should tell a resident, when, and in what words, while a repair, hazard, complaint or information request is under way. The companion to [Housing clocks](https://github.com/openhousing-uk/housing-clocks): clocks says when something is due; updates says what the resident should hear on the way there.
 
-**Status: milestone 1 of 4.** The update plans, templates and their checks are here. The planner is partly built, the page isn't yet. Nothing here has been reviewed by a lawyer or a residents' panel. It isn't legal advice.
+**Status: milestone 2 of 4.** The update plans, templates and their checks are here, and so is the planner: `plan()`, `render()`, `deliver()` and `answer()`. The page isn't built yet. Nothing here has been reviewed by a lawyer or a residents' panel. It isn't legal advice.
 
 ## What's here
 
@@ -12,7 +12,7 @@ What a social landlord in England should tell a resident, when, and in what word
 - `delivery-rules.yaml`: the working day, quiet hours, channels and accessible formats.
 - `tests/golden/`: hand-worked cases: a situation, a start time and some events give the updates due, with send-by times.
 - `schema/`: JSON Schemas for every data file.
-- `packages/updates`: `@openhousing/updates`, the planner.
+- `packages/updates`: `@openhousing/updates`, the planner: `plan()` gives the updates due and their send-by times, `render()` fills in a template, `deliver()` says when and how to send an update, and `answer()` gives everything the page will show, as JSON.
 - `docs/`: `writing-guide.md`, `decisions.md` (choices and open questions) and `sources.md` (what each source says).
 
 ## Running the checks
