@@ -12,11 +12,11 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0)
       '@openhousing/clocks':
-        specifier: workspace:*
-        version: link:vendor/housing-clocks/packages/clocks
+        specifier: 0.1.1
+        version: 0.1.1
       '@openhousing/legal-rules':
-        specifier: workspace:*
-        version: link:vendor/housing-clocks/packages/legal-rules
+        specifier: 0.1.1
+        version: 0.1.1
       '@openhousing/updates':
         specifier: workspace:*
         version: link:packages/updates
@@ -57,19 +57,11 @@ importers:
   packages/updates:
     dependencies:
       '@openhousing/clocks':
-        specifier: workspace:*
-        version: link:../../vendor/housing-clocks/packages/clocks
+        specifier: 0.1.1
+        version: 0.1.1
       '@openhousing/legal-rules':
-        specifier: workspace:*
-        version: link:../../vendor/housing-clocks/packages/legal-rules
-
-  vendor/housing-clocks/packages/clocks:
-    dependencies:
-      '@openhousing/legal-rules':
-        specifier: workspace:*
-        version: link:../legal-rules
-
-  vendor/housing-clocks/packages/legal-rules: {}
+        specifier: 0.1.1
+        version: 0.1.1
 
 packages:
 
@@ -308,6 +300,14 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
+
+  '@openhousing/clocks@0.1.1':
+    resolution: {integrity: sha512-al0A6tcr7VbrYu4Mx0EhAhY6Kd0TVmqi0FwxgX9wEYn4jzBHYeG3NelWfFTMADLbqZQjCFyGklPbA2CAe4THXA==}
+    engines: {node: '>=22'}
+
+  '@openhousing/legal-rules@0.1.1':
+    resolution: {integrity: sha512-D1u8+paYPVhNsN1c8BwT+lNv/qDl1QVsAvnyOQoXzqpVGPLroZGYWjR25UKiXgsMkGfMvuPDkUw7GYwaGaH3iA==}
+    engines: {node: '>=22'}
 
   '@playwright/test@1.65.2':
     resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
@@ -1217,6 +1217,12 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
+
+  '@openhousing/clocks@0.1.1':
+    dependencies:
+      '@openhousing/legal-rules': 0.1.1
+
+  '@openhousing/legal-rules@0.1.1': {}
 
   '@playwright/test@1.65.2':
     dependencies:
