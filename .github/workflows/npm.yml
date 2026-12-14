@@ -61,10 +61,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/packs"
           cd packages/updates && pnpm pack --pack-destination "$RUNNER_TEMP/packs"
       - name: Use the npm token, if there is one (first publish only)
+        # A step's own env isn't available to its `if:`, so check in the shell.
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        if: env.NPM_TOKEN != ''
-        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
+            echo "Using the NPM_TOKEN secret."
+          else
+            echo "No NPM_TOKEN secret: using trusted publishing."
+          fi
       - name: Publish to npm
         run: |
           version="$(node -p "require('./package.json').version")"
