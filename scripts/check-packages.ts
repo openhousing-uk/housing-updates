@@ -4,6 +4,8 @@
 // - Package code imports nothing else (no node: modules, no other packages).
 // - Package code is pure: no clock reads, randomness, network or process access.
 // - No date or duration is written into package code: they live in plans/*.yaml or delivery-rules.yaml.
+// - It depends on exact versions of the Housing clocks packages, the same ones the tests use.
+// - The package's copy of LICENSE-DATA (published with its data) matches the root one.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { ROOT } from "./lib/data.js";
@@ -55,6 +57,20 @@ for (const [name, { dir, allowed }] of Object.entries(PACKAGES)) {
     if (date) problems.push(`${where} has a hard-coded date (${date[0]}): put it in plans/*.yaml or delivery-rules.yaml`);
     if (DURATION.test(code)) problems.push(`${where} has a hard-coded duration: put it in plans/*.yaml or delivery-rules.yaml`);
   }
+}
+
+const rootPkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { devDependencies: Record<string, string> };
+const updatesPkg = JSON.parse(readFileSync(join(ROOT, "packages/updates/package.json"), "utf8")) as { dependencies: Record<string, string> };
+for (const dep of ["@openhousing/clocks", "@openhousing/legal-rules"]) {
+  const version = updatesPkg.dependencies[dep];
+  if (!version || !/^\d+\.\d+\.\d+$/.test(version)) problems.push(`@openhousing/updates should depend on an exact version of ${dep}, not "${version}"`);
+  else if (rootPkg.devDependencies[dep] !== version) problems.push(`@openhousing/updates depends on ${dep} ${version}, but the tests use ${rootPkg.devDependencies[dep]}: make them the same`);
+}
+if (updatesPkg.dependencies["@openhousing/clocks"] !== updatesPkg.dependencies["@openhousing/legal-rules"]) {
+  problems.push("@openhousing/clocks and @openhousing/legal-rules are released together: depend on the same version of both");
+}
+if (readFileSync(join(ROOT, "packages/updates/LICENSE-DATA"), "utf8") !== readFileSync(join(ROOT, "LICENSE-DATA"), "utf8")) {
+  problems.push("packages/updates/LICENSE-DATA should be a copy of LICENSE-DATA");
 }
 
 if (problems.length) {

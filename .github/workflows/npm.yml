@@ -1,0 +1,75 @@
+name: Publish the package to npm
+
+# When a steward publishes a GitHub release (tag such as v0.1.1), check
+# everything, then publish @openhousing/updates to npm with provenance, so
+# anyone can see which commit and workflow built it. See GOVERNANCE.md,
+# "Publishing a release".
+#
+# It signs in to npm with trusted publishing (OpenID Connect), so no npm token
+# is stored here. npm must be told to trust this repository, this file
+# (npm.yml) and the "npm" environment, on the package's settings page.
+#
+# If an NPM_TOKEN secret is set in the "npm" environment, it's used instead.
+# That's only for the very first publish, if npm won't set up trusted
+# publishing for a package that doesn't exist yet. Delete the secret afterwards.
+#
+# It's safe to run again: a version that's already on npm is skipped.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Use npm 11, which trusted publishing needs
+        run: npm install --global npm@11 && npm --version
+      - run: pnpm install --frozen-lockfile
+      - name: Every check passes
+        run: pnpm check
+      - name: The tag matches every version
+        run: |
+          tag="${{ github.event.release.tag_name }}"
+          for file in package.json packages/updates/package.json; do
+            version="$(node -p "require('./${file}').version")"
+            test "v${version}" = "${tag}" || { echo "The tag is ${tag} but ${file} says ${version}"; exit 1; }
+          done
+      - name: Build the package
+        run: pnpm build
+      - name: The packed package installs and passes every golden test
+        run: pnpm pack:check
+      - name: Pack the package
+        run: |
+          mkdir -p "$RUNNER_TEMP/packs"
+          cd packages/updates && pnpm pack --pack-destination "$RUNNER_TEMP/packs"
+      - name: Use the npm token, if there is one (first publish only)
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        if: env.NPM_TOKEN != ''
+        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
+      - name: Publish to npm
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if npm view "@openhousing/updates@${version}" version > /dev/null 2>&1; then
+            echo "@openhousing/updates@${version} is already on npm: skipped"
+            exit 0
+          fi
+          npm publish "$RUNNER_TEMP/packs/openhousing-updates-${version}.tgz" --access public --provenance

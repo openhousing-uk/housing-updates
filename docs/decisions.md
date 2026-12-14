@@ -26,7 +26,7 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 8. **Spotlight reports:** you downloaded all five, and I read them (notes in `docs/sources.md`). **None gives a contact timing,** so every good-practice timing stays Open Housing's suggestion. The damp and mould report (2021) backs several good-practice updates, so it's now a source on: inspection booked (and the date and time item), a failed visit, running late, supplementary work booked (explaining why it's needed), and both "work done" updates (checking back afterwards). Two template changes follow it: the inspection booked template now says to offer a choice of times and not to send an appointment by letter alone unless the resident asked; and the "no further action" written summary now offers a copy of the inspection report. The reports aren't in the operating model's regulation register, so these sources use the Housing Ombudsman's entry, `complaint-handling-code`. 
 9. **STAIRs responses** tell the tenant they can ask for a review, as good practice. No change.
 10. **Gas and carbon monoxide:** added to `content/keep-safe-emergency.yaml` from National Gas's emergency contacts page (<https://www.nationalgas.com/emergency-contacts>): what to do if you smell gas, what to do if a carbon monoxide alarm goes off, and the free 24-hour number, 0800 111 999. The page grants no licence to reuse its text, so the steps are in our own words, credited as the source. Sources may now be on `www.nationalgas.com` as well as legislation.gov.uk, GOV.UK and the Housing Ombudsman. The block stays `good_practice` and `needs_review: health`.
-11. **Publishing the clocks packages:** agreed. When they're on npm, or a new tag ships `src`, this project drops the submodule.
+11. **Publishing the clocks packages:** agreed. Done on 14 December 2026: this project now depends on them from npm, and the submodule is gone. See "Publishing to npm".
 12. **Appointment reminder: yes, done in milestone 2 (see below).** Add a good-practice update reminding the resident the day before a visit (Housing Ombudsman, knowledge and information management report, recommendation 21, which suggests a text message the day before). The `inspection_booked` and `works_booked` events gain an `appointment_at` time, so the planner can work out when the reminder is due.
 13. **Regulation 14 covers emergency hazards as well as significant ones.** Checked against the regulation on legislation.gov.uk: it applies whenever "a relevant investigation identifies required work", with no hazard type, and 14(3)(c) names both "significant hazard or emergency hazard". So the "work no longer needed" update stays in all nine Awaab's Law plans, including the two emergency ones. No change.
 14. **"Work no longer needed" by 5pm the next working day** is fine, still labelled Open Housing's suggestion for "as soon as reasonably practicable". No change.
@@ -41,6 +41,18 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 5. **Licences:** Apache 2.0 for code (`LICENSE`), CC BY 4.0 for plans, templates, content, schemas and tests (`LICENSE-DATA`). Both are the official texts, copied from Housing clocks. `@openhousing/updates` is `Apache-2.0 AND CC-BY-4.0`, because it ships the data. Wording adapted from GOV.UK is credited under the Open Government Licence (see "Templates").
 6. **Languages:** England and English only, but templates and shared content are keyed by language (`languages.en`, `text.en`) from the start.
 7. **Agentic-Housing:** not used.
+
+## Publishing to npm (14 December 2026)
+
+For the Open Housing connector (`openhousing-uk/connector`, its milestone 0), which needs the packages from npm. You agreed on 14 December 2026 to publish them under the `openhousing` organisation on npm.
+
+- **Housing clocks comes from npm,** at exact versions: `@openhousing/clocks` and `@openhousing/legal-rules` 0.1.1, the first versions published there. 0.1.1 changes no deadline from 0.1.0, which the submodule pinned. The submodule at `vendor/housing-clocks` is gone, and so is its line in `pnpm-workspace.yaml`. CI no longer checks out submodules.
+- **Exact versions, not ranges,** so a new clocks version, which may change a deadline, only arrives through a pull request that runs the golden tests. `pnpm deps:check` fails if the package and the tests use different versions, or if `clocks` and `legal-rules` differ (they're released together).
+- **The page reads the clocks version** from `@openhousing/clocks/package.json`, which clocks now exports, instead of from the submodule.
+- **`@openhousing/updates` is public,** version 0.1.1. It's a patch release: no update, wording or send-by time changes. What's published is the built JavaScript and type declarations in `dist/`, the data, a README and both licences (`LICENSE-DATA`, CC BY 4.0, for the plans and templates). The TypeScript source isn't published any more, because nothing points at it.
+- **`pnpm pack:check`** packs the package, checks what's in it, installs it into an empty project with npm (which fetches Housing clocks from npm, as it would for anyone), typechecks against it, and runs the golden tests against the installed copy (`vitest.pack.config.ts`). It runs on every pull request, and before every publish. `PACK_CHECK_ALSO` lets it use Housing clocks tarballs that aren't on npm yet; I used that to test this change before clocks 0.1.1 was published.
+- **`.github/workflows/npm.yml`** publishes when a steward publishes a GitHub release, the same way as Housing clocks: every check, the tag must match both versions, `pnpm pack:check`, then publish with provenance, using npm trusted publishing in a GitHub environment called `npm`. It accepts an `NPM_TOKEN` secret for the very first publish only. `publishConfig.provenance` is true, so publishing by hand from a laptop fails.
+- **To move to a new clocks version:** change the version in `package.json` and `packages/updates/package.json`, run `pnpm install` and `pnpm check`, and say in the changelog if any send-by time changed. `pnpm validate` fails if a plan uses a rule or situation id the new version doesn't have.
 
 ## Milestone 4 decisions
 
@@ -133,7 +145,9 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 
 ### Depending on Housing clocks
 
-- **The clocks repository is a Git submodule at `vendor/housing-clocks`, checked out at the `v0.1.0` tag,** and its two packages are in this pnpm workspace (`pnpm-workspace.yaml`). `@openhousing/updates` depends on them as `workspace:*`.
+*Replaced on 14 December 2026: Housing clocks now comes from npm (see "Publishing to npm"). Kept for the record.*
+
+- **The clocks repository was a Git submodule at `vendor/housing-clocks`, checked out at the `v0.1.0` tag,** and its two packages are in this pnpm workspace (`pnpm-workspace.yaml`). `@openhousing/updates` depends on them as `workspace:*`.
 - **Why not a plain Git dependency:** pnpm can install a package from a subfolder of a tagged repository, and I tried it. But the clocks packages list only `dist` and `data` in `files`, and `dist` isn't committed, so what pnpm installs has no code. Their `workspace:*` link between the two packages also needs an override. The submodule avoids both, with no change to the clocks repository.
 - **To move to a new clocks version:** `git -C vendor/housing-clocks fetch --tags && git -C vendor/housing-clocks checkout v0.2.0`, run `pnpm install` and `pnpm check`, and commit the new submodule pointer. `pnpm validate` will fail if a plan uses a rule or situation id the new version doesn't have.
 - **To switch to npm:** remove the submodule and the second line of `pnpm-workspace.yaml`, and depend on the published versions.

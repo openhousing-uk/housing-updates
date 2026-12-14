@@ -57,9 +57,13 @@ The `/v1/` files keep their own promise whatever the version number: fields are 
 1. Update `version` in `package.json` and `packages/updates/package.json`.
 2. Move the "Unreleased" notes in `CHANGELOG.md` under the new version and date. Say which updates and send-by times changed, so people checking their own systems know to run the golden tests again.
 3. Merge to `main`. The page and `/v1/` files are published automatically.
-4. Create a GitHub release with a tag such as `v0.1.0`. The release workflow checks the tag matches the version and attaches the `/v1/` files to it.
+4. Create a GitHub release with a tag such as `v0.1.1`. Two workflows run:
+   - **Attach the published files** checks the tag matches the version and attaches the `/v1/` files to the release.
+   - **Publish the package to npm** checks everything again and publishes `@openhousing/updates` to npm, with provenance. If the `npm` environment asks for approval, a steward approves it in the Actions tab.
 
-Publishing the package to npm is a separate decision for the stewards. It waits until Housing clocks' packages are on npm.
+Nobody publishes to npm by hand. The workflow signs in to npm with trusted publishing, so no npm token is kept.
+
+A new version of Housing clocks arrives through its own pull request, which changes the exact version in `package.json` and `packages/updates/package.json`. If any send-by time changes, the changelog says so.
 
 ## Protecting the main branch
 
