@@ -1,7 +1,7 @@
 // answer(): everything the page shows for one situation, as plain JSON, so a
 // future hosted API would return exactly what the page shows. Built from
 // plan(), render() and deliver(). Times are ISO 8601 strings.
-import { DELIVERY_RULES, templateById } from "./data.js";
+import { DELIVERY_RULES, NOT_LEGAL_ADVICE, NOT_REVIEWED, templateById } from "./data.js";
 import { deliver, type Preferences } from "./deliver.js";
 import { plan, type PlanOptions, type PlannedUpdate } from "./plan.js";
 import { render } from "./render.js";
@@ -79,6 +79,10 @@ export type AnswerJson = {
   not_needed: NotNeededUpdate[];
   /** "When this happens": updates still waiting for their trigger. */
   waiting: WaitingUpdate[];
+  /** That this isn't legal advice. Show it with the answer. */
+  not_legal_advice: string;
+  /** That the plans and wording haven't been reviewed, or null once every update in the answer has been. */
+  not_reviewed: string | null;
 };
 
 export function answer(situationId: string, startedAt: Date, options: AnswerOptions = {}): AnswerJson {
@@ -91,7 +95,10 @@ export function answer(situationId: string, startedAt: Date, options: AnswerOpti
     started_at: startedAt.toISOString(),
   };
   if (!result.covered) {
-    return { ...base, covered: false, not_covered_reason: result.reason, rule: null, updates: [], not_needed: [], waiting: [] };
+    return {
+      ...base, covered: false, not_covered_reason: result.reason, rule: null, updates: [], not_needed: [], waiting: [],
+      not_legal_advice: NOT_LEGAL_ADVICE, not_reviewed: NOT_REVIEWED,
+    };
   }
 
   const templates = (u: Update): AnsweredTemplate[] =>
@@ -150,17 +157,21 @@ export function answer(situationId: string, startedAt: Date, options: AnswerOpti
     };
   };
 
+  const updates = result.updates.map(answered);
   return {
     ...base,
     covered: true,
     not_covered_reason: null,
     rule: { id: result.rule.id, version: result.rule.version, label: result.rule.label },
-    updates: result.updates.map(answered),
+    updates,
     not_needed: result.notNeeded.map((p) => ({
       ...answered(p),
       delivery: null,
       not_needed: { text: p.update.not_needed_if!.text, basis: p.update.not_needed_if!.basis, sources: p.update.not_needed_if!.sources },
     })),
     waiting: result.waiting.map((u) => ({ ...about(u), trigger: { code: u.trigger.code, text: u.trigger.text } })),
+    not_legal_advice: NOT_LEGAL_ADVICE,
+    // As the page: reviewed only when there are updates and every one has been.
+    not_reviewed: updates.length > 0 && updates.every((u) => u.reviewed) ? null : NOT_REVIEWED,
   };
 }

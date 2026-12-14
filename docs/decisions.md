@@ -42,6 +42,15 @@ Nothing has been changed or claimed as a legal duty without your agreement. Wher
 6. **Languages:** England and English only, but templates and shared content are keyed by language (`languages.en`, `text.en`) from the start.
 7. **Agentic-Housing:** not used.
 
+## The notices, as data (0.1.2, 14 December 2026)
+
+For the Open Housing connector, which shows Housing updates' answers and must give the same "not legal advice" note as the page. Until now the note was written only in the page's code, so the connector had to copy it. You agreed to this release on 14 December 2026.
+
+- **The two notices are data,** in a new `notices` section of `delivery-rules.yaml`, beside the delivery notes that `answer()` and the page already show. CLAUDE.md keeps wording out of package code, and this is where the words the answer shows already live. `/v1/delivery-rules.json` gains the field, which the `/v1/` promise allows.
+- **`answer()` includes them,** as `not_legal_advice` and `not_reviewed`, as Housing clocks' answer includes its disclaimer. `not_reviewed` is null only when there are updates and every one has a legal and a residents' review: the rule the page already used.
+- **The package exports them** as `NOT_LEGAL_ADVICE` and `NOT_REVIEWED`.
+- **The page shows the answer's own notices,** so the page and anything else using `answer()` can't drift apart. The wording is unchanged.
+
 ## Publishing to npm (14 December 2026)
 
 For the Open Housing connector (`openhousing-uk/connector`, its milestone 0), which needs the packages from npm. You agreed on 14 December 2026 to publish them under the `openhousing` organisation on npm.

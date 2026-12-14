@@ -80,6 +80,10 @@
       }
     ]
   },
+  "notices": {
+    "not_legal_advice": "This isn’t legal advice.",
+    "not_reviewed": "The plans and wording haven’t yet been reviewed by a lawyer or a residents’ panel."
+  },
   "notes": {
     "urgent": "This is urgent, so it goes straight away, whatever the time.",
     "held_for_quiet_hours": "It's quiet hours, so this waits until they end. It will still go before it's due.",

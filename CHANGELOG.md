@@ -6,6 +6,14 @@ All notable changes are recorded here. Versions follow the rules in [GOVERNANCE.
 
 Nothing yet.
 
+## 0.1.2: the notices, as data
+
+No update, wording or send-by time has changed. You don't need to run the golden tests again.
+
+- `answer()` now says that it isn't legal advice, and whether the plans and wording have been reviewed, in two new fields: `not_legal_advice` and `not_reviewed` (null once every update in the answer has been reviewed). The page shows the same words.
+- The package exports them as `NOT_LEGAL_ADVICE` and `NOT_REVIEWED`, so anything showing an answer, such as the Open Housing connector, can use the same words.
+- They're data, in a new `notices` section of `delivery-rules.yaml`, and so in `/v1/delivery-rules.json` too.
+
 ## 0.1.1: the package on npm
 
 No update, wording or send-by time has changed. You don't need to run the golden tests again.
