@@ -71,6 +71,15 @@ accessible_formats:
       section: Section 20 (the duty to make reasonable adjustments)
       ohom_register_id: equality-act
 
+# What every answer says about itself: answer() includes these, and the page
+# shows them. The package exports them as NOT_LEGAL_ADVICE and NOT_REVIEWED, so
+# anyone showing an answer (such as the Open Housing connector) uses the same
+# words. not_reviewed is shown until every update in an answer has been
+# reviewed by a lawyer and a residents' panel.
+notices:
+  not_legal_advice: This isn’t legal advice.
+  not_reviewed: The plans and wording haven’t yet been reviewed by a lawyer or a residents’ panel.
+
 # What each note from deliver() means. deliver() returns the codes; the page and
 # answer() show these words.
 notes:

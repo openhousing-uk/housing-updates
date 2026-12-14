@@ -506,11 +506,9 @@ function shareBlock(link: string) {
 function draw(a: AnswerJson, clocks: AnswerResult, events: PlanEvent[], link: string) {
   const resident = view() === "resident";
   const start = new Date(a.started_at);
-  const reviewed = a.updates.length > 0 && a.updates.every((u) => u.reviewed);
   const parts: (Node | null)[] = [
     el("h2", { id: "result-h", tabindex: "-1", "data-covered": String(a.covered) }, resident ? "What you should hear, and when" : "What to tell them, and when"),
-    el("p", { class: "advice" }, el("strong", {}, "This isn’t legal advice. "),
-      reviewed ? "" : "The plans and wording haven’t yet been reviewed by a lawyer or a residents’ panel."),
+    el("p", { class: "advice" }, el("strong", {}, `${a.not_legal_advice} `), a.not_reviewed ?? ""),
   ];
   if (!a.covered) {
     parts.push(el("p", { class: "explain" }, clocks.status === "not_covered" ? clocks.explanation : "The law behind these updates doesn’t apply here."));

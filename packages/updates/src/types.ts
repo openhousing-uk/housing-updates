@@ -131,4 +131,6 @@ export type DeliveryRules = {
   preferred_channel: { rule: string; basis: Basis; sources: Source[] };
   accessible_formats: { formats: AccessibleFormat[]; basis: Basis; sources: Source[] };
   notes: Record<DeliveryNote, string>;
+  /** What every answer says about itself. */
+  notices: { not_legal_advice: string; not_reviewed: string };
 };

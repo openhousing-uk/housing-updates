@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ANSWER_FORMAT, answer } from "./answer.js";
-import { DELIVERY_RULES } from "./data.js";
+import { DELIVERY_RULES, NOT_LEGAL_ADVICE, NOT_REVIEWED } from "./data.js";
 
 describe("answer()", () => {
   const started = new Date("2027-02-01T10:00:00Z");
@@ -46,6 +46,18 @@ describe("answer()", () => {
   it("says nothing is reviewed yet, and gives no delivery without preferences", () => {
     const a = answer("damp-and-mould", started);
     expect(a.updates.every((u) => u.reviewed === false && u.delivery === null)).toBe(true);
+  });
+
+  it("says it isn't legal advice and isn't reviewed, in the words from delivery-rules.yaml", () => {
+    expect(NOT_LEGAL_ADVICE).toBe(DELIVERY_RULES.notices.not_legal_advice);
+    expect(NOT_REVIEWED).toBe(DELIVERY_RULES.notices.not_reviewed);
+    const a = answer("damp-and-mould", started, { events });
+    expect(a.not_legal_advice).toBe(NOT_LEGAL_ADVICE);
+    expect(a.not_reviewed).toBe(NOT_REVIEWED);
+    const notCovered = answer("stairs-information-request", started, { landlord: "local_authorities" });
+    expect(notCovered.covered).toBe(false);
+    expect(notCovered.not_legal_advice).toBe(NOT_LEGAL_ADVICE);
+    expect(notCovered.not_reviewed).toBe(NOT_REVIEWED);
   });
 
   it("lists updates that aren't needed after all, with why", () => {

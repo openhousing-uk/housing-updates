@@ -18,6 +18,11 @@ export const CONTENT = templates.content;
 export const PLACEHOLDERS = templates.placeholders;
 export const DELIVERY_RULES = deliveryJson as DeliveryRules;
 
+/** "This isn’t legal advice." Every answer says it, as the page does. */
+export const NOT_LEGAL_ADVICE: string = DELIVERY_RULES.notices.not_legal_advice;
+/** Said until every update in an answer has been reviewed by a lawyer and a residents' panel. */
+export const NOT_REVIEWED: string = DELIVERY_RULES.notices.not_reviewed;
+
 /** The plan for a Housing clocks situation, or null. */
 export function planFor(situation: string): Plan | null {
   return PLANS.find((p) => p.situation === situation) ?? null;

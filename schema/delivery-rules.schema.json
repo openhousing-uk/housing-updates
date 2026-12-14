@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://updates.openhousing.org.uk/schema/delivery-rules.schema.json",
   "title": "Housing updates delivery rules",
-  "description": "When and how updates go: the working day, quiet hours, written channels, forms, preferred channels and accessible formats.",
+  "description": "When and how updates go: the working day, quiet hours, written channels, forms, preferred channels and accessible formats, and the notices every answer carries.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "jurisdiction", "working_day", "quiet_hours", "channels", "forms", "preferred_channel", "accessible_formats", "notes"],
+  "required": ["version", "jurisdiction", "working_day", "quiet_hours", "channels", "forms", "preferred_channel", "accessible_formats", "notes", "notices"],
   "properties": {
     "version": { "type": "integer", "minimum": 1 },
     "jurisdiction": { "enum": ["england"] },
@@ -63,6 +63,16 @@
         "formats": { "type": "array", "items": { "enum": ["large_print", "easy_read", "translation", "braille", "british_sign_language"] } },
         "basis": { "$ref": "common.schema.json#/$defs/basis" },
         "sources": { "$ref": "common.schema.json#/$defs/sources" }
+      }
+    },
+    "notices": {
+      "description": "What every answer says about itself, in plain English. answer() includes them, and the page shows them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["not_legal_advice", "not_reviewed"],
+      "properties": {
+        "not_legal_advice": { "type": "string", "minLength": 10, "description": "That the answer isn't legal advice." },
+        "not_reviewed": { "type": "string", "minLength": 10, "description": "Shown until every update in an answer has been reviewed by a lawyer and a residents' panel." }
       }
     },
     "notes": {
