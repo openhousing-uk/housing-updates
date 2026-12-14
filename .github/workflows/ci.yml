@@ -13,9 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          # Housing clocks v0.1.0 is a submodule in vendor/housing-clocks (docs/decisions.md).
-          submodules: true
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -38,6 +35,8 @@ jobs:
         run: pnpm deps:check
       - name: Package builds
         run: pnpm build
+      - name: The packed package installs and passes every golden test
+        run: pnpm pack:check
       - name: Build the site and check every /v1/ file
         run: pnpm site:build
       - name: Install the browsers

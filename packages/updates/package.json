@@ -1,29 +1,51 @@
 {
   "name": "@openhousing/updates",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "What a social landlord in England should tell a resident, when, and in what words, while a repair, hazard, complaint or information request is under way.",
   "license": "Apache-2.0 AND CC-BY-4.0",
+  "keywords": [
+    "housing",
+    "social-housing",
+    "awaabs-law",
+    "complaint-handling-code",
+    "england",
+    "resident-communications",
+    "templates"
+  ],
+  "homepage": "https://updates.openhousing.org.uk/",
+  "bugs": "https://github.com/openhousing-uk/housing-updates/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openhousing-uk/housing-updates.git",
+    "directory": "packages/updates"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
   },
   "files": [
-    "src",
     "dist",
-    "data"
+    "data",
+    "LICENSE-DATA"
   ],
   "publishConfig": {
+    "access": "public",
+    "provenance": true,
     "exports": {
       ".": {
         "types": "./dist/src/index.d.ts",
         "default": "./dist/src/index.js"
-      }
+      },
+      "./package.json": "./package.json"
     }
   },
   "dependencies": {
-    "@openhousing/clocks": "workspace:*",
-    "@openhousing/legal-rules": "workspace:*"
+    "@openhousing/clocks": "0.1.1",
+    "@openhousing/legal-rules": "0.1.1"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

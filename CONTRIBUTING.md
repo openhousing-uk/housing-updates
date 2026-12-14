@@ -28,7 +28,6 @@ Never put a real resident's or case's details anywhere in this project: not in i
 - `tests/golden/`: the golden test cases, worked out by hand. Each one explains its answer in `why`.
 - `packages/updates`: the planner: `plan()`, `render()`, `deliver()` and `answer()`.
 - `site/`: the page and its reading pages. `pnpm site:build` builds them, and the `/v1/` files, into `_site/`.
-- `vendor/housing-clocks`: Housing clocks, as a Git submodule at a tagged version. Don't edit it here.
 - `docs/`: the writing guide, the decisions log and notes on each source.
 
 ## Rules about updates
@@ -65,6 +64,7 @@ Every pull request runs these. To run them yourself:
 pnpm install
 pnpm check                              # schemas, template checks, types, lint, unit and golden tests, purity
 pnpm build                              # the package builds
+pnpm pack:check                         # the package as npm would publish it, installed and run through every golden test
 pnpm exec playwright install chromium
 pnpm check:site                         # builds the site and /v1/, then accessibility, phone widths and browser tests
 ```

@@ -1,9 +1,6 @@
-# Our package, and the Housing clocks packages from the v0.1.0 tag (a Git
-# submodule in vendor/housing-clocks). See docs/decisions.md, "Depending on
-# Housing clocks". When the clocks packages are on npm, drop the second line and
-# depend on their versions instead.
+# Our package. It depends on the Housing clocks packages from npm, at an exact
+# version. See docs/decisions.md, "Publishing to npm".
 packages:
   - packages/*
-  - vendor/housing-clocks/packages/*
 allowBuilds:
   esbuild: true

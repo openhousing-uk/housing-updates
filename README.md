@@ -34,7 +34,11 @@ Ship the templates as editable defaults, and keep your own copy of the files: do
 
 ## I want to use the code
 
-**`@openhousing/updates`** ([packages/updates](packages/updates)) is a TypeScript package. It plans updates and fills in templates. It never sends anything, and it's pure: you pass in the time and what's happened. It isn't on npm yet. It depends on Housing clocks' two packages, which are included here as a Git submodule at a tagged version.
+**`@openhousing/updates`** ([packages/updates](packages/updates)) is a TypeScript package. It plans updates and fills in templates. It never sends anything, and it's pure: you pass in the time and what's happened. It's on npm, and depends on exact versions of Housing clocks' two packages.
+
+```bash
+npm install @openhousing/updates
+```
 
 ```ts
 import { answer } from "@openhousing/updates";
@@ -52,12 +56,13 @@ console.log(result.updates[0].send_by); // 2027-01-11T17:00:00.000Z (5pm that da
 
 ### Working on it
 
-You need Node 22 and pnpm. Clone with `--recurse-submodules`, or run `git submodule update --init` after cloning.
+You need Node 22 and pnpm.
 
 ```bash
 pnpm install
 pnpm check            # schemas, template checks, types, lint, unit and golden tests, purity
 pnpm build            # the package builds
+pnpm pack:check       # the package as npm would publish it, installed and run through every golden test
 pnpm exec playwright install chromium
 pnpm check:site       # builds the page and /v1/ files, then accessibility, phone widths and browser tests
 pnpm site:serve       # serves _site/ at http://localhost:4173

@@ -6,6 +6,15 @@ All notable changes are recorded here. Versions follow the rules in [GOVERNANCE.
 
 Nothing yet.
 
+## 0.1.1: the package on npm
+
+No update, wording or send-by time has changed. You don't need to run the golden tests again.
+
+- `@openhousing/updates` is published on npm, with provenance. Install it with `npm install @openhousing/updates`.
+- It uses Housing clocks 0.1.1 from npm, which has the same deadlines as 0.1.0. The Git submodule is gone, so you no longer need `--recurse-submodules` to clone.
+- The package has a README, and includes the CC BY 4.0 licence for its data.
+- A new check, `pnpm pack:check`, installs the package as npm would publish it into an empty project and runs every golden test through it.
+
 ## 0.1.0: first release
 
 The first release of Housing updates: what a social landlord in England should tell a resident, when, and in what words, as data, a planner and a page. It uses the deadlines from Housing clocks 0.1.0. Nothing has yet been reviewed by a lawyer, a residents' panel or a health reviewer.

@@ -8,6 +8,7 @@
 //   v1/                                        plans.json, templates.json, templates.csv, delivery-rules.json, golden-tests.json, index.json
 //   schema/                                    the JSON Schema for each file
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import { build } from "esbuild";
 import { SITUATIONS } from "@openhousing/clocks";
@@ -18,7 +19,7 @@ const OUT = join(ROOT, "_site");
 const SITE = join(ROOT, "site");
 const { name, url, repository, clocks } = site();
 const version = (JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { version: string }).version;
-const clocksVersion = (JSON.parse(readFileSync(join(ROOT, "vendor/housing-clocks/package.json"), "utf8")) as { version: string }).version;
+const clocksVersion = (createRequire(import.meta.url)("@openhousing/clocks/package.json") as { version: string }).version;
 
 // The data must be valid and compiled.
 const loaded = loadAll();
