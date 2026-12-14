@@ -1,23 +1,32 @@
 name: Publish the package to npm
 
 # When a steward publishes a GitHub release (tag such as v0.1.1), check
-# everything, then publish @openhousing/updates to npm with provenance, so
-# anyone can see which commit and workflow built it. See GOVERNANCE.md,
-# "Publishing a release".
+# everything, then stage @openhousing/updates on npm with provenance, so anyone
+# can see which commit and workflow built it. See GOVERNANCE.md, "Publishing a
+# release".
 #
-# It signs in to npm with trusted publishing (OpenID Connect), so no npm token
-# is stored here. npm must be told to trust this repository, this file
-# (npm.yml) and the "npm" environment, on the package's settings page.
+# Staged, not published: npm holds each version until a maintainer approves it
+# on npmjs.com (Staged Packages) with two-factor authentication. Nothing
+# reaches anyone until a person has checked it. npm no longer lets automated
+# publishing skip two-factor authentication.
 #
-# If an NPM_TOKEN secret is set in the "npm" environment, it's used instead.
-# That's only for the very first publish, if npm won't set up trusted
-# publishing for a package that doesn't exist yet. Delete the secret afterwards.
+# It signs in to npm with trusted publishing (OpenID Connect) once that's set
+# up on the package's settings page: this repository, this file (npm.yml) and
+# the "npm" environment. Until then (the first release), it uses an NPM_TOKEN
+# secret in the "npm" environment, if there is one.
 #
-# It's safe to run again: a version that's already on npm is skipped.
+# To run it again for a tag, for example after fixing this file, use "Run
+# workflow" in the Actions tab and give the tag. A version that's already on
+# npm is skipped.
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release tag to publish, such as v0.1.1"
+        required: true
 
 permissions:
   contents: read
@@ -27,6 +36,9 @@ concurrency:
   group: npm
   cancel-in-progress: false
 
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -34,23 +46,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: refs/tags/${{ env.TAG }}
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - name: Use npm 11, which trusted publishing needs
-        run: npm install --global npm@11 && npm --version
+      - name: Use npm 11.15 or later, which staged publishing needs
+        run: npm install --global "npm@^11.15.0" && npm --version
       - run: pnpm install --frozen-lockfile
       - name: Every check passes
         run: pnpm check
       - name: The tag matches every version
         run: |
-          tag="${{ github.event.release.tag_name }}"
           for file in package.json packages/updates/package.json; do
             version="$(node -p "require('./${file}').version")"
-            test "v${version}" = "${tag}" || { echo "The tag is ${tag} but ${file} says ${version}"; exit 1; }
+            test "v${version}" = "${TAG}" || { echo "The tag is ${TAG} but ${file} says ${version}"; exit 1; }
           done
       - name: Build the package
         run: pnpm build
@@ -60,16 +71,23 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/packs"
           cd packages/updates && pnpm pack --pack-destination "$RUNNER_TEMP/packs"
-      - name: Use the npm token, if there is one (first publish only)
+      - name: Use the npm token, if there is one (until trusted publishing is set up)
+        # A step's own env isn't available to its `if:`, so check in the shell.
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        if: env.NPM_TOKEN != ''
-        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
-      - name: Publish to npm
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
+            echo "Using the NPM_TOKEN secret."
+          else
+            echo "No NPM_TOKEN secret: using trusted publishing."
+          fi
+      - name: Stage on npm, for a maintainer to approve
         run: |
           version="$(node -p "require('./package.json').version")"
           if npm view "@openhousing/updates@${version}" version > /dev/null 2>&1; then
             echo "@openhousing/updates@${version} is already on npm: skipped"
             exit 0
           fi
-          npm publish "$RUNNER_TEMP/packs/openhousing-updates-${version}.tgz" --access public --provenance
+          npm stage publish "$RUNNER_TEMP/packs/openhousing-updates-${version}.tgz" --access public --provenance
+          echo "::notice::Staged. Approve @openhousing/updates at https://www.npmjs.com (Staged Packages), with two-factor authentication."

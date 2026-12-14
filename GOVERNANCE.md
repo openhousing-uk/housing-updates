@@ -59,9 +59,10 @@ The `/v1/` files keep their own promise whatever the version number: fields are 
 3. Merge to `main`. The page and `/v1/` files are published automatically.
 4. Create a GitHub release with a tag such as `v0.1.1`. Two workflows run:
    - **Attach the published files** checks the tag matches the version and attaches the `/v1/` files to the release.
-   - **Publish the package to npm** checks everything again and publishes `@openhousing/updates` to npm, with provenance. If the `npm` environment asks for approval, a steward approves it in the Actions tab.
+   - **Publish the package to npm** checks everything again and stages `@openhousing/updates` on npm, with provenance. If the `npm` environment asks for approval, a steward approves it in the Actions tab.
+5. A maintainer of the `openhousing` organisation on npm approves the staged version at npmjs.com under **Staged Packages**, with two-factor authentication. Only then is it published.
 
-Nobody publishes to npm by hand. The workflow signs in to npm with trusted publishing, so no npm token is kept.
+Nobody publishes to npm by hand. The workflow signs in to npm with trusted publishing, so no npm token is kept, and a person approves every version with two-factor authentication. To run the workflow again for a tag (for example after fixing it), use **Run workflow** in the Actions tab and give the tag: there's no need to delete the release.
 
 A new version of Housing clocks arrives through its own pull request, which changes the exact version in `package.json` and `packages/updates/package.json`. If any send-by time changes, the changelog says so.
 
