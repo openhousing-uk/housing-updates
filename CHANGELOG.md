@@ -6,6 +6,12 @@ All notable changes are recorded here. Versions follow the rules in [GOVERNANCE.
 
 Nothing yet.
 
+## 0.1.3: Housing clocks 0.1.2
+
+No update, wording or send-by time has changed. You don't need to run the golden tests again.
+
+- Uses `@openhousing/clocks` and `@openhousing/legal-rules` 0.1.2. They add a London time helper and change no rule or deadline. Anything using both Housing clocks 0.1.2 and Housing updates (such as the Open Housing connector) now has one copy of Housing clocks, so the versions an answer reports are the ones it used.
+
 ## 0.1.2: the notices, as data
 
 No update, wording or send-by time has changed. You don't need to run the golden tests again.

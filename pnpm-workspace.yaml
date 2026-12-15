@@ -8,5 +8,5 @@ allowBuilds:
 # here. These are Open Housing's own packages, at exact versions: add the new
 # versions when moving to a new Housing clocks release.
 minimumReleaseAgeExclude:
-  - '@openhousing/clocks@0.1.1'
-  - '@openhousing/legal-rules@0.1.1'
+  - '@openhousing/clocks@0.1.2'
+  - '@openhousing/legal-rules@0.1.2'
